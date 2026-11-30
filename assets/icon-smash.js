@@ -8,7 +8,7 @@
   const ICONS = [
     { id: 'securesets', name: 'SecureSets', src: 'assets/branding/securesets-app-icon.png', href: 'securesets/' },
     { id: 'sunrise', name: 'Sunrise Alarm', src: 'assets/branding/sunrise-alarm-icon.png', href: 'sunrise-alarm/' },
-    { id: 'last-train', name: 'The Last Train', src: 'assets/branding/the-last-train-icon.webp', href: 'the-last-train/' },
+    { id: 'last-train', name: 'The Last Train', src: 'assets/branding/the-last-train-icon.webp?v=20261130-newart', href: 'the-last-train/' },
     { id: 'tunebeat', name: 'Tunebeat', src: 'assets/branding/tunebeat-icon.png', href: 'tunebeat/' },
     { id: 'stowmark', name: 'Stowmark', src: 'assets/branding/stowmark-app-icon.png', href: 'stowmark/' },
     { id: 'scribeloft', name: 'Scribeloft', src: 'assets/branding/scribeloft-app-icon.png', href: 'scribeloft/' },
