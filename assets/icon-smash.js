@@ -17,7 +17,8 @@
     { id: 'towerlit', name: 'Towerlit', src: 'assets/branding/towerlit-app-icon.png', href: 'towerlit/' },
     { id: 'geowimble', name: 'GeoWimble', src: 'assets/branding/geowimble-app-icon.png', href: 'geowimble/' },
     { id: 'pagevane', name: 'Pagevane', src: 'assets/branding/pagevane-app-icon.png', href: 'pagevane/' },
-    { id: 'crimpnest', name: 'Crimpnest', src: 'assets/branding/crimpnest-app-icon.png', href: 'crimpnest/' }
+    { id: 'crimpnest', name: 'Crimpnest', src: 'assets/branding/crimpnest-app-icon.png', href: 'crimpnest/' },
+    { id: 'tablepetal', name: 'Tablepetal', src: 'assets/branding/tablepetal-app-icon.png', href: 'tablepetal/' }
   ];
 
   const BASE = root.dataset.smashBase || '';
