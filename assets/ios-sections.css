@@ -78,7 +78,7 @@ main#main .extension-project .project-meta { color: #fff; text-shadow: 0 1px 6px
   main#main .saluun-band .project-link--saluun:hover .saluun-preview { transform: none; }
   main#main .saluun-band .saluun-preview.is-front { z-index: 3; }
   main#main .saluun-band .saluun-preview.is-back { z-index: 1; }
-  main#main .saluun-band .saluun-preview--ghost { position: absolute; z-index: 4; margin: 0; pointer-events: none; }
+  main#main .saluun-band .saluun-preview.saluun-preview--ghost { position: absolute; z-index: 4; margin: 0; pointer-events: none; transition: none; }
 }
 @media (min-width: 981px) {
   main#main .saluun-band .project-link--saluun { grid-template-columns: minmax(0, .58fr) minmax(0, 1.42fr); align-items: center; gap: clamp(20px, 2.4vw, 34px); }

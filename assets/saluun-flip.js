@@ -35,7 +35,12 @@
     const ghost = rising.cloneNode(true);
     ghost.removeAttribute('data-reveal');
     ghost.setAttribute('aria-hidden', 'true');
+    ghost.classList.remove('is-front', 'is-back'); // these would keep the copy underneath
     ghost.classList.add('saluun-preview--ghost');
+    ghost.querySelectorAll('img').forEach((img) => {
+      img.loading = 'eager';
+      img.decoding = 'sync';
+    });
     Object.assign(ghost.style, {
       left: `${rising.offsetLeft}px`,
       top: `${rising.offsetTop}px`,
@@ -61,7 +66,10 @@
       rising.animate(lift, timing),
       ghost.animate(lift, timing),
       falling.animate(sink, timing),
-      ghost.animate([{ opacity: 0 }, { opacity: 1, offset: 0.7 }, { opacity: 1 }], { duration: timing.duration }),
+      ghost.animate(
+        [{ opacity: 0, easing: 'ease-in-out' }, { opacity: 1, offset: 0.75 }, { opacity: 1 }],
+        { duration: timing.duration },
+      ),
     ];
 
     await Promise.allSettled(running.map((animation) => animation.finished));
