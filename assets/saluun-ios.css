@@ -15,10 +15,6 @@ body.saluun-page {
 
 /* hero */
 .saluun-page .saluun-hero { position: relative; isolation: isolate; overflow: hidden; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(20px, 2.6vw, 36px); margin-top: 24px; padding: clamp(18px, 2.4vw, 32px); border-radius: 46px; background: var(--wall-violet); }
-.saluun-page .saluun-hero::before,
-.saluun-page .saluun-hero::after { position: absolute; z-index: -1; aspect-ratio: 1; border-radius: 50%; content: ""; }
-.saluun-page .saluun-hero::before { top: -110px; left: 22%; width: 320px; background: linear-gradient(150deg, #9d86ff, #5fb4ff); }
-.saluun-page .saluun-hero::after { right: -80px; bottom: -130px; width: 360px; background: linear-gradient(140deg, #ffb067, #ff6f91); }
 .saluun-page .saluun-hero-copy { padding: clamp(22px, 2.8vw, 38px); border-radius: 32px; background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow); }
 .saluun-page .saluun-hero h1 { font-size: clamp(2.4rem, 3.3vw, 3.1rem); }
 
