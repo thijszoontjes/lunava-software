@@ -1,0 +1,178 @@
+/* Liquid glass app tiles on the homepage.
+   Without JS, on touch screens and on narrow screens this is a plain glass grid.
+   assets/app-glass.js adds .is-live on desktop, which turns on the unfolding rows. */
+
+.app-stage {
+  position: relative;
+  overflow: hidden;
+  padding: 22px;
+  border-radius: 46px;
+  background:
+    radial-gradient(120% 90% at 0% 0%, #ffd9c2 0%, transparent 55%),
+    radial-gradient(100% 100% at 100% 0%, #cfc2ff 0%, transparent 58%),
+    radial-gradient(110% 110% at 85% 100%, #b9e2ff 0%, transparent 55%),
+    radial-gradient(100% 100% at 15% 100%, #ffc9dd 0%, transparent 55%),
+    #efe6f2;
+}
+.app-stage__orb { position: absolute; border-radius: 50%; pointer-events: none; animation: orb-drift 19s ease-in-out infinite alternate; }
+.app-stage__orb--1 { top: -70px; left: 9%; width: 250px; height: 250px; background: linear-gradient(150deg, #ffb067, #ff6f91); }
+.app-stage__orb--2 { top: 34%; left: 41%; width: 210px; height: 210px; background: linear-gradient(160deg, #9d86ff, #5fb4ff); animation-duration: 23s; animation-delay: -8s; }
+.app-stage__orb--3 { right: 4%; bottom: -90px; width: 290px; height: 290px; background: linear-gradient(140deg, #67dccb, #5d8dff); animation-duration: 27s; animation-delay: -3s; }
+.app-stage__orb--4 { bottom: -30px; left: -50px; width: 180px; height: 180px; background: linear-gradient(140deg, #ffd36b, #ff8f6b); animation-duration: 21s; animation-delay: -12s; }
+@keyframes orb-drift { from { transform: translate3d(-34px, -16px, 0) scale(.94); } to { transform: translate3d(46px, 30px, 0) scale(1.08); } }
+
+.app-tiles { position: relative; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+
+.app-tile {
+  --radius: 34px;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  border-radius: var(--radius);
+  background: linear-gradient(165deg, rgba(255, 255, 255, .52), rgba(255, 255, 255, .2) 55%, rgba(255, 255, 255, .34));
+  -webkit-backdrop-filter: blur(18px) saturate(185%) brightness(1.04);
+  backdrop-filter: blur(18px) saturate(185%) brightness(1.04);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, .95),
+    inset 0 -2px 3px rgba(255, 255, 255, .55),
+    inset 0 0 20px rgba(255, 255, 255, .34),
+    0 1px 2px rgba(48, 32, 78, .08),
+    0 16px 32px -16px rgba(48, 32, 78, .34);
+  color: #231d2b;
+  text-align: center;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+/* specular rim: bright where the light enters and leaves the glass */
+.app-tile::before {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  padding: 1.4px;
+  border-radius: inherit;
+  background: linear-gradient(140deg, #fff 0%, rgba(255, 255, 255, .22) 28%, rgba(255, 255, 255, .06) 55%, rgba(255, 255, 255, .3) 76%, #fff 100%);
+  content: "";
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+/* app colour inside the glass, plus a highlight that follows the pointer */
+.app-tile::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(220px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, .72), transparent 62%),
+    linear-gradient(150deg, rgb(var(--tint) / .3), rgb(var(--tint) / .06) 70%);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 360ms ease;
+}
+.app-tile:hover::after, .app-tile:focus-visible::after, .is-open > .app-tile::after { opacity: 1; }
+.app-tile:focus-visible { outline: 3px solid #4f3bad; outline-offset: 3px; }
+
+.app-tile__icon {
+  width: 76px;
+  height: 76px;
+  flex: none;
+  border-radius: 22.5%;
+  object-fit: cover;
+  box-shadow: 0 10px 18px -6px rgb(var(--tint) / .55), 0 3px 8px rgba(35, 22, 60, .18);
+}
+/* iOS style continuous corners where the browser supports it */
+@supports (corner-shape: squircle) {
+  .app-tile__icon { border-radius: 34%; corner-shape: squircle; }
+}
+.app-tile__name { margin-top: 15px; font-size: 15px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
+.app-tile__meta { margin-top: 4px; color: #4f475a; font-size: 12.5px; line-height: 1.35; }
+.app-tile__more { position: absolute; overflow: hidden; width: 1px; height: 1px; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- unfolding grid (desktop) ----
+   Every tile stays square. assets/app-glass.js springs --x, --y, --size and the
+   open progress --p (0 closed, 1 open); everything below is derived from those. */
+.app-stage.is-live { padding: 22px 30px; }
+.app-tiles.is-live { display: block; }
+.is-live > li { position: absolute; top: var(--y); left: var(--x); width: var(--size); height: var(--size); }
+.is-live > .is-open { z-index: 1; }
+.is-live .app-tile {
+  --rest-icon: min(76px, calc(var(--size) * .48));
+  --icon: calc(var(--rest-icon) * (1 - var(--p)) + 62px * var(--p));
+  --icon-top: calc(((var(--size) - var(--rest-icon)) / 2 - 15px) * (1 - var(--p)) + 22px * var(--p));
+  display: block;
+  height: 100%;
+  padding: 0;
+  text-align: left;
+}
+.is-live .app-tile__icon {
+  position: absolute;
+  top: var(--icon-top);
+  left: calc((var(--size) - var(--rest-icon)) / 2 * (1 - var(--p)) + 22px * var(--p));
+  width: var(--icon);
+  height: var(--icon);
+}
+.is-live .app-tile__name {
+  position: absolute;
+  top: calc(var(--icon-top) + var(--icon) + 12px);
+  right: 6px;
+  left: 6px;
+  margin: 0;
+  font-size: clamp(12.5px, calc(var(--size) * .097), 15px);
+  text-align: center;
+  opacity: calc(1 - var(--p) * 2.4);
+}
+.is-live .app-tile__meta { display: none; }
+.is-live .app-tile__more {
+  top: 96px;
+  left: 22px;
+  display: flex;
+  width: calc(var(--open-size) - 44px);
+  height: auto;
+  flex-direction: column;
+  align-items: flex-start;
+  clip-path: none;
+  white-space: normal;
+  opacity: calc(var(--p) * 2.2 - 1.1);
+  transform: translateY(calc((1 - var(--p)) * 22px));
+  pointer-events: none;
+}
+.app-tile__title { font-size: 21px; font-weight: 650; letter-spacing: -.035em; line-height: 1.15; }
+.app-tile__kind { margin-top: 2px; color: #5a5066; font-size: 12.5px; font-weight: 550; }
+.app-tile__desc { margin-top: 10px; font-size: 13.5px; line-height: 1.45; }
+.app-tile__open { margin-top: 14px; padding: 6px 18px 7px; border-radius: 99px; background: rgba(35, 29, 43, .86); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28); color: #fff; font-size: 12.5px; font-weight: 650; }
+.is-live .app-tile { transition: box-shadow 360ms ease; }
+.is-live > .is-open .app-tile {
+  box-shadow:
+    inset 0 1px 1px #fff,
+    inset 0 -2px 3px rgba(255, 255, 255, .65),
+    inset 0 0 28px rgba(255, 255, 255, .42),
+    0 2px 4px rgba(48, 32, 78, .08),
+    0 30px 50px -18px rgb(var(--tint) / .7);
+}
+
+@media (max-width: 520px) {
+  .app-stage { margin-inline: -6px; padding: 12px; border-radius: 34px; }
+  .app-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .app-tile { --radius: 28px; }
+  .app-tile__icon { width: 44%; height: auto; aspect-ratio: 1; }
+  .app-tile__name { margin-top: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-stage__orb { animation: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .app-tile { -webkit-backdrop-filter: none; backdrop-filter: none; background: #fbf8fd; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .app-tile { background: rgba(255, 255, 255, .88); }
+}
