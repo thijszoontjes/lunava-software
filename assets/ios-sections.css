@@ -73,8 +73,12 @@ main#main .extension-project .project-meta { color: #fff; text-shadow: 0 1px 6px
   main#main .saluun-band .project-images--desktop { display: block; width: 100%; min-height: 0; }
   main#main .saluun-band .saluun-preview--primary { width: 90%; }
   main#main .saluun-band .saluun-preview--secondary { width: 70%; margin: -20% 0 0 30%; transform: none; }
-  main#main .saluun-band .project-link--saluun:hover .saluun-preview--primary { transform: translateY(-5px); }
-  main#main .saluun-band .project-link--saluun:hover .saluun-preview--secondary { transform: translateY(-5px); }
+  /* the screenshot you point at comes to the front (saluun-flip.js) */
+  main#main .saluun-band .project-images--desktop { perspective: 1400px; }
+  main#main .saluun-band .project-link--saluun:hover .saluun-preview { transform: none; }
+  main#main .saluun-band .saluun-preview.is-front { z-index: 3; }
+  main#main .saluun-band .saluun-preview.is-back { z-index: 1; }
+  main#main .saluun-band .saluun-preview--ghost { position: absolute; z-index: 4; margin: 0; pointer-events: none; }
 }
 @media (min-width: 981px) {
   main#main .saluun-band .project-link--saluun { grid-template-columns: minmax(0, .58fr) minmax(0, 1.42fr); align-items: center; gap: clamp(20px, 2.4vw, 34px); }
