@@ -44,3 +44,24 @@ body main#main :is(.contact-content p, .contact-topic p, .contact-company dt, .s
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   body main#main { --lg-fill: rgba(255, 255, 255, .92); }
 }
+
+/* Homepage Saluun block: violet and white waves that drift slowly behind a clear pane */
+body main#main .saluun-band .project-link.project-link--saluun { isolation: isolate; overflow: hidden; background: linear-gradient(135deg, #f1edfe, #fbfaff 55%, #ece7fd); }
+body main#main .saluun-band .project-link.project-link--saluun::before,
+body main#main .saluun-band .project-link.project-link--saluun::after { position: absolute; z-index: -1; inset: 0 auto 0 0; width: 300%; height: 100%; aspect-ratio: auto; border-radius: 0; background: url("wave-violet-back.svg") 0 0 / 33.3333% 100% repeat-x; content: ""; pointer-events: none; animation: saluun-wave 38s linear infinite; }
+body main#main .saluun-band .project-link.project-link--saluun::after { background-image: url("wave-violet-front.svg"); animation-duration: 24s; }
+@keyframes saluun-wave { from { transform: translate3d(-33.3333%, 0, 0); } to { transform: translate3d(0, 0, 0); } }
+@media (prefers-reduced-motion: reduce) {
+  body main#main .saluun-band .project-link.project-link--saluun::before,
+  body main#main .saluun-band .project-link.project-link--saluun::after { animation: none; }
+}
+body main#main .saluun-band .project-link .project-copy {
+  background: linear-gradient(160deg, rgba(255, 255, 255, .58), rgba(255, 255, 255, .24) 50%, rgba(255, 255, 255, .42));
+  -webkit-backdrop-filter: blur(11px) saturate(120%) brightness(1.06);
+  backdrop-filter: blur(11px) saturate(120%) brightness(1.06);
+  box-shadow: inset 1.5px 1.5px 0 #fff, inset -1.5px -1.5px 0 rgba(255, 255, 255, .85), inset 0 0 0 1px rgba(255, 255, 255, .5), inset 0 0 28px rgba(255, 255, 255, .55), 0 2px 4px rgba(0, 0, 0, .06), 0 26px 48px -22px rgba(0, 0, 0, .42);
+}
+body main#main .saluun-band .project-link .project-copy :is(p, .project-meta) { color: #2c2c2e; }
+@media (prefers-reduced-transparency: reduce) {
+  body main#main .saluun-band .project-link .project-copy { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}

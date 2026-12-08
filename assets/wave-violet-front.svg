@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" preserveAspectRatio="none">
+<defs><filter id="s" filterUnits="userSpaceOnUse" x="-300" y="-100" width="1800" height="800"><feGaussianBlur stdDeviation="8"/></filter></defs>
+<g filter="url(#s)" fill="none" stroke-linecap="round">
+<path d="M-900 205C-700 120 -500 120 -300 205S100 290 300 205S700 120 900 205S1300 290 1500 205S1900 120 2100 205S2500 290 2700 205S3100 120 3300 205S3700 290 3900 205" stroke="#8f76ee" stroke-width="46" opacity="0.5"/>
+<path d="M-900 250C-700 165 -500 165 -300 250S100 335 300 250S700 165 900 250S1300 335 1500 250S1900 165 2100 250S2500 335 2700 250S3100 165 3300 250S3700 335 3900 250" stroke="#ffffff" stroke-width="20" opacity="0.95"/>
+<path d="M-900 485C-700 410 -500 410 -300 485S100 560 300 485S700 410 900 485S1300 560 1500 485S1900 410 2100 485S2500 560 2700 485S3100 410 3300 485S3700 560 3900 485" stroke="#a793f3" stroke-width="38" opacity="0.55"/>
+<path d="M-900 525C-700 450 -500 450 -300 525S100 600 300 525S700 450 900 525S1300 600 1500 525S1900 450 2100 525S2500 600 2700 525S3100 450 3300 525S3700 600 3900 525" stroke="#ffffff" stroke-width="16" opacity="0.9"/>
+</g></svg>
