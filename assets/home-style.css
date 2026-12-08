@@ -1,19 +1,17 @@
-/* Homepage only: own display face (self-hosted, SIL OFL), a living headline and
-   buttons made from Lunava's own apps. */
+/* Homepage only: a living headline and
+   buttons (own face, self-hosted, SIL OFL) made from Lunava's own apps. */
 @font-face { font-family: "Bricolage"; src: url("fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
 
-.hero-title, .section-intro h2, .studio-copy h2, .app-tile__title { font-family: "Bricolage", ui-sans-serif, system-ui, sans-serif; }
-.section-intro h2, .studio-copy h2 { font-weight: 620; letter-spacing: -.045em; }
-.hero-title { font-size: clamp(3.4rem, 6.4vw, 6.6rem); font-weight: 650; letter-spacing: -.045em; line-height: .95; }
+/* headings keep the original system face; the own face is only used on the buttons */
 .hero-title__line { display: block; }
 .hero-title__word { display: inline-block; white-space: nowrap; }
-.hero-title__letter { display: inline-block; text-align: center; font-weight: var(--weight, 650); transition: font-weight 260ms cubic-bezier(.22, 1, .36, 1); }
+.hero-title__letter { display: inline-block; text-align: center; font-weight: var(--weight, 390); transition: font-weight 260ms cubic-bezier(.22, 1, .36, 1); }
 .js .hero-title__letter { animation: letter-in 900ms cubic-bezier(.2, 1.15, .35, 1) backwards; animation-delay: calc(var(--n) * 38ms + 150ms); }
 @keyframes letter-in { from { opacity: 0; font-weight: 200; transform: translateY(.45em) rotate(7deg); } }
 
 /* hand drawn stroke under the last word, in the same ink as the hero sketch */
 .hero-title__marked { position: relative; }
-.hero-title__stroke { position: absolute; bottom: -.1em; left: -2%; width: 102%; height: .22em; overflow: visible; fill: none; stroke: #7152b2; stroke-linecap: round; stroke-width: 7; }
+.hero-title__stroke { position: absolute; bottom: -.2em; left: -2%; width: 102%; height: .22em; overflow: visible; fill: none; stroke: #7152b2; stroke-linecap: round; stroke-width: 7; }
 .hero-title__stroke path { stroke-dasharray: 1 1; }
 .js .hero-title__stroke path { animation: stroke-draw 800ms cubic-bezier(.6, 0, .25, 1) 1500ms backwards; }
 @keyframes stroke-draw { from { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } }
@@ -57,3 +55,7 @@
   .js .hero-title__letter, .js .hero-title__stroke path, .lv-tick { animation: none !important; }
   .lv-button::after { display: none; }
 }
+
+/* Parts that fly in from the side must never widen the page: on phones that makes
+   the browser zoom out and shows an empty strip on the right. */
+main#main { overflow-x: clip; }

@@ -30,7 +30,7 @@
       letters.forEach((letter, i) => {
         const distance = Math.hypot(event.clientX - centres[i][0], event.clientY - centres[i][1]);
         const near = Math.max(0, 1 - distance / 160);
-        letter.style.setProperty('--weight', Math.round(650 - near * 390));
+        letter.style.setProperty('--weight', Math.round(390 - near * 190));
       });
     });
     title.addEventListener('pointerleave', () => letters.forEach((letter) => letter.style.removeProperty('--weight')));
