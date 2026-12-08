@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" preserveAspectRatio="none">
+<defs><filter id="s" filterUnits="userSpaceOnUse" x="-300" y="-100" width="1800" height="800"><feGaussianBlur stdDeviation="8"/></filter></defs>
+<g filter="url(#s)" fill="none" stroke-linecap="round">
+<path d="M-1200 150C-1000 60 -800 60 -600 150S-200 240 0 150S400 60 600 150S1000 240 1200 150S1600 60 1800 150S2200 240 2400 150S2800 60 3000 150S3400 240 3600 150" stroke="#7cc4f0" stroke-width="130" opacity="0.75"/>
+<path d="M-1200 390C-1000 310 -800 310 -600 390S-200 470 0 390S400 310 600 390S1000 470 1200 390S1600 310 1800 390S2200 470 2400 390S2800 310 3000 390S3400 470 3600 390" stroke="#93ded2" stroke-width="120" opacity="0.8"/>
+<path d="M-1200 580C-1000 520 -800 520 -600 580S-200 640 0 580S400 520 600 580S1000 640 1200 580S1600 520 1800 580S2200 640 2400 580S2800 520 3000 580S3400 640 3600 580" stroke="#f8c795" stroke-width="110" opacity="0.85"/>
+</g></svg>

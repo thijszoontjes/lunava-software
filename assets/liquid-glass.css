@@ -65,3 +65,31 @@ body main#main .saluun-band .project-link .project-copy :is(p, .project-meta) { 
 @media (prefers-reduced-transparency: reduce) {
   body main#main .saluun-band .project-link .project-copy { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
+
+/* Contact: the same slow drift, in its own blue, aqua and sand */
+body main#main .contact-main,
+body main#main .contact-topics,
+body main#main .contact-apps,
+body main#main .contact-company dl { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(135deg, #e9f1f6, #f6f7f6 55%, #eef1ee); }
+body main#main .contact-main::before,
+body main#main .contact-main::after,
+body main#main .contact-topics::before,
+body main#main .contact-topics::after,
+body main#main .contact-apps::before,
+body main#main .contact-apps::after,
+body main#main .contact-company dl::before,
+body main#main .contact-company dl::after { position: absolute; z-index: -1; inset: 0 auto 0 0; width: 300%; height: 100%; aspect-ratio: auto; border-radius: 0; background: url("wave-sea-back.svg") 0 0 / 33.3333% 100% repeat-x; content: ""; pointer-events: none; animation: saluun-wave 38s linear infinite; }
+body main#main .contact-main::after,
+body main#main .contact-topics::after,
+body main#main .contact-apps::after,
+body main#main .contact-company dl::after { background-image: url("wave-sea-front.svg"); animation-duration: 24s; }
+@media (prefers-reduced-motion: reduce) {
+  body main#main .contact-main::before,
+  body main#main .contact-main::after,
+  body main#main .contact-topics::before,
+  body main#main .contact-topics::after,
+  body main#main .contact-apps::before,
+  body main#main .contact-apps::after,
+  body main#main .contact-company dl::before,
+  body main#main .contact-company dl::after { animation: none; }
+}
