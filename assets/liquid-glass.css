@@ -1,0 +1,46 @@
+/* Neutral Liquid Glass for Saluun and Contact: a flowing wallpaper (no purple,
+   no circles) with clear glass tiles on top, so the colour shines through. */
+body main#main {
+  --lg-fill: linear-gradient(160deg, rgba(255, 255, 255, .62), rgba(255, 255, 255, .34) 52%, rgba(255, 255, 255, .48));
+  --lg-edge: inset 1px 1px 0 rgba(255, 255, 255, .98), inset -1px -1px 0 rgba(255, 255, 255, .75), inset 0 0 0 1px rgba(255, 255, 255, .38), inset 0 10px 22px -12px rgba(255, 255, 255, .9), inset 0 -14px 24px -16px rgba(255, 255, 255, .85), 0 1px 2px rgba(20, 40, 60, .1), 0 22px 44px -22px rgba(20, 40, 60, .45);
+  --lg-blur: blur(16px) saturate(190%) brightness(1.05);
+}
+
+/* wallpaper behind each block */
+body main#main :is(.contact-main, .contact-topics, .contact-apps, .contact-company dl, .saluun-hero, .saluun-booking, .saluun-management, .saluun-language, .saluun-pilot, .saluun-faq-list, .saluun-band .project-link) { background: #e9f1f6 url("glass-wallpaper.svg") center / cover; }
+body main#main :is(.contact-topics, .saluun-management, .saluun-faq-list) { background-position: right bottom; }
+body main#main :is(.contact-apps, .saluun-booking, .saluun-pilot) { background-position: left top; }
+
+/* clear glass tiles */
+body main#main :is(.contact-content, .contact-portrait, .contact-topic, .contact-app, .contact-email, .contact-copy, .saluun-hero-copy, .saluun-hero-screen, .saluun-management-screen, .saluun-shot, .saluun-steps li, .saluun-price-card, .saluun-pilot-steps li, .saluun-language-mark, .saluun-section-heading, .saluun-management-copy, .saluun-pilot-intro, .saluun-language > div:last-child, .saluun-band .project-copy, .saluun-band .project-store-button) { border: 0; background: var(--lg-fill); -webkit-backdrop-filter: var(--lg-blur); backdrop-filter: var(--lg-blur); box-shadow: var(--lg-edge); }
+
+/* headings and text blocks that sat loose on the grey now get their own pane */
+body main#main :is(.saluun-booking .saluun-section-heading, .saluun-management-copy, .saluun-pilot-intro, .saluun-language > div:last-child) { padding: clamp(18px, 2.4vw, 30px); border-radius: 28px; }
+body.saluun-page main#main .saluun-faq .saluun-section-heading { padding: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+body main#main :is(.contact-topics, .contact-apps) h2 { width: fit-content; max-width: 100%; padding: 10px 24px 14px; border-radius: 28px; background: var(--lg-fill); -webkit-backdrop-filter: var(--lg-blur); backdrop-filter: var(--lg-blur); box-shadow: var(--lg-edge); }
+
+/* grouped lists: one glass sheet */
+body main#main :is(.contact-company dl, .saluun-faq-list) { box-shadow: var(--lg-edge); }
+body main#main .contact-company dl > div, body main#main .saluun-faq-list details { background: rgba(255, 255, 255, .62); }
+body main#main .contact-company dl { padding: 12px; }
+body main#main .contact-company dl > div { padding: 14px 18px; border-color: rgba(60, 60, 67, .12); }
+body main#main .contact-company dl > div:first-child { border-radius: 18px 18px 0 0; }
+body main#main .contact-company dl > div:last-child { border-radius: 0 0 18px 18px; }
+body main#main .saluun-faq-list { padding: 12px; }
+body main#main .saluun-faq-list details { padding-inline: 18px; }
+body main#main .saluun-faq-list details:first-child { border-radius: 18px 18px 0 0; }
+body main#main .saluun-faq-list details:last-child { border-radius: 0 0 18px 18px; }
+
+/* stronger text so it stays readable over the colour */
+body main#main :is(.contact-content p, .contact-topic p, .contact-company dt, .saluun-lead, .saluun-hero-note, .saluun-section-heading > p, .saluun-management-copy > p, .saluun-pilot-intro > p, .saluun-steps p, .saluun-band .project-copy p) { color: #2c2c2e; }
+
+@media (max-width: 620px) {
+  body main#main :is(.saluun-booking .saluun-section-heading, .saluun-management-copy, .saluun-pilot-intro, .saluun-language > div:last-child) { padding: 18px 16px; border-radius: 22px; }
+  body main#main :is(.contact-topics, .contact-apps) h2 { padding: 8px 16px 12px; border-radius: 22px; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  body main#main { --lg-fill: #fff; --lg-blur: none; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  body main#main { --lg-fill: rgba(255, 255, 255, .92); }
+}
