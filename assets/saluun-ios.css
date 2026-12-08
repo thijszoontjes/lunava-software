@@ -1,12 +1,13 @@
 /* Saluun detail pages (all languages) in the iOS style of the homepage:
-   colour wallpapers, frosted glass, big radii and pill buttons. */
+   neutral greys, white tiles, big radii and pill buttons. */
 body.saluun-page {
-  --glass: linear-gradient(165deg, rgba(255, 255, 255, .74), rgba(255, 255, 255, .44) 55%, rgba(255, 255, 255, .6));
-  --glass-shadow: inset 0 1px 1px #fff, inset 0 0 0 1px rgba(255, 255, 255, .55), inset 0 0 24px rgba(255, 255, 255, .3), 0 20px 40px -24px rgba(48, 32, 78, .42);
-  --glass-blur: blur(18px) saturate(185%);
-  --wall-violet: radial-gradient(60% 70% at 0% 0%, #cfc2ff 0%, transparent 70%), radial-gradient(55% 65% at 100% 0%, #b9e2ff 0%, transparent 70%), radial-gradient(60% 70% at 85% 100%, #ffc9dd 0%, transparent 70%), #e9e4fb;
-  --wall-warm: radial-gradient(60% 70% at 0% 0%, #ffd9c2 0%, transparent 70%), radial-gradient(60% 70% at 100% 100%, #cfc2ff 0%, transparent 70%), radial-gradient(50% 60% at 100% 0%, #ffc9dd 0%, transparent 70%), #f5e8ee;
-  background: radial-gradient(60rem 40rem at 100% 0%, rgba(185, 226, 255, .35), transparent 70%), radial-gradient(55rem 40rem at 0% 45%, rgba(255, 201, 221, .28), transparent 70%), #f7f5fb;
+  --glass: #fff;
+  --glass-shadow: 0 1px 2px rgba(0, 0, 0, .05), 0 14px 30px -22px rgba(0, 0, 0, .28);
+  --glass-blur: none;
+  --wall: #f2f2f2;
+  --accent: #1c1c1e;
+  --accent-dark: #000;
+  background: #fff;
 }
 
 /* header */
@@ -14,7 +15,7 @@ body.saluun-page {
 .saluun-page .nav .saluun-nav-cta { border-radius: 99px; }
 
 /* hero */
-.saluun-page .saluun-hero { position: relative; isolation: isolate; overflow: hidden; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(20px, 2.6vw, 36px); margin-top: 24px; padding: clamp(18px, 2.4vw, 32px); border-radius: 46px; background: var(--wall-violet); }
+.saluun-page .saluun-hero { position: relative; isolation: isolate; overflow: hidden; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(20px, 2.6vw, 36px); margin-top: 24px; padding: clamp(18px, 2.4vw, 32px); border-radius: 46px; background: var(--wall); }
 .saluun-page .saluun-hero-copy { padding: clamp(22px, 2.8vw, 38px); border-radius: 32px; background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow); }
 .saluun-page .saluun-hero h1 { font-size: clamp(2.4rem, 3.3vw, 3.1rem); }
 
@@ -28,33 +29,33 @@ body.saluun-page {
 /* section wallpapers */
 .saluun-page .saluun-booking,
 .saluun-page .saluun-management { margin-top: 72px; padding: clamp(20px, 3.4vw, 46px); border-radius: 46px; }
-.saluun-page .saluun-booking { background: var(--wall-warm); }
-.saluun-page .saluun-management { background: var(--wall-violet); }
+.saluun-page .saluun-booking { background: var(--wall); }
+.saluun-page .saluun-management { background: var(--wall); }
 
 .saluun-page .saluun-steps li { border: 0; border-radius: 26px; background: var(--glass); box-shadow: var(--glass-shadow); }
-.saluun-page .saluun-steps li > span { border-radius: 10px; background: linear-gradient(150deg, #8f76f2, #5f49c4); color: #fff; }
+.saluun-page .saluun-steps li > span { border-radius: 10px; background: #1c1c1e; color: #fff; }
 
 .saluun-page .saluun-language,
 .saluun-page .saluun-pilot { border: 0; border-radius: 40px; }
-.saluun-page .saluun-language { margin-top: 72px; background: var(--wall-warm); box-shadow: none; }
+.saluun-page .saluun-language { margin-top: 72px; background: var(--wall); box-shadow: none; }
 .saluun-page .saluun-language-mark { border: 0; border-radius: 24px; background: var(--glass); box-shadow: var(--glass-shadow); }
-.saluun-page .saluun-pilot { margin-top: 72px; background: var(--wall-violet); }
-.saluun-page .saluun-pilot-steps li { padding: 12px 14px; border-radius: 18px; background: rgba(255, 255, 255, .55); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6); }
+.saluun-page .saluun-pilot { margin-top: 72px; background: var(--wall); }
+.saluun-page .saluun-pilot-steps li { padding: 12px 14px; border-radius: 18px; background: #fff; }
 .saluun-page .saluun-price-card { border: 0; border-radius: 32px; background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow); }
 
 /* questions as an iOS grouped list */
 .saluun-page .saluun-faq { padding-top: 72px; }
-.saluun-page .saluun-faq-list { padding-inline: clamp(18px, 2.6vw, 30px); border: 0; border-radius: 30px; background: rgba(255, 255, 255, .82); box-shadow: var(--glass-shadow); }
-.saluun-page .saluun-faq-list details { border-color: rgba(62, 53, 112, .12); }
+.saluun-page .saluun-faq-list { padding-inline: clamp(18px, 2.6vw, 30px); border: 0; border-radius: 30px; background: #f2f2f2; box-shadow: var(--glass-shadow); }
+.saluun-page .saluun-faq-list details { border-color: rgba(60, 60, 67, .12); }
 .saluun-page .saluun-faq-list details:last-child { border-bottom: 0; }
 
-/* closing block: dark wallpaper */
-.saluun-page .saluun-final-cta { border: 0; border-radius: 40px; background: radial-gradient(60% 90% at 0% 0%, #5b3fa8 0%, transparent 70%), radial-gradient(60% 90% at 100% 100%, #1f5f8f 0%, transparent 70%), radial-gradient(40% 70% at 90% 0%, #8c3f7d 0%, transparent 70%), #221b33; }
+/* closing block: dark */
+.saluun-page .saluun-final-cta { border: 0; border-radius: 40px; background: #1c1c1e; }
 .saluun-page .saluun-final-cta :is(h2, .saluun-eyebrow, p) { color: #fff; }
-.saluun-page .saluun-final-cta .saluun-button { border-color: #fff; background: #fff; color: #231d2b; }
+.saluun-page .saluun-final-cta .saluun-button { border-color: #fff; background: #fff; color: #1c1c1e; }
 
 /* pill buttons */
-.saluun-page .saluun-button { padding-inline: 24px; border-radius: 99px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 14px 26px -16px rgba(60, 40, 140, .8); }
+.saluun-page .saluun-button { padding-inline: 24px; border-radius: 99px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 14px 26px -16px rgba(0, 0, 0, .6); }
 
 @media (max-width: 1000px) {
   .saluun-page .saluun-hero { grid-template-columns: minmax(0, 1fr); }
@@ -87,3 +88,19 @@ body.saluun-page {
   .saluun-page .saluun-hero .saluun-actions { align-items: flex-start; }
   .saluun-page .saluun-hero .saluun-quick-facts { justify-content: start; }
 }
+
+/* neutral instead of the older purple accents in site.css */
+.saluun-page :is(.saluun-eyebrow, .saluun-quick-facts li, .saluun-quick-facts li::before, .saluun-price-label, .saluun-language-mark span, .saluun-shot figcaption span, .saluun-hero-screen figcaption span, .saluun-management-screen figcaption span) { color: #6e6e73; }
+.saluun-page :is(h1, h2, h3, summary, .saluun-price, .saluun-language-mark, .saluun-secondary-link, .saluun-secondary-link span, .saluun-pilot-steps li span, .saluun-faq-list summary::after, .saluun-shot figcaption strong, figcaption strong) { color: #1c1c1e; }
+.saluun-page :is(.saluun-lead, .saluun-hero-note, .saluun-section-heading > p, .saluun-management-copy > p, .saluun-pilot-intro > p, .saluun-pilot-steps li, .saluun-price-period, .saluun-price-note, .saluun-steps p, .saluun-faq-answer p, .saluun-language > div > p) { color: #55555a; }
+.saluun-page .saluun-final-cta :is(h2, .saluun-eyebrow, p) { color: #fff; }
+.saluun-page .saluun-pilot-steps li span { background: #f2f2f2; }
+.saluun-page :is(.site-header, .site-footer) { border-color: rgba(60, 60, 67, .14); }
+.saluun-page .saluun-language-toggle { background: #f2f2f2; box-shadow: none; }
+.saluun-page .saluun-language-toggle-label, .saluun-page .saluun-language-toggle a { color: #55555a; }
+.saluun-page .saluun-language-toggle a:hover { background: #e5e5e5; color: #000; }
+.saluun-page .saluun-language-toggle a[aria-current="page"] { background: #1c1c1e; color: #fff; }
+.saluun-page .nav a:not(.saluun-nav-cta):hover { color: #000; }
+.saluun-page :focus-visible { outline-color: #007aff; }
+.saluun-page .saluun-quick-facts li::before { color: #6e6e73; }
+.saluun-page .saluun-faq-list summary::after { color: #1c1c1e; }
