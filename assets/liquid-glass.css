@@ -93,3 +93,11 @@ body main#main .contact-company dl::after { background-image: url("wave-sea-fron
   body main#main .contact-company dl::before,
   body main#main .contact-company dl::after { animation: none; }
 }
+
+/* Contact: every block gets its own wave, same colours */
+body main#main .contact-topics::before { background-image: url("wave-sea2-back.svg"); animation-duration: 30s; animation-direction: reverse; }
+body main#main .contact-topics::after { background-image: url("wave-sea2-front.svg"); animation-duration: 19s; animation-direction: reverse; }
+body main#main .contact-apps::before { background-image: url("wave-sea3-back.svg"); animation-duration: 52s; animation-direction: normal; }
+body main#main .contact-apps::after { background-image: url("wave-sea3-front.svg"); animation-duration: 34s; animation-direction: normal; }
+body main#main .contact-company dl::before { background-image: url("wave-sea4-back.svg"); animation-duration: 60s; animation-direction: reverse; }
+body main#main .contact-company dl::after { background-image: url("wave-sea4-front.svg"); animation-duration: 42s; animation-direction: reverse; }
