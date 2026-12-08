@@ -18,7 +18,8 @@
     { id: 'geowimble', name: 'GeoWimble', src: 'assets/branding/geowimble-app-icon.png', href: 'geowimble/' },
     { id: 'pagevane', name: 'Pagevane', src: 'assets/branding/pagevane-app-icon.png', href: 'pagevane/' },
     { id: 'crimpnest', name: 'Crimpnest', src: 'assets/branding/crimpnest-app-icon.png', href: 'crimpnest/' },
-    { id: 'tablepetal', name: 'Tablepetal', src: 'assets/branding/tablepetal-app-icon.png', href: 'tablepetal/' }
+    { id: 'tablepetal', name: 'Tablepetal', src: 'assets/branding/tablepetal-app-icon.png', href: 'tablepetal/' },
+    { id: 'duelgrove', name: 'Duelgrove', src: 'assets/branding/duelgrove-app-icon.png', href: 'duelgrove/' }
   ];
 
   const BASE = root.dataset.smashBase || '';
