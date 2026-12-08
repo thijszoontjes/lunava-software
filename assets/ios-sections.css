@@ -67,3 +67,18 @@ main#main .saluun-preview { border: 5px solid rgba(255, 255, 255, .6); border-ra
 main#main .saluun-band .project-cta, main#main .youtube-project .project-cta, main#main .extension-project .project-cta, main#main .project-cta span { text-decoration: none; }
 /* keep the small label readable on the brightest part of the wallpaper */
 main#main .extension-project .project-meta { color: #fff; text-shadow: 0 1px 6px rgba(40, 10, 60, .55); }
+
+/* Saluun: narrower text panel, much bigger screenshots, stacked diagonally */
+@media (min-width: 621px) {
+  main#main .saluun-band .project-images--desktop { display: block; width: 100%; min-height: 0; }
+  main#main .saluun-band .saluun-preview--primary { width: 90%; }
+  main#main .saluun-band .saluun-preview--secondary { width: 70%; margin: -20% 0 0 30%; transform: none; }
+  main#main .saluun-band .project-link--saluun:hover .saluun-preview--primary { transform: translateY(-5px); }
+  main#main .saluun-band .project-link--saluun:hover .saluun-preview--secondary { transform: translateY(-5px); }
+}
+@media (min-width: 981px) {
+  main#main .saluun-band .project-link--saluun { grid-template-columns: minmax(0, .58fr) minmax(0, 1.42fr); align-items: center; gap: clamp(20px, 2.4vw, 34px); }
+}
+@media (min-width: 621px) and (max-width: 980px) {
+  main#main .saluun-band .project-link--saluun { grid-template-columns: minmax(0, 1fr); }
+}
