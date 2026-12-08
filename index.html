@@ -47,11 +47,13 @@
   <link rel="icon" href="assets/branding/favicon-48.png" type="image/png" sizes="48x48">
   <link rel="icon" href="assets/branding/favicon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="assets/branding/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/site.css?v=20261208-glass4">
+  <link rel="stylesheet" href="assets/site.css?v=20261208-glass5">
   <link rel="stylesheet" href="assets/the-last-train.css?v=20261105-last-train-layout">
   <link rel="stylesheet" href="assets/consent.css?v=20261023-analytics-consent">
-  <link rel="stylesheet" href="assets/app-glass.css?v=20261208-glass4">
+  <link rel="stylesheet" href="assets/app-glass.css?v=20261208-glass5">
   <link rel="stylesheet" href="assets/hero-build.css?v=20261208-build1">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/home-style.css?v=20261208-style2">
   <title>Lunava Software | Android Apps &amp; Digital Projects</title>
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -88,14 +90,14 @@
     <section class="hero wrap" id="top">
       <div class="hero-copy">
         <p class="hero-eyebrow" data-reveal>Independent software studio <span aria-hidden="true">·</span> The Netherlands</p>
-        <h1 class="hero-title">
-          <span class="mask"><span data-line style="--i: 0">Android apps,</span></span>
-          <span class="mask"><span data-line style="--i: 1">calm and private.</span></span>
+        <h1 class="hero-title" aria-label="Android apps, calm and private.">
+          <span class="hero-title__line" aria-hidden="true"><span class="hero-title__word"><span class="hero-title__letter" style="--n: 0">A</span><span class="hero-title__letter" style="--n: 1">n</span><span class="hero-title__letter" style="--n: 2">d</span><span class="hero-title__letter" style="--n: 3">r</span><span class="hero-title__letter" style="--n: 4">o</span><span class="hero-title__letter" style="--n: 5">i</span><span class="hero-title__letter" style="--n: 6">d</span></span> <span class="hero-title__word"><span class="hero-title__letter" style="--n: 7">a</span><span class="hero-title__letter" style="--n: 8">p</span><span class="hero-title__letter" style="--n: 9">p</span><span class="hero-title__letter" style="--n: 10">s</span><span class="hero-title__letter" style="--n: 11">,</span></span></span>
+          <span class="hero-title__line" aria-hidden="true"><span class="hero-title__word"><span class="hero-title__letter" style="--n: 12">c</span><span class="hero-title__letter" style="--n: 13">a</span><span class="hero-title__letter" style="--n: 14">l</span><span class="hero-title__letter" style="--n: 15">m</span></span> <span class="hero-title__word"><span class="hero-title__letter" style="--n: 16">a</span><span class="hero-title__letter" style="--n: 17">n</span><span class="hero-title__letter" style="--n: 18">d</span></span> <span class="hero-title__word hero-title__marked"><span class="hero-title__letter" style="--n: 19">p</span><span class="hero-title__letter" style="--n: 20">r</span><span class="hero-title__letter" style="--n: 21">i</span><span class="hero-title__letter" style="--n: 22">v</span><span class="hero-title__letter" style="--n: 23">a</span><span class="hero-title__letter" style="--n: 24">t</span><span class="hero-title__letter" style="--n: 25">e</span><span class="hero-title__letter" style="--n: 26">.</span><svg class="hero-title__stroke" viewBox="0 0 300 30" preserveAspectRatio="none"><path d="M5 21C62 9 148 5 205 9s68 8 90 2" pathLength="1"/></svg></span></span>
         </h1>
         <p class="hero-text" data-reveal style="--delay: 260ms">Independent Android apps with calm interfaces and a clear purpose. Tunebeat and Stowmark need no account, and Sunrise Alarm keeps its insights on your device.</p>
         <div class="hero-actions" data-reveal style="--delay: 340ms">
-          <a class="button" href="apps/">See all apps <span aria-hidden="true">→</span></a>
-          <a class="hero-link" href="saluun/">Booking software for salons <span aria-hidden="true">→</span></a>
+          <a class="lv-button lv-button--ink" href="apps/">See all apps <span class="lv-pile" aria-hidden="true"><img src="assets/branding/tunebeat-icon.png" alt="" width="34" height="34"><img src="assets/branding/sunrise-alarm-icon.png" alt="" width="34" height="34"><img src="assets/branding/securesets-app-icon.png" alt="" width="34" height="34"></span></a>
+          <a class="lv-button lv-button--glass" href="saluun/">Booking software for salons <span class="lv-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.500 5h11A2.500 2.500 0 0 1 20 7.500v10a2.500 2.500 0 0 1-2.500 2.500h-11A2.500 2.500 0 0 1 4 17.500zM8 3v4M16 3v4M4 10h16"/><path class="lv-tick" d="m8.500 15 2.500 2 4.500-4.500" pathLength="1"/></svg></span></a>
         </div>
       </div>
       <figure class="hero-image" aria-label="Screens from SecureSets and Sunrise Alarm">
@@ -116,8 +118,8 @@
         <div class="section-intro__side">
           <p>Android apps with calm interfaces and clear purposes.</p>
           <div class="section-intro__actions">
-            <a class="button" href="apps/">See all apps <span aria-hidden="true">→</span></a>
-            <a class="button button--outline" href="play/">Play a game <span aria-hidden="true">→</span></a>
+            <a class="lv-button lv-button--ink" href="apps/">See all apps <span class="lv-pile" aria-hidden="true"><img src="assets/branding/tunebeat-icon.png" alt="" width="34" height="34"><img src="assets/branding/sunrise-alarm-icon.png" alt="" width="34" height="34"><img src="assets/branding/securesets-app-icon.png" alt="" width="34" height="34"></span></a>
+            <a class="lv-button lv-button--glass" href="play/">Play a game <span class="lv-badge lv-badge--blocks" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="6" rx="1.500"/><rect x="5" y="10" width="8" height="6" rx="1.500"/><rect x="8" y="17" width="11" height="5" rx="1.500"/></svg></span></a>
           </div>
         </div>
       </div>
@@ -398,8 +400,9 @@
     </div>
   </footer>
   <script src="https://apis.google.com/js/platform.js" async defer></script>
+  <script src="assets/home-style.js?v=20261208-style2" defer></script>
   <script src="assets/hero-build.js?v=20261208-build1" defer></script>
-  <script src="assets/app-glass.js?v=20261208-glass4" defer></script>
+  <script src="assets/app-glass.js?v=20261208-glass5" defer></script>
   <script src="assets/site.js?v=20261208-duelgrove1" defer></script>
 </body>
 </html>

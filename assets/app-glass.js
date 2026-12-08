@@ -17,10 +17,10 @@
   const GAP = 12;
   const OPEN = 288;
   const SMALLEST = 0.56; // how far right neighbours may shrink before a tile opens leftwards
-  const STIFFNESS = 190;
-  const DAMPING = 22; // slightly under critical: a soft, small overshoot
+  const STIFFNESS = 520;
+  const DAMPING = 40; // quick, slightly under critical: a very small overshoot
 
-  const tiles = items.map(() => ({ now: {}, speed: {}, goal: {} }));
+  const tiles = items.map(() => ({ now: {}, speed: {}, goal: {}, drawn: {} }));
   const box = { now: {}, speed: {}, goal: {} }; // height of the grid
   const springs = [...tiles, box];
   let live = false;
@@ -91,12 +91,15 @@
   }
 
   function paint(index) {
-    const { now } = tiles[index];
+    const tile = tiles[index];
+    const { now, drawn } = tile;
     const { style } = items[index];
-    style.setProperty('--x', `${now.x}px`);
-    style.setProperty('--y', `${now.y}px`);
-    style.setProperty('--size', `${now.size}px`);
-    style.setProperty('--p', now.p.toFixed(4));
+    const place = `translate3d(${now.x.toFixed(2)}px, ${now.y.toFixed(2)}px, 0)`;
+    const size = `${now.size.toFixed(2)}px`;
+    const progress = now.p.toFixed(3);
+    if (drawn.place !== place) style.transform = drawn.place = place;
+    if (drawn.size !== size) style.setProperty('--size', drawn.size = size);
+    if (drawn.p !== progress) style.setProperty('--p', drawn.p = progress);
   }
 
   function paintBox() {
@@ -117,7 +120,8 @@
   }
 
   function step(time) {
-    let left = Math.min(0.05, (time - last) / 1000);
+    // keep real-time speed when frames are slow, but never jump more than 100ms
+    let left = Math.max(0, Math.min(0.1, (time - last) / 1000));
     last = time;
     while (left > 0) {
       const dt = Math.min(left, 1 / 240);
@@ -151,11 +155,13 @@
     if (index === wanted) return;
     wanted = index;
     window.clearTimeout(timer);
-    timer = window.setTimeout(() => {
+    const apply = () => {
       open = index;
       entry = index < 0 ? null : { ...tiles[index].now };
       move();
-    }, delay);
+    };
+    if (delay) timer = window.setTimeout(apply, delay);
+    else apply();
   }
 
   function enable() {
@@ -177,6 +183,7 @@
     stage.classList.remove('is-live');
     list.classList.remove('is-live');
     list.removeAttribute('style');
+    tiles.forEach((tile) => { tile.drawn = {}; });
     items.forEach((item) => {
       item.classList.remove('is-open');
       item.removeAttribute('style');
@@ -206,15 +213,15 @@
     }
     if (index < 0) return;
 
-    const tileBox = items[index].getBoundingClientRect();
-    items[index].firstElementChild.style.setProperty('--mx', `${event.clientX - tileBox.left}px`);
-    items[index].firstElementChild.style.setProperty('--my', `${event.clientY - tileBox.top}px`);
+    // from the spring values, so no layout has to be measured while moving
+    items[index].firstElementChild.style.setProperty('--mx', `${x - tiles[index].now.x}px`);
+    items[index].firstElementChild.style.setProperty('--my', `${y - tiles[index].now.y}px`);
 
     if (index === open) {
       window.clearTimeout(timer);
       wanted = open;
     } else {
-      show(index, open < 0 ? 90 : 60);
+      show(index, 0);
     }
   });
 
@@ -226,7 +233,7 @@
   });
 
   stage.addEventListener('pointerleave', () => {
-    if (live && !list.querySelector(':focus-visible')) show(-1, 140);
+    if (live && !list.querySelector(':focus-visible')) show(-1, 90);
   });
   list.addEventListener('focusout', (event) => {
     if (live && !list.contains(event.relatedTarget)) show(-1, 0);
