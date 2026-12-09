@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f5f0">
-  <meta name="description" content="Plan strength workouts, create AI routines around your focus areas, log every set, and track your progress with SecureSets for Android.">
+  <meta name="description" content="Plan strength workouts with on-device AI, log sets with RPE, warm-ups and supersets, see your training calendar and track your progress with SecureSets for Android.">
   <meta property="og:title" content="SecureSets — Workout planner, AI routines &amp; progress tracker">
-  <meta property="og:description" content="Plan strength workouts, create AI routines around your focus areas, log every set, and track your progress with SecureSets for Android.">
+  <meta property="og:description" content="Plan strength workouts with on-device AI, log sets with RPE, warm-ups and supersets, see your training calendar and track your progress with SecureSets for Android.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lunavasoftware.nl/securesets/">
   <link rel="canonical" href="https://lunavasoftware.nl/securesets/">
@@ -106,6 +106,7 @@
     .hero-shot .phone-frame { width: 100%; }
     .hero-shot figcaption { padding: 11px 8px 5px; color: var(--muted); font-size: 12px; text-align: center; }
     .phone-frame { position: relative; display: block; width: min(100%, 210px); aspect-ratio: 93 / 203; overflow: hidden; padding: 7px 6px; border: 1px solid rgba(255, 255, 255, .24); border-radius: 34px; background: linear-gradient(145deg, #403c46, #17151b 28%, #29262f 72%, #111014); box-shadow: 0 22px 48px rgba(37, 33, 38, .2), inset 0 0 0 1px rgba(0, 0, 0, .35); transition: transform .45s cubic-bezier(.2,.75,.3,1), box-shadow .45s ease; }
+    .phone-frame.is-916 { aspect-ratio: 9 / 16; }
     .phone-frame::after { position: absolute; top: 4px; left: 50%; width: 18%; height: 4px; border-radius: 99px; background: #08090d; content: ""; transform: translateX(-50%); }
     .phone-frame img { display: block; width: 100%; height: 100%; border-radius: 27px; background: var(--paper); object-fit: contain; }
     .section { padding: 78px 0; border-top: 1px solid var(--line); }
@@ -299,7 +300,7 @@
       <div class="hero-copy">
         <p class="eyebrow">Plan with purpose. Track every lift.</p>
         <h1 id="hero-title">Build your plan.<br><span>Own your progress.</span></h1>
-        <p>Create workouts yourself or let on-device AI build one around the muscle groups you want to focus on. Log sets with last-session numbers at hand, then watch your training history add up.</p>
+        <p>Create workouts yourself or let on-device AI build one around the muscle groups you want to focus on. Log sets with last-session numbers at hand, mark warm-up and drop sets, add RPE and supersets, then watch your training history add up.</p>
         <div class="cta-row">
           <a class="button" href="https://play.google.com/store/apps/details?id=com.securesets.app&amp;utm_source=securesets_site&amp;utm_medium=website&amp;utm_campaign=ss_first10_2026-10&amp;utm_content=hero_cta">Get SecureSets on Google Play</a>
           <p class="cta-note">Free to install · Optional Pro</p>
@@ -310,8 +311,8 @@
         </ul>
       </div>
       <figure class="hero-shot">
-        <span class="phone-frame"><img src="../assets/screens/securesets/03-routines.jpg?v=20261028-app-captures" alt="SecureSets routines screen with AI planning, routine search and saved training plans" width="576" height="1280" fetchpriority="high"></span>
-        <figcaption>Plan with AI or build a routine yourself.</figcaption>
+        <span class="phone-frame is-916"><img src="../assets/screens/securesets/v2-logging.jpg?v=20261209-app-captures" alt="SecureSets workout log with supersets, set types and RPE" width="576" height="1024" fetchpriority="high"></span>
+        <figcaption>Log warm-ups, drop sets, RPE and supersets.</figcaption>
       </figure>
     </section>
 
@@ -331,47 +332,69 @@
           <article class="step">
             <span class="step-number" aria-hidden="true">02</span>
             <h3>Log every set</h3>
-            <p>Record reps and weight with your previous numbers close by, and use the built-in rest timer.</p>
+            <p>Record reps and weight with your previous numbers close by. Mark warm-up, drop and failure sets, add RPE, link supersets and use the built-in rest timer.</p>
           </article>
           <article class="step">
             <span class="step-number" aria-hidden="true">03</span>
             <h3>See the progress</h3>
-            <p>Your workout history keeps building. Pro unlocks detailed lift charts and training insights from that history.</p>
+            <p>A month calendar shows the days you trained, and your history keeps building. Pro unlocks detailed lift charts and training insights from it.</p>
           </article>
         </div>
         <div class="screens" aria-label="SecureSets app screens">
           <figure class="screen">
-            <span class="phone-frame"><img src="../assets/screens/securesets/01-workout-summary.jpg?v=20261028-app-captures" alt="SecureSets completed workout summary with logged sets, lifted volume and new estimated records" width="576" height="1280" loading="lazy" decoding="async"></span>
-            <figcaption><strong>Workout summary</strong>Review your sets, lifting volume and new estimated records.</figcaption>
+            <span class="phone-frame is-916"><img src="../assets/screens/securesets/v2-home.jpg?v=20261209-app-captures" alt="SecureSets home screen with the next session, a Start workout button and AI workout card" width="576" height="1024" loading="lazy" decoding="async"></span>
+            <figcaption><strong>Your next session</strong>Start the planned workout in one tap.</figcaption>
           </figure>
           <figure class="screen">
-            <span class="phone-frame"><img src="../assets/screens/securesets/02-ai-focus-areas.jpg?v=20261028-app-captures" alt="SecureSets AI focus-area screen with arms selected among six muscle groups" width="576" height="1280" loading="lazy" decoding="async"></span>
-            <figcaption><strong>AI focus areas</strong>Select up to three muscles; AI prioritizes matching exercises.</figcaption>
+            <span class="phone-frame is-916"><img src="../assets/screens/securesets/v2-routines.jpg?v=20261209-app-captures" alt="SecureSets routines screen with Plan with AI, Create routine, search and training plans" width="576" height="1024" loading="lazy" decoding="async"></span>
+            <figcaption><strong>Routines you can reuse</strong>Plan with AI, import a shared routine or build your own.</figcaption>
           </figure>
           <figure class="screen">
-            <span class="phone-frame"><img src="../assets/screens/securesets/11-routine-details.jpg?v=20261028-app-captures" alt="SecureSets routine details with exercises, training targets and a Start workout action" width="576" height="1280" loading="lazy" decoding="async"></span>
-            <figcaption><strong>Routines you can reuse</strong>Review the plan, then start or edit your routine.</figcaption>
+            <span class="phone-frame is-916"><img src="../assets/screens/securesets/v2-logging.jpg?v=20261209-app-captures" alt="SecureSets workout log with a superset, warm-up and drop set markers and RPE" width="576" height="1024" loading="lazy" decoding="async"></span>
+            <figcaption><strong>Log every set</strong>Warm-up, drop and failure sets, RPE and supersets.</figcaption>
           </figure>
           <figure class="screen">
-            <span class="phone-frame"><img src="../assets/screens/securesets/04-pro-progression.jpg?v=20261028-app-captures" alt="SecureSets Pro example chart showing estimated bench press strength over six weeks" width="576" height="1280" loading="lazy" decoding="async"></span>
-            <figcaption><strong>Strength progression</strong>Example chart; your Pro trends use workouts you have logged.</figcaption>
+            <span class="phone-frame is-916"><img src="../assets/screens/securesets/v2-set-options.jpg?v=20261209-app-captures" alt="SecureSets set options sheet with set type and RPE choices" width="576" height="1024" loading="lazy" decoding="async"></span>
+            <figcaption><strong>Set type and RPE</strong>Tap a set number to choose its type and how hard it felt.</figcaption>
           </figure>
           <figure class="screen">
-            <span class="phone-frame"><img src="../assets/screens/securesets/05-lifetime-stats.jpg?v=20261028-app-captures" alt="SecureSets lifetime stats with workouts, training totals and a Pro lock on total lifted weight" width="576" height="1280" loading="lazy" decoding="async"></span>
-            <figcaption><strong>Lifetime stats</strong>Your workout history stays saved; Pro unlocks total lifted weight.</figcaption>
+            <span class="phone-frame is-916"><img src="../assets/screens/securesets/v2-history.jpg?v=20261209-app-captures" alt="SecureSets session history with a month calendar and the sessions of the selected day" width="576" height="1024" loading="lazy" decoding="async"></span>
+            <figcaption><strong>Month calendar</strong>See the days you trained and filter by day.</figcaption>
           </figure>
           <figure class="screen">
-            <span class="phone-frame"><img src="../assets/screens/securesets/06-weight-per-exercise.jpg?v=20261028-app-captures" alt="SecureSets total weight per exercise with search, muscle filters and Pro-locked top three" width="576" height="1280" loading="lazy" decoding="async"></span>
-            <figcaption><strong>Total weight per exercise</strong>Search and filter your totals; Pro reveals the top three.</figcaption>
+            <span class="phone-frame is-916"><img src="../assets/screens/securesets/v2-reminders.jpg?v=20261209-app-captures" alt="SecureSets settings with training reminders for chosen weekdays and time" width="576" height="1024" loading="lazy" decoding="async"></span>
+            <figcaption><strong>Training reminders</strong>Optional local reminders on the days you pick.</figcaption>
           </figure>
           <figure class="screen">
-            <span class="phone-frame"><img src="../assets/screens/securesets/07-favorite-exercises.jpg?v=20261028-app-captures" alt="SecureSets lifetime stats with the third most-trained exercise visible and Pro unlock for favorites" width="576" height="1104" loading="lazy" decoding="async"></span>
-            <figcaption><strong>Your go-to exercises</strong>Pro reveals your top three most-trained exercises.</figcaption>
+            <span class="phone-frame is-916"><img src="../assets/screens/securesets/v2-export.jpg?v=20261209-app-captures" alt="SecureSets settings with CSV export and import from Hevy, Strong and FitNotes" width="576" height="1024" loading="lazy" decoding="async"></span>
+            <figcaption><strong>Your data, portable</strong>Export to CSV, import from Hevy, Strong or FitNotes.</figcaption>
           </figure>
           <figure class="screen">
-            <span class="phone-frame"><img src="../assets/screens/securesets/08-progress.jpg?v=20261028-app-captures" alt="SecureSets Progress screen with monthly sessions, logged lifts, sets and training insights" width="576" height="1280" loading="lazy" decoding="async"></span>
-            <figcaption><strong>Progress at a glance</strong>See recent training, lift activity and workout insights.</figcaption>
+            <span class="phone-frame is-916"><img src="../assets/screens/securesets/v2-themes.jpg?v=20261209-app-captures" alt="SecureSets appearance settings with Studio, Graphite, Violet, Forest and Rose themes" width="576" height="1024" loading="lazy" decoding="async"></span>
+            <figcaption><strong>Five themes</strong>Icons and illustrations follow the theme you choose.</figcaption>
           </figure>
+          <figure class="screen">
+            <span class="phone-frame is-916"><img src="../assets/screens/securesets/v2-pro.jpg?v=20261209-app-captures" alt="SecureSets Pro page with yearly and monthly plans and a Get Pro button" width="576" height="1024" loading="lazy" decoding="async"></span>
+            <figcaption><strong>SecureSets Pro</strong>Clear plans with the price straight from Google Play.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="new" aria-labelledby="new-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">New in SecureSets</p>
+          <h2 id="new-title">Train the way you actually train.</h2>
+          <p>Free features that make logging more precise and your data truly yours.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><span class="step-number" aria-hidden="true">W</span><h3>Set types and RPE</h3><p>Mark working, warm-up, drop and failure sets and note how hard each felt. Warm-ups never count toward volume or records.</p></article>
+          <article class="step"><span class="step-number" aria-hidden="true">A+B</span><h3>Supersets</h3><p>Link exercises so there is no rest between them. The rest timer starts after the last exercise of the superset.</p></article>
+          <article class="step"><span class="step-number" aria-hidden="true">31</span><h3>Month calendar</h3><p>See the days you trained at a glance and tap a day to show just that day's sessions.</p></article>
+          <article class="step"><span class="step-number" aria-hidden="true">&#9201;</span><h3>Training reminders</h3><p>Optional local reminders on the weekdays and time you choose. Nothing leaves your phone; Android asks for notification permission when you switch it on.</p></article>
+          <article class="step"><span class="step-number" aria-hidden="true">CSV</span><h3>Export and import</h3><p>Export your history as CSV and import files from Hevy, Strong or FitNotes. The format is detected for you.</p></article>
+          <article class="step"><span class="step-number" aria-hidden="true">5</span><h3>Five themes</h3><p>Studio, Graphite, Violet, Forest and Rose. Icons and illustrations follow the theme you pick.</p></article>
         </div>
       </div>
     </section>
@@ -392,8 +415,8 @@
           <p class="price-note">Free to install with ads. In the Netherlands, Pro is €2.99/month or €19.99/year. Rose is also available as a €2.99 one-time unlock; prices vary by country.</p>
         </div>
         <figure class="pro-shot">
-          <span class="phone-frame"><img src="../assets/screens/securesets/04-pro-progression.jpg?v=20261028-app-captures" alt="SecureSets Pro example chart showing estimated bench press strength over six weeks" width="576" height="1280" loading="lazy" decoding="async"></span>
-          <figcaption>Illustrative chart; your Pro trends use your own logged workouts.</figcaption>
+          <span class="phone-frame is-916"><img src="../assets/screens/securesets/v2-pro.jpg?v=20261209-app-captures" alt="SecureSets Pro page with yearly and monthly plans" width="576" height="1024" loading="lazy" decoding="async"></span>
+          <figcaption>Prices shown in the app come straight from Google Play.</figcaption>
         </figure>
       </div>
     </section>
