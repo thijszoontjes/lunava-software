@@ -1,0 +1,6 @@
+/* App tiles once the WebGL glass draws them (assets/webgl-glass.js). */
+.app-tile[data-glass-ready] { overflow: visible; }
+.app-tile[data-glass-ready]::before { display: none; }
+.app-tile[data-glass-ready]::after { border-radius: inherit; }
+/* hold the colour shapes still, so the glass bends what is really behind it */
+.webgl-glass .app-stage__orb { animation: none; }
