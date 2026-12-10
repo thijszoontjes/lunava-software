@@ -1,15 +1,12 @@
-# WebGL glass on the homepage app tiles
+# WebGL glass
 
-The site itself needs no build step. Only rebuild when `entry.tsx` changes.
+Used on the homepage app tiles, the contact page tiles and the Saluun FAQ (all languages).
+The site itself needs no build step. Only rebuild when a file in this folder changes.
 
 1. Copy `src/components/liquid-glass/` from https://github.com/bilalgursen/liquid-glass
-   (commit bd3f621) to `tools/webgl-glass/liquid-glass/`, unmodified.
-2. In an empty folder outside the repository: `npm i react@19 react-dom@19 esbuild`.
-3. Build, with `NODE_PATH` pointing at that folder's `node_modules`:
+   (commit bd3f621) to `tools/webgl-glass/liquid-glass/`, unmodified. It is not committed.
+2. In `tools/webgl-glass/`:
+   `npm i --no-save react@19 react-dom@19 @ui-sdk/core@0.1.0-beta.13 @ui-sdk/react@0.1.0-beta.13 esbuild tailwindcss@4 @tailwindcss/cli@4`
+3. `./build.sh`, then raise the `?v=` numbers in the pages.
 
-       esbuild tools/webgl-glass/entry.tsx --bundle --minify --format=iife --jsx=automatic \
-         --define:process.env.NODE_ENV='"production"' --legal-comments=eof \
-         --banner:js='/*! Includes Liquid Glass (MIT), see webgl-glass.LICENSE.txt */' \
-         --outfile=assets/webgl-glass.js
-
-To switch the effect off, remove the two `webgl-glass` lines from `index.html`.
+To switch an effect off, remove the `webgl-` lines from the page.

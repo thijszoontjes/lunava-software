@@ -1,6 +1,12 @@
-/* App tiles once the WebGL glass draws them (assets/webgl-glass.js). */
+/* Tiles once the WebGL glass draws them (assets/webgl-glass.js). */
 .app-tile[data-glass-ready] { overflow: visible; }
 .app-tile[data-glass-ready]::before { display: none; }
 .app-tile[data-glass-ready]::after { border-radius: inherit; }
-/* hold the colour shapes still, so the glass bends what is really behind it */
+/* hold the background still, so the glass bends what is really behind it */
 .webgl-glass .app-stage__orb { animation: none; }
+
+/* contact page: the same waves, standing still and as real backgrounds the glass can see */
+html.webgl-glass body main#main .contact-topics { background: url("wave-sea2-front.svg") 0 0 / 100% 100%, url("wave-sea2-back.svg") 0 0 / 100% 100%, linear-gradient(135deg, #e9f1f6, #f6f7f6 55%, #eef1ee); }
+html.webgl-glass body main#main .contact-apps { background: url("wave-sea3-front.svg") 0 0 / 100% 100%, url("wave-sea3-back.svg") 0 0 / 100% 100%, linear-gradient(135deg, #e9f1f6, #f6f7f6 55%, #eef1ee); }
+html.webgl-glass body main#main :is(.contact-topics, .contact-apps)::before,
+html.webgl-glass body main#main :is(.contact-topics, .contact-apps)::after { display: none; }

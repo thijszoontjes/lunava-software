@@ -1,0 +1,17 @@
+/* Tailwind input for assets/webgl-faq.css: only the utilities the accordion uses, no preflight. */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@source './liquid-glass/glass-accordion.tsx';
+@source './liquid-glass/glass-layer.tsx';
+/* the site is light only */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@layer base {
+  .faq-glass h3, .faq-glass p { margin: 0; font: inherit; }
+  .faq-glass button { appearance: none; margin: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; }
+}
+
+/* the wallpaper the glass bends */
+.faq-glass { padding: clamp(14px, 3vw, 36px); border-radius: 30px; background: #e9f1f6 url('glass-wallpaper.svg') center / cover; color: #1c1c1e; }
+.faq-glass p { color: #2c2c2e; font-size: 15px; line-height: 1.65; }
