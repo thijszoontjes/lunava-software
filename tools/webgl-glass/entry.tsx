@@ -1,4 +1,4 @@
-// Liquid Glass (WebGL2) on the app tiles of the homepage and the tiles of the contact page.
+// Liquid Glass (WebGL2) on the homepage (app tiles, Saluun, Other projects) and the contact tiles.
 // Uses the unmodified GlassLayer from github.com/bilalgursen/liquid-glass (MIT). See README.md.
 import { createRoot } from 'react-dom/client'
 import { createPortal } from 'react-dom'
@@ -16,7 +16,14 @@ const optics: GlassLayerProps['optics'] = {
   rimShine: 1,
 }
 
+// large panels with running text: more frost, and no gel behaviour
+const panel: GlassLayerProps = { tint: 0.45, blur: 11, pull: false, swell: false, optics }
+
 const GROUPS: { select: string; props: GlassLayerProps }[] = [
+  { select: '.saluun-band .project-copy', props: panel },
+  { select: '.youtube-project .project-copy, .youtube-project-stat', props: panel },
+  // the dark card: only a thin white film, so its white text stays readable
+  { select: '.extension-project .project-copy', props: { ...panel, tint: 0.1 } },
   { select: '[data-glass-tiles] .app-tile', props: { tint: 0.24, blur: 2, pull: false, swell: false, optics } },
   // contact tiles carry text, so a little more tint and frost
   { select: '.contact-topic, .contact-app', props: { tint: 0.4, blur: 5, pull: false, swell: false, optics } },
@@ -34,6 +41,16 @@ const supported =
 if (hosts.length && supported) {
   document.documentElement.classList.add('webgl-glass')
   hosts.forEach(({ el }) => el.setAttribute('data-glass-host', ''))
+  // The glass cannot see ::before and ::after, so the coloured circles of "Other projects"
+  // become real elements (assets/webgl-glass.css hides the originals).
+  for (const card of document.querySelectorAll('.youtube-project, .extension-project')) {
+    for (const side of ['a', 'b']) {
+      const blob = document.createElement('span')
+      blob.className = `webgl-blob webgl-blob--${side}`
+      blob.setAttribute('aria-hidden', 'true')
+      card.append(blob)
+    }
+  }
   createRoot(document.createElement('div')).render(
     <>{hosts.map(({ el, props }, i) => createPortal(<GlassLayer {...props} />, el, String(i)))}</>,
   )
@@ -52,7 +69,7 @@ if (hosts.length && supported) {
   document.addEventListener('transitionend', (event) => {
     const target = event.target as Element
     if (event.propertyName !== 'transform') return
-    if (target.matches?.('.contact-topic, .contact-app, .contact-topics, .contact-apps')) measureAll()
+    if (target.matches?.('[data-reveal], .contact-topic, .contact-app, .contact-topics, .contact-apps')) measureAll()
   })
   const settle = () => [300, 1200].forEach((delay) => setTimeout(measureAll, delay))
   if (document.readyState === 'complete') settle()

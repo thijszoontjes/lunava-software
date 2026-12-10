@@ -1,6 +1,6 @@
 # WebGL glass
 
-Used on the homepage app tiles, the contact page tiles and the Saluun FAQ (all languages).
+Used on the homepage (app tiles, Saluun, Other projects), the contact page tiles and the Saluun FAQ (all languages).
 The site itself needs no build step. Only rebuild when a file in this folder changes.
 
 1. Copy `src/components/liquid-glass/` from https://github.com/bilalgursen/liquid-glass

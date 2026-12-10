@@ -3,10 +3,25 @@
 .app-tile[data-glass-ready]::before { display: none; }
 .app-tile[data-glass-ready]::after { border-radius: inherit; }
 /* hold the background still, so the glass bends what is really behind it */
-.webgl-glass .app-stage__orb { animation: none; }
+.webgl-glass .app-stage__orb { animation: none; border-radius: 999px; }
 
 /* contact page: the same waves, standing still and as real backgrounds the glass can see */
 html.webgl-glass body main#main .contact-topics { background: url("wave-sea2-front.svg") 0 0 / 100% 100%, url("wave-sea2-back.svg") 0 0 / 100% 100%, linear-gradient(135deg, #e9f1f6, #f6f7f6 55%, #eef1ee); }
 html.webgl-glass body main#main .contact-apps { background: url("wave-sea3-front.svg") 0 0 / 100% 100%, url("wave-sea3-back.svg") 0 0 / 100% 100%, linear-gradient(135deg, #e9f1f6, #f6f7f6 55%, #eef1ee); }
 html.webgl-glass body main#main :is(.contact-topics, .contact-apps)::before,
 html.webgl-glass body main#main :is(.contact-topics, .contact-apps)::after { display: none; }
+
+/* homepage, Saluun: the same violet waves, standing still */
+html.webgl-glass body main#main .saluun-band .project-link.project-link--saluun { background: url("wave-violet-front.svg") 0 0 / 100% 100%, url("wave-violet-back.svg") 0 0 / 100% 100%, linear-gradient(135deg, #f1edfe, #fbfaff 55%, #ece7fd); }
+html.webgl-glass body main#main .saluun-band .project-link.project-link--saluun::before,
+html.webgl-glass body main#main .saluun-band .project-link.project-link--saluun::after { content: none; }
+
+/* homepage, Other projects: the circles of ios-sections.css as real elements */
+html.webgl-glass body main#main :is(.youtube-project, .extension-project)::before,
+html.webgl-glass body main#main :is(.youtube-project, .extension-project)::after { content: none; }
+/* radius in px: the glass reads a 50% radius as 50px and would draw a rounded square */
+.webgl-blob { position: absolute; z-index: -1; aspect-ratio: 1; border-radius: 999px; pointer-events: none; }
+.youtube-project .webgl-blob--a { top: -100px; left: 22%; width: 260px; background: linear-gradient(150deg, #ffb067, #ff5f6d); }
+.youtube-project .webgl-blob--b { right: 30%; bottom: -120px; width: 250px; background: linear-gradient(140deg, #ffd36b, #ff8f6b); }
+.extension-project .webgl-blob--a { top: -90px; left: 18%; width: 250px; background: linear-gradient(150deg, #b46bff, #ff6fae); }
+.extension-project .webgl-blob--b { right: -60px; bottom: -110px; width: 290px; background: linear-gradient(140deg, #3fd0c0, #4d78ff); }
