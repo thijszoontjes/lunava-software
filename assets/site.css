@@ -1110,3 +1110,31 @@ h1, h2, h3, p { margin-top: 0; }
 .duelgrove-page .nav-dropdown__menu a:hover, .duelgrove-page .nav-dropdown__menu a:focus-visible { background: rgba(243, 248, 244, .08); }
 .app-card--duelgrove { --shot: linear-gradient(160deg, #1f3d35, #0f1f1a); }
 @media (max-width: 900px) { .duelgrove-page .product-tier-grid { grid-template-columns: 1fr; gap: 12px; } }
+
+/* Stealmore: landscape game, navy and orange like the app */
+.app-card--stealmore { --shot: linear-gradient(160deg, #1a2547, #0a0f22); }
+.shots__item--wide { flex: 0 0 300px; }
+.shots__item--wide img { border: 4px solid #17151b; border-radius: 14px; aspect-ratio: 16 / 9; object-fit: cover; margin-top: 52px; }
+.stealmore-page {
+  --ground: #0a0f22;
+  --paper: #141d3b;
+  --ink: #f4f1e8;
+  --soft-ink: #b9c0da;
+  --accent: #f5a02a;
+  --terracotta: #ffd36b;
+  --line: rgba(244, 241, 232, .16);
+  background: radial-gradient(ellipse at 82% 10%, rgba(245, 160, 42, .12), transparent 36rem), radial-gradient(ellipse at 6% 58%, rgba(90, 120, 220, .1), transparent 34rem), var(--ground);
+  color: var(--ink);
+}
+.stealmore-page .product-hero { border-color: var(--line); background: radial-gradient(circle at 78% 30%, rgba(245, 160, 42, .18), transparent 24rem), linear-gradient(125deg, #0f1730 8%, #1a2547 100%); box-shadow: 0 18px 55px rgba(0, 0, 0, .35); }
+.stealmore-page .product-tier-section { background: linear-gradient(135deg, #0f1730, #172143); }
+.stealmore-page .product-tier-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.stealmore-page .product-tier { border-color: var(--line); }
+.stealmore-page .product-tier--pro { border-color: rgba(245, 160, 42, .55); box-shadow: 0 10px 32px rgba(0, 0, 0, .3); }
+.stealmore-page .product-final-cta { background: linear-gradient(135deg, #0f1730, #3a2a14); }
+.stealmore-page .site-footer { background: #070a16; }
+.stealmore-page .shot-wide { display: block; overflow: hidden; border: 5px solid #17151b; border-radius: 16px; box-shadow: 0 18px 40px rgba(0, 0, 0, .3); aspect-ratio: 16 / 9; }
+.stealmore-page .shot-wide img { width: 100%; height: 100%; object-fit: cover; }
+.stealmore-page .product-visual { display: grid; gap: 14px; align-content: center; }
+.stealmore-page .product-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 900px) { .stealmore-page .product-tier-grid { grid-template-columns: 1fr; gap: 12px; } .stealmore-page .product-gallery { grid-template-columns: 1fr; } }
