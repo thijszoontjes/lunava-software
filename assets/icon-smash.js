@@ -11,6 +11,7 @@
     { id: 'last-train', name: 'The Last Train', src: 'assets/branding/the-last-train-icon.webp?v=20261130-newart', href: 'the-last-train/' },
     { id: 'tunebeat', name: 'Tunebeat', src: 'assets/branding/tunebeat-icon.png', href: 'tunebeat/' },
     { id: 'stowmark', name: 'Stowmark', src: 'assets/branding/stowmark-app-icon.png', href: 'stowmark/' },
+    { id: 'dartpuffin', name: 'Dartpuffin', src: 'assets/branding/dartpuffin-app-icon.png', href: 'dartpuffin/' },
     { id: 'scribeloft', name: 'Scribeloft', src: 'assets/branding/scribeloft-app-icon.png', href: 'scribeloft/' },
     { id: 'packwick', name: 'Packwick', src: 'assets/branding/packwick-app-icon.png', href: 'packwick/' },
     { id: 'cardwren', name: 'Cardwren', src: 'assets/branding/cardwren-app-icon.png', href: 'cardwren/' },
