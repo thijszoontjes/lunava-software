@@ -72,3 +72,11 @@
 @media (max-width: 560px) { .ss-stage { height: 400px; } .ss-stage .a { width: 175px; } .ss-stage .b { width: 150px; top: 60px; } .ss-grid { grid-template-columns: repeat(2,1fr); } }
 @media (prefers-reduced-motion: reduce) { .ss-track { animation: none; } }
 .ss-pro h2 { margin-bottom: 20px; }
+
+/* Taller device body: the source screenshots are 9:16, so the bezel is extended top and bottom (screen stays undistorted). */
+.ss-ph { position: relative; padding: 24px 6px 30px; border-radius: 36px; }
+.ss-ph::before { content: ""; position: absolute; top: 9px; left: 50%; width: 26%; height: 7px; margin-left: -13%; border-radius: 99px; background: #050507; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+.ss-ph::after { content: ""; position: absolute; bottom: 11px; left: 50%; width: 34%; height: 4px; margin-left: -17%; border-radius: 99px; background: rgba(255,255,255,.28); }
+.ss-ph img { border-radius: 8px; }
+.ss-fig .ss-ph, .ss-step .ss-ph { padding: 22px 5px 28px; border-radius: 32px; } .ss-fig .ss-ph img, .ss-step .ss-ph img { border-radius: 6px; }
+.ss-fig .ss-ph::before, .ss-step .ss-ph::before { top: 8px; height: 6px; } .ss-fig .ss-ph::after, .ss-step .ss-ph::after { bottom: 10px; }
