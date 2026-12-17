@@ -53,3 +53,14 @@
 .ap-shot.wide, .ap-tile--big .ap-shot.wide { width: 185px; height: 120px; border-radius: 14px 14px 0 0; border-width: 4px; }
 .ap-shot.wide img { object-position: center; border-radius: 10px 10px 0 0; }
 .ap-shots:has(.wide) { align-items: flex-end; }
+
+/* Stealmore: landscape screenshots get a full-width tile of their own */
+.ap-tile--land { grid-column: 1 / -1; flex-direction: row; align-items: center; min-height: 0; gap: 10px; padding-right: 26px; }
+.ap-tile--land .ap-body { flex: 1 1 42%; padding: 34px 26px 34px 34px; }
+.ap-tile--land .ap-text { -webkit-line-clamp: 6; max-width: 30em; font-size: 16px; }
+.ap-tile--land .ap-shots { margin: 0; flex: 1 1 58%; height: auto; padding: 26px 0; gap: 16px; align-items: center; justify-content: flex-end; overflow: visible; }
+.ap-tile--land .ap-shot, .ap-tile--land .ap-shot.wide { width: calc(50% - 8px); max-width: 380px; height: auto; aspect-ratio: 16 / 9; border: 5px solid #1d1b2b; border-radius: 16px; transform: none; box-shadow: 0 14px 30px -10px rgba(27,24,38,.4); }
+.ap-tile--land .ap-shot:nth-child(2), .ap-tile--land:hover .ap-shot, .ap-tile--land:hover .ap-shot:nth-child(2) { transform: none; }
+.ap-tile--land .ap-shot img { border-radius: 11px; object-position: center; }
+@media (max-width: 1060px) { .ap-tile--land { grid-column: 1 / -1; } }
+@media (max-width: 760px) { .ap-tile--land { flex-direction: column; align-items: stretch; padding: 0; } .ap-tile--land .ap-body { padding: 26px 26px 0; } .ap-tile--land .ap-shots { padding: 22px 26px 26px; flex-direction: column; } .ap-tile--land .ap-shot, .ap-tile--land .ap-shot.wide { width: 100%; max-width: none; } }
