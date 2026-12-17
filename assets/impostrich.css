@@ -26,6 +26,11 @@
 .ip-stage .b { width: 240px; right: 0; top: 80px; z-index: 1; transform: rotate(5deg); }
 
 .ip-marquee { background: var(--ink); color: var(--yellow); border-bottom: 4px solid var(--ink); overflow: hidden; white-space: nowrap; padding: 14px 0; font-family: "Arial Black", Impact, sans-serif; font-weight: 900; font-size: 20px; letter-spacing: .04em; }
+.ip-track { display: flex; width: max-content; animation: ip-scroll 38s linear infinite; }
+.ip-group { display: flex; flex-shrink: 0; }
+.ip-marquee:hover .ip-track { animation-play-state: paused; }
+@keyframes ip-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .ip-track { animation: none; } }
 .ip-marquee span { display: inline-block; padding-right: 36px; } .ip-marquee i { font-style: normal; color: var(--coral); margin-right: 36px; }
 
 .ip-story { padding: 90px 0 30px; }
