@@ -8,6 +8,7 @@
   <meta property="og:title" content="Stowmark: Home Inventory &amp; Warranty Tracker for Android">
   <meta property="og:description" content="Know what you own, where it is and when the warranty ends. A private home inventory on your phone. No account.">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="https://lunavasoftware.nl/assets/stowmark/app-icon.webp">
   <meta property="og:url" content="https://lunavasoftware.nl/stowmark/">
   <link rel="canonical" href="https://lunavasoftware.nl/stowmark/">
   <link rel="icon" href="../assets/branding/favicon-32.png" type="image/png" sizes="32x32">
@@ -17,10 +18,11 @@
   <link rel="stylesheet" href="../assets/site.css?v=20261124-nav2">
   <link rel="stylesheet" href="../assets/consent.css?v=20261023-analytics-consent">
   <link rel="stylesheet" href="../assets/header-glass.css?v=20261209-hdr5">
+  <link rel="stylesheet" href="../assets/stowmark.css?v=20261217-redesign">
   <title>Stowmark: Home Inventory &amp; Warranty Tracker for Android | Lunava Software</title>
   <script>document.documentElement.classList.add('js');</script>
 </head>
-<body class="stowmark-page">
+<body class="stowmark-page sm">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
@@ -48,130 +50,151 @@
     </div>
   </header>
 
-  <main id="main" class="product-detail wrap">
-    <p class="product-breadcrumb"><a href="../#apps">Projects</a> <span aria-hidden="true">/</span> Stowmark</p>
-    <section class="product-hero" aria-labelledby="product-title">
-      <div class="product-hero-copy" data-reveal>
-        <p class="product-eyebrow">Home inventory &amp; warranty tracker · Android</p>
-        <h1 class="product-title" id="product-title">Know what you own.</h1>
-        <p class="product-lead">Stowmark is a private home inventory that lives on your phone. Build it room by room, keep the receipt, the serial number and the warranty date with every item, and get a reminder before a warranty ends. No account, no cloud, no sign-up.</p>
-        <div class="product-actions">
-          <a class="product-button" href="https://play.google.com/store/apps/details?id=com.lunavasoftware.stowmark" target="_blank" rel="noopener noreferrer">Get Stowmark on Google Play <span aria-hidden="true">↗</span></a>
-          <a class="product-back-link" href="../#apps">Back to all projects</a>
+  <main id="main" class="sm-main">
+    <section class="sm-hero" aria-labelledby="product-title">
+      <div class="sm-wrap">
+        <p class="sm-crumb"><a href="../#apps">Projects</a> / Stowmark</p>
+        <div class="sm-hero-grid">
+          <div>
+            <span class="sm-eyebrow">Home inventory &amp; warranty tracker · Android</span>
+            <h1 id="product-title">Know what<br>you <em>own.</em></h1>
+            <p class="sm-lead">Stowmark is a private home inventory that lives on your phone. Build it room by room, keep the receipt, the serial number and the warranty date with every item, and get a reminder before a warranty ends.</p>
+            <div class="sm-actions">
+              <a class="sm-btn" href="https://play.google.com/store/apps/details?id=com.lunavasoftware.stowmark" target="_blank" rel="noopener noreferrer">Get it on Google Play <span aria-hidden="true">↗</span></a>
+              <a class="sm-link" href="#features">See what it does</a>
+            </div>
+            <ul class="sm-trust"><li>No account</li><li>No cloud</li><li>Free, remove ads once</li></ul>
+          </div>
+          <div class="sm-stage" aria-label="Stowmark app screenshots">
+            <span class="sm-ph a"><img src="../assets/stowmark/s-items.webp" alt="Stowmark item list with search and room filters" width="828" height="1795" loading="lazy" decoding="async"></span>
+            <span class="sm-ph c"><img src="../assets/stowmark/s-detail.webp" alt="Stowmark item screen with photo, details and warranty" width="828" height="1795" loading="lazy" decoding="async"></span>
+            <span class="sm-ph b"><img src="../assets/stowmark/s-home.webp" alt="Stowmark home screen with the estimated value, items needing attention and rooms" width="828" height="1795" fetchpriority="high"></span>
+          </div>
         </div>
-        <p class="product-trustline">No account · Your home inventory stays on your phone</p>
-      </div>
-      <div class="product-visual" aria-label="Stowmark app screenshots">
-        <span class="phone-frame phone-frame--training" data-reveal><img src="../assets/screens/stowmark/home.webp" alt="Stowmark home screen with an item count, an estimated value and rooms marked complete or needing attention" width="900" height="1951" fetchpriority="high"></span>
-        <span class="phone-frame phone-frame--training phone-frame--small" data-reveal style="--delay: 100ms"><img src="../assets/screens/stowmark/detail.webp" alt="Stowmark item screen for a television with photo, receipt and serial plate buttons and its warranty details" width="900" height="1951" loading="lazy" decoding="async"></span>
       </div>
     </section>
 
-    <section class="product-section" aria-labelledby="product-story-title">
-      <h2 id="product-story-title" data-reveal>Everything an insurer or a repair shop could ask for.</h2>
-      <div class="product-section-copy" data-reveal style="--delay: 100ms">
-        <p>When something breaks or goes missing, the hard part is rarely the item itself. It is finding the receipt, the serial number and the date the warranty ends. Stowmark keeps all of that next to the photo of the item, in the room where it lives.</p>
-        <p>It is free to use and shows ads. A one-time <em>Remove ads</em> purchase removes them for good, and every feature stays free either way.</p>
+    <div class="sm-facts"><div class="sm-wrap"><ul>
+      <li><img src="../assets/stowmark/bd_locked.webp" alt="" width="44" height="44"><div><b>Stays on your phone</b><span>No account, no sign-up</span></div></li>
+      <li><img src="../assets/stowmark/bd_warranty_soon.webp" alt="" width="44" height="44"><div><b>Warranty reminders</b><span>Before it is too late</span></div></li>
+      <li><img src="../assets/stowmark/bd_encrypted.webp" alt="" width="44" height="44"><div><b>Encrypted backup</b><span>One file, your passphrase</span></div></li>
+      <li><img src="../assets/stowmark/bd_complete.webp" alt="" width="44" height="44"><div><b>Every feature free</b><span>Remove ads once, if you like</span></div></li>
+    </ul></div></div>
+
+    <section class="sm-paper" id="features" aria-labelledby="f-title">
+      <div class="sm-wrap">
+        <span class="sm-eyebrow">What it does</span>
+        <h2 id="f-title" style="margin-top:18px">Everything an insurer or a repair shop could ask for.</h2>
+        <p class="sm-sub">When something breaks or goes missing, the hard part is rarely the item itself. It is finding the receipt, the serial number and the date the warranty ends. Stowmark keeps all of that next to the photo, in the room where the item lives.</p>
+        <div class="sm-grid">
+          <article class="sm-card"><div class="sm-tile"><img src="../assets/stowmark/ic_home.webp" alt="" width="54" height="54" loading="lazy"></div><h3>Room by room, shelf by shelf</h3><p>Nested places such as house, room, shelf and box. See per room what is complete and what still needs a photo, a receipt, a price or a serial number.</p></article>
+          <article class="sm-card"><div class="sm-tile"><img src="../assets/stowmark/ic_receipt.webp" alt="" width="54" height="54" loading="lazy"></div><h3>Receipts and serial numbers</h3><p>Photograph a receipt and Stowmark suggests the store, date and total on your phone. You check every field before you save. Scan a serial barcode or photograph the plate.</p></article>
+          <article class="sm-card"><div class="sm-tile"><img src="../assets/stowmark/ic_bell.webp" alt="" width="54" height="54" loading="lazy"></div><h3>Reminders that matter</h3><p>Before a warranty ends, a service is due or a return window closes, plus expiry dates for paint, batteries and medicine. A widget shows what is next.</p></article>
+          <article class="sm-card"><div class="sm-tile"><img src="../assets/stowmark/ic_qr.webp" alt="" width="54" height="54" loading="lazy"></div><h3>QR labels for boxes and shelves</h3><p>Print a sheet of QR stickers and scan one to jump straight to the item or the place. The code holds only an ID, never your data.</p></article>
+          <article class="sm-card"><div class="sm-tile"><img src="../assets/stowmark/ic_pdf.webp" alt="" width="54" height="54" loading="lazy"></div><h3>Ready for insurance and moving</h3><p>A PDF inventory report grouped by room, a one-item claim PDF, CSV export, a ZIP of all photos, and CSV import from Excel, Sheets or Numbers.</p></article>
+          <article class="sm-card"><div class="sm-tile"><img src="../assets/stowmark/ic_value.webp" alt="" width="54" height="54" loading="lazy"></div><h3>Value, room by room</h3><p>Purchase price, value today and a total per room. A simple planning estimate, not an appraisal. Add your own fields too, such as paint code or IMEI.</p></article>
+        </div>
       </div>
     </section>
 
-    <div class="product-benefits" aria-label="Stowmark features">
-      <article class="product-benefit" data-reveal>
-        <span>01</span>
-        <h3>Room by room, shelf by shelf</h3>
-        <p>Nested places such as house, room, shelf and box. See per room what is complete and what still needs a photo, a receipt, a price or a serial number.</p>
-      </article>
-      <article class="product-benefit" data-reveal style="--delay: 80ms">
-        <span>02</span>
-        <h3>Receipts and serial numbers</h3>
-        <p>Photograph a receipt and Stowmark suggests the store, date and total on your phone. You check every field before you save. Serial plates can be photographed or scanned as a barcode.</p>
-      </article>
-      <article class="product-benefit" data-reveal style="--delay: 160ms">
-        <span>03</span>
-        <h3>Reminders that matter</h3>
-        <p>Warnings before a warranty ends, a service is due or a return window closes, plus expiry dates for paint, batteries and medicine. A Needs attention list and a home-screen widget show what is next.</p>
-      </article>
-      <article class="product-benefit" data-reveal>
-        <span>04</span>
-        <h3>QR labels for boxes and shelves</h3>
-        <p>Print a sheet of QR stickers and scan one to jump straight to the item or the place. The code holds only an ID, never your data.</p>
-      </article>
-      <article class="product-benefit" data-reveal style="--delay: 80ms">
-        <span>05</span>
-        <h3>Ready for insurance and moving</h3>
-        <p>A PDF home inventory report grouped by room, a one-item claim PDF, CSV export, a ZIP of all photos, and CSV import with column mapping from Excel, Sheets or Numbers.</p>
-      </article>
-      <article class="product-benefit" data-reveal style="--delay: 160ms">
-        <span>06</span>
-        <h3>Value, room by room</h3>
-        <p>Purchase price, value today and a total per room. It is a simple planning estimate, not an appraisal. Add your own fields too, such as paint code, size or IMEI.</p>
-      </article>
-    </div>
+    <section class="sm-show" aria-label="Stowmark in detail">
+      <div class="sm-wrap">
+        <div class="sm-row">
+          <div class="sm-copy">
+            <span class="sm-eyebrow">Needs attention</span>
+            <h2>Never miss a deadline.</h2>
+            <p>One list shows what needs a photo, a receipt, a serial number or a decision. Warranties that end soon float to the top.</p>
+            <ul><li>Warranty, service and return reminders</li><li>Expiry dates for paint, batteries and medicine</li><li>A home-screen widget for what is next</li></ul>
+          </div>
+          <div class="sm-art duo">
+            <span class="sm-ph"><img src="../assets/stowmark/s-attention.webp" alt="Stowmark list of items that need attention with warranty badges" width="828" height="1795" loading="lazy" decoding="async"></span>
+            <span class="sm-ph"><img src="../assets/stowmark/s-editor.webp" alt="Stowmark item editor with photos, receipt, serial and purchase fields" width="828" height="1795" loading="lazy" decoding="async"></span>
+          </div>
+        </div>
 
-    <section class="product-gallery" aria-label="More Stowmark screens">
-      <figure data-reveal>
-        <span class="phone-frame phone-frame--training"><img src="../assets/screens/stowmark/items.webp" alt="Stowmark item search with room filters and a list of household items" width="900" height="1951" loading="lazy" decoding="async"></span>
-        <figcaption>Search across everything</figcaption>
-      </figure>
-      <figure data-reveal style="--delay: 80ms">
-        <span class="phone-frame phone-frame--training"><img src="../assets/screens/stowmark/attention.webp" alt="Stowmark list of items that need attention, with a warranty expired badge" width="900" height="1951" loading="lazy" decoding="async"></span>
-        <figcaption>See what needs attention</figcaption>
-      </figure>
-      <figure data-reveal style="--delay: 160ms">
-        <span class="phone-frame phone-frame--training"><img src="../assets/screens/stowmark/insights.webp" alt="Stowmark insights with the estimated value today and where the value sits by room" width="900" height="1951" loading="lazy" decoding="async"></span>
-        <figcaption>Value, room by room</figcaption>
-      </figure>
-      <figure data-reveal style="--delay: 240ms">
-        <span class="phone-frame phone-frame--training"><img src="../assets/screens/stowmark/qr.webp" alt="Stowmark QR labels screen for printing a sheet of stickers for boxes, shelves and items" width="900" height="1951" loading="lazy" decoding="async"></span>
-        <figcaption>Print QR labels</figcaption>
-      </figure>
-      <p class="product-gallery-note" style="grid-column: 1 / -1;">Screens show sample data.</p>
-    </section>
+        <div class="sm-row rev">
+          <div class="sm-copy">
+            <span class="sm-eyebrow">Value today</span>
+            <h2>See what it is worth, room by room.</h2>
+            <p>Enter what you paid and Stowmark shows the estimated value today, where it sits and how well it is covered by warranty.</p>
+            <ul><li>Totals per room and per category</li><li>Warranty cover at a glance</li><li>Your own custom fields</li></ul>
+          </div>
+          <div class="sm-art"><span class="sm-ph"><img src="../assets/stowmark/s-insights.webp" alt="Stowmark insights with the estimated value today and where the value sits by room" width="828" height="1795" loading="lazy" decoding="async"></span></div>
+        </div>
 
-    <section class="product-section" aria-labelledby="privacy-title">
-      <h2 id="privacy-title" data-reveal>Your home, your phone.</h2>
-      <div class="product-section-copy" data-reveal style="--delay: 100ms">
-        <p>Your home inventory, photos and receipts stay on your device. We never receive them, and there is no account to create. Photos are saved without GPS location data, and you can lock the app with your fingerprint, face or screen lock.</p>
-        <p>Back up everything to a single <code>.stowmark</code> file, optionally encrypted with a passphrase of your own, and restore it on another phone without any cloud. If you uninstall the app or clear its data, your inventory is deleted, so Stowmark reminds you to make a backup.</p>
-        <p>The free version shows ads, with a consent choice where your region requires one. Read the <a href="privacy/">privacy policy</a> and the <a href="terms/">terms</a> for the details.</p>
+        <div class="sm-row">
+          <div class="sm-copy">
+            <span class="sm-eyebrow">QR labels</span>
+            <h2>Stick it. Scan it. Found.</h2>
+            <p>Print a sheet of stickers for boxes, shelves and single items. Scan one with Stowmark to open it at once. The code only holds an ID, so nothing about your belongings is in it.</p>
+          </div>
+          <div class="sm-art"><span class="sm-ph"><img src="../assets/stowmark/s-qr.webp" alt="Stowmark QR labels screen for printing a sheet of stickers" width="828" height="1795" loading="lazy" decoding="async"></span></div>
+        </div>
+
+        <div class="sm-row rev">
+          <div class="sm-copy">
+            <span class="sm-eyebrow">Backup and moving</span>
+            <h2>Back up. Move on.</h2>
+            <p>One file holds your items, photos and receipts. Save it anywhere, optionally encrypted with a passphrase of your own, and restore it on a new phone without any cloud.</p>
+            <ul><li>Encrypted <code>.stowmark</code> backup</li><li>CSV import and export</li><li>PDF reports for insurance</li></ul>
+          </div>
+          <div class="sm-art ill"><img src="../assets/stowmark/il_new_phone.webp" alt="Illustration of an inventory box moving from one phone to another" width="900" height="700" loading="lazy" decoding="async"></div>
+        </div>
       </div>
     </section>
 
-    <section class="product-tier-section" aria-labelledby="stowmark-tiers-title">
-      <div class="product-tier-heading">
-        <h2 id="stowmark-tiers-title" data-reveal>Free to use. Remove ads once.</h2>
-        <p data-reveal style="--delay: 100ms">There is no subscription. Every feature is free, and one optional purchase removes the ads for good.</p>
-      </div>
-      <div class="product-tier-grid">
-        <article class="product-tier" data-reveal>
-          <p class="product-tier-label">FREE · ALWAYS</p>
-          <h3>The full home inventory</h3>
-          <ul>
-            <li>Rooms, places, photos, receipts, serial numbers and warranties.</li>
-            <li>Reminders, the Needs attention list, widget and shortcuts.</li>
-            <li>QR labels, PDF reports, CSV and photo export, backup and restore.</li>
-            <li>Ads in the free version, with a consent choice where required.</li>
-          </ul>
-        </article>
-        <article class="product-tier product-tier--pro" data-reveal style="--delay: 100ms">
-          <p class="product-tier-label">REMOVE ADS · ONE-TIME</p>
-          <h3>No ads, for good</h3>
-          <ul>
-            <li>One purchase removes all ads from Stowmark on your Google account.</li>
-            <li>Restore it any time from Settings, also on a new phone.</li>
-            <li>No subscription and nothing else is locked.</li>
-          </ul>
-          <p class="product-tier-note">Google Play shows the price for your country before you buy.</p>
-        </article>
+    <section class="sm-tablet" aria-labelledby="t-title">
+      <div class="sm-wrap">
+        <span class="sm-eyebrow">Phone and tablet</span>
+        <h2 id="t-title">Built for the big screen too.</h2>
+        <p>On a tablet the list and the item sit side by side, with navigation on the left.</p>
+        <div class="sm-tab"><img src="../assets/stowmark/s-tablet.webp" alt="Stowmark on a tablet with the item list and the item details side by side" width="1600" height="1200" loading="lazy" decoding="async"></div>
       </div>
     </section>
 
-    <section class="product-final-cta" aria-label="Get Stowmark">
-      <div>
-        <h2>Know where everything is.</h2>
-        <p class="product-final-note">Free, with no account. Remove ads once if you like.</p>
+    <section class="sm-gal" aria-labelledby="g-title">
+      <div class="sm-wrap"><h2 id="g-title">More screens</h2><p class="sm-note">Screens show sample data.</p></div>
+      <div class="sm-rail" tabindex="0" aria-label="Stowmark screenshots, scroll sideways">
+        <figure><span class="sm-ph"><img src="../assets/stowmark/s-home.webp" alt="Home screen" width="828" height="1795" loading="lazy" decoding="async"></span><figcaption>Home</figcaption></figure>
+        <figure><span class="sm-ph"><img src="../assets/stowmark/s-items.webp" alt="Item search" width="828" height="1795" loading="lazy" decoding="async"></span><figcaption>Search across everything</figcaption></figure>
+        <figure><span class="sm-ph"><img src="../assets/stowmark/s-detail.webp" alt="Item details" width="828" height="1795" loading="lazy" decoding="async"></span><figcaption>Everything in one place</figcaption></figure>
+        <figure><span class="sm-ph"><img src="../assets/stowmark/s-attention.webp" alt="Needs attention list" width="828" height="1795" loading="lazy" decoding="async"></span><figcaption>See what needs attention</figcaption></figure>
+        <figure><span class="sm-ph"><img src="../assets/stowmark/s-insights.webp" alt="Insights" width="828" height="1795" loading="lazy" decoding="async"></span><figcaption>Value, room by room</figcaption></figure>
+        <figure><span class="sm-ph"><img src="../assets/stowmark/s-qr.webp" alt="QR labels" width="828" height="1795" loading="lazy" decoding="async"></span><figcaption>Print QR labels</figcaption></figure>
+        <figure><span class="sm-ph"><img src="../assets/stowmark/s-backup.webp" alt="Backup and restore" width="828" height="1795" loading="lazy" decoding="async"></span><figcaption>Backup and restore</figcaption></figure>
+        <figure><span class="sm-ph"><img src="../assets/stowmark/s-settings.webp" alt="Settings" width="828" height="1795" loading="lazy" decoding="async"></span><figcaption>Settings</figcaption></figure>
       </div>
-      <a class="product-button" href="https://play.google.com/store/apps/details?id=com.lunavasoftware.stowmark" target="_blank" rel="noopener noreferrer">View Stowmark on Google Play <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section class="sm-priv" aria-labelledby="privacy-title">
+      <div class="sm-wrap sm-priv-grid">
+        <div>
+          <span class="sm-eyebrow">Privacy</span>
+          <h2 id="privacy-title">Your home, your phone.</h2>
+          <p>Your inventory, photos and receipts stay on your device. We never receive them, and there is no account to create. Photos are saved without GPS location data, and you can lock the app with your fingerprint, face or screen lock.</p>
+          <p>If you uninstall the app or clear its data, your inventory is deleted, so Stowmark reminds you to make a backup. The free version shows ads, with a consent choice where your region requires one. Read the <a class="sm-link" href="privacy/">privacy policy</a> and the <a class="sm-link" href="terms/">terms</a>.</p>
+          <div class="sm-badges"><span><img src="../assets/stowmark/bd_locked.webp" alt="" width="28" height="28" loading="lazy">App lock</span><span><img src="../assets/stowmark/bd_encrypted.webp" alt="" width="28" height="28" loading="lazy">Encrypted backup</span><span><img src="../assets/stowmark/ic_lock.webp" alt="" width="28" height="28" loading="lazy">No account</span></div>
+        </div>
+        <div class="ill"><img src="../assets/stowmark/il_first_run.webp" alt="Illustration of a locked inventory box with a gold tag" width="900" height="700" loading="lazy" decoding="async"></div>
+      </div>
+    </section>
+
+    <section class="sm-price" aria-labelledby="stowmark-tiers-title">
+      <div class="sm-wrap">
+        <h2 id="stowmark-tiers-title">Free to use. Remove ads once.</h2>
+        <p class="lead">There is no subscription. Every feature is free, and one optional purchase removes the ads for good.</p>
+        <div class="sm-tiers">
+          <article class="sm-tier"><small>FREE · ALWAYS</small><h3>The full home inventory</h3><ul><li>Rooms, places, photos, receipts, serial numbers and warranties.</li><li>Reminders, Needs attention, widget and shortcuts.</li><li>QR labels, PDF reports, CSV and photo export, backup and restore.</li><li>Ads, with a consent choice where required.</li></ul></article>
+          <article class="sm-tier gold"><div class="tag"><img src="../assets/stowmark/il_remove_ads.webp" alt="" width="64" height="64" loading="lazy"><div><small>REMOVE ADS · ONE-TIME</small><h3 style="margin:6px 0 0">No ads, for good</h3></div></div><ul style="margin-top:18px"><li>One purchase removes all ads on your Google account.</li><li>Restore it any time from Settings, also on a new phone.</li><li>No subscription and nothing else is locked.</li></ul><p>Google Play shows the price for your country before you buy.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sm-cta" aria-label="Get Stowmark">
+      <div class="sm-wrap"><div class="sm-cta-box">
+        <div class="l"><img src="../assets/stowmark/app-icon.webp" alt="Stowmark app icon" width="96" height="96" loading="lazy"><div><h2>Know where everything is.</h2><p>Free, with no account. Remove ads once if you like.</p></div></div>
+        <a class="sm-btn" href="https://play.google.com/store/apps/details?id=com.lunavasoftware.stowmark" target="_blank" rel="noopener noreferrer">View on Google Play <span aria-hidden="true">↗</span></a>
+      </div></div>
     </section>
   </main>
 
