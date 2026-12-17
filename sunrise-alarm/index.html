@@ -19,8 +19,9 @@
   <link rel="stylesheet" href="../assets/header-glass.css?v=20261209-hdr5">
   <title>Sunrise Alarm: Gentle Wake-Up App | Lunava Software</title>
   <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="../assets/sunrise.css?v=20261217-redesign">
 </head>
-<body class="sunrise-page">
+<body class="sunrise-page sr">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
@@ -48,98 +49,88 @@
     </div>
   </header>
 
-  <main id="main" class="product-detail wrap">
-    <p class="product-breadcrumb"><a href="../#apps">Projects</a> <span aria-hidden="true">/</span> Sunrise Alarm</p>
-    <section class="product-hero" aria-labelledby="product-title">
-      <div class="product-hero-copy" data-reveal>
-        <p class="product-eyebrow">Gentler mornings · Android</p>
-        <h1 class="product-title" id="product-title">Wake gently. Keep your alarm free.</h1>
-        <p class="product-lead">Sunrise Alarm gradually brightens your screen before wake-up. Keep mornings simple with a free light alarm, or turn on optional sleep tracking for estimated stages and a sleep score.</p>
-        <div class="product-actions">
-          <a class="product-button" href="https://play.google.com/store/apps/details?id=com.lunavasoftware.sunrisealarm" target="_blank" rel="noopener noreferrer">Get Sunrise Alarm on Google Play <span aria-hidden="true">↗</span></a>
-          <a class="product-back-link" href="../#apps">Back to all projects</a>
+  <main id="main" class="sr-main">
+    <section class="sr-hero" aria-labelledby="product-title">
+      <div class="sr-stars" aria-hidden="true"></div>
+      <div class="sr-wrap">
+        <p class="sr-crumb"><a href="../#apps">Projects</a> / Sunrise Alarm</p>
+        <div class="sr-hero-grid">
+          <div>
+            <span class="sr-eyebrow">Gentler mornings · Android</span>
+            <h1 id="product-title">Wake gently.<br><span class="sr-grad">Keep your alarm free.</span></h1>
+            <p class="sr-lead">Sunrise Alarm gradually brightens your screen before wake-up. Keep mornings simple with a free light alarm, or turn on optional sleep tracking for estimated stages and a sleep score.</p>
+            <div class="sr-actions">
+              <a class="sr-btn" href="https://play.google.com/store/apps/details?id=com.lunavasoftware.sunrisealarm" target="_blank" rel="noopener noreferrer">Get it on Google Play <span aria-hidden="true">↗</span></a>
+              <a class="sr-link" href="#morning">See how a morning works</a>
+            </div>
+            <ul class="sr-trust"><li>No account</li><li>Sleep estimates stay on your phone</li><li>Light alarm always free</li></ul>
+          </div>
+          <div class="sr-stage" aria-label="Sunrise Alarm app screenshots">
+            <span class="sr-ph b"><img src="../assets/sunrise/s-sleep.webp" alt="Example Sunrise Alarm sleep report with estimated stages and sample sleep data" width="864" height="1920" loading="lazy" decoding="async"></span>
+            <span class="sr-ph a"><img src="../assets/sunrise/s-home.webp" alt="Sunrise Alarm home screen with a 9:00 AM wake-up and an I’m going to sleep button" width="864" height="1920" fetchpriority="high"></span>
+          </div>
         </div>
-        <p class="product-trustline">No account · Sleep estimates are processed on your phone</p>
-      </div>
-      <div class="product-visual" aria-label="Sunrise Alarm app screenshots">
-        <span class="phone-frame phone-frame--sunrise" data-reveal><img src="../assets/screens/sunrise-alarm-home-emulator.png?v=20261022-emulator" alt="Sunrise Alarm home screen with a 9:00 AM wake-up and I’m going to sleep button" width="1080" height="2400" fetchpriority="high"></span>
-        <span class="phone-frame phone-frame--sunrise phone-frame--small" data-reveal style="--delay: 100ms"><img src="../assets/screens/sunrise-sleep-report-emulator.png?v=20261022-emulator" alt="Example Sunrise Alarm sleep report with estimated stages and sample sleep data" width="1080" height="2400" loading="lazy" decoding="async"></span>
       </div>
     </section>
 
-    <section class="product-section" aria-labelledby="product-story-title">
-      <h2 id="product-story-title" data-reveal>Light first. No subscription required.</h2>
-      <div class="product-section-copy" data-reveal style="--delay: 100ms">
-        <p>Set a wake-up time and let the screen move gradually from dark to a warm sunrise. Make separate alarms for different days, choose a sunrise duration and sound, or run the 20-second demo before you decide.</p>
-        <p>The light alarm, snooze and an independent back-up sound stay free. A separate back-up alarm is scheduled for five minutes after wake-up if the alarm has not been stopped.</p>
+    <section class="sr-morning" id="morning" aria-labelledby="m-title">
+      <div class="sr-wrap">
+        <span class="sr-eyebrow">Light first</span>
+        <h2 id="m-title">A morning that starts before the alarm.</h2>
+        <p class="sr-sub">Set a wake-up time and the screen moves gradually from dark to a warm sunrise. Choose how long the sunrise lasts, or run the 20-second demo before you decide.</p>
+        <div class="sr-track" aria-hidden="true"></div>
+        <div class="sr-stops-wrap"><div class="sr-stops">
+          <div class="sr-stop" style="--c:#8B7BE8"><time>8:30</time><b>The light begins</b><p>The screen starts to brighten toward your wake-up time.</p></div>
+          <div class="sr-stop" style="--c:#FF8A4C"><time>9:00</time><b>Your alarm</b><p>Full sunrise, with the alarm sound you picked. Snooze is built in.</p></div>
+          <div class="sr-stop" style="--c:#FFC857"><time>9:05</time><b>Back-up sound</b><p>A separate back-up alarm, scheduled five minutes later, in case the alarm was not stopped.</p></div>
+        </div></div>
       </div>
     </section>
 
-    <div class="product-benefits" aria-label="Sunrise Alarm features">
-      <article class="product-benefit" data-reveal>
-        <span>01</span>
-        <h3>Light before wake-up</h3>
-        <p>Your screen gradually brightens toward your set alarm time, with a sunrise duration you can choose.</p>
-      </article>
-      <article class="product-benefit" data-reveal style="--delay: 80ms">
-        <span>02</span>
-        <h3>Alarms for your week</h3>
-        <p>Set several alarms at once, for example different schedules for weekdays and weekends.</p>
-      </article>
-      <article class="product-benefit" data-reveal style="--delay: 160ms">
-        <span>03</span>
-        <h3>Try the sunrise first</h3>
-        <p>Preview a 20-second sunrise before setting an alarm. Snooze and a separate back-up sound are built in.</p>
-      </article>
-    </div>
-
-    <section class="product-section" aria-labelledby="sleep-tracking-title">
-      <h2 id="sleep-tracking-title" data-reveal>Optional sleep insights, estimated on your phone.</h2>
-      <div class="product-section-copy" data-reveal style="--delay: 100ms">
-        <p>Turn on sleep tracking when you want it. Sunrise Alarm uses the phone microphone during Sleep Mode to estimate awake, light, deep and REM stages, time asleep, breathing rate and a sleep score with a clear breakdown.</p>
-        <p>Raw audio is never stored or uploaded. If the signal is not good enough, the app explains why instead of showing made-up stages or a score. These estimates are for personal insight, not a medical measurement.</p>
-        <p>The screenshots above show sample sleep values to demonstrate the report screen.</p>
+    <section class="sr-feat" aria-labelledby="f-title">
+      <div class="sr-wrap">
+        <span class="sr-eyebrow">Light first. No subscription required.</span>
+        <h2 id="f-title">Simple, free and reliable.</h2>
+        <p class="sr-sub">The light alarm, snooze and an independent back-up sound stay free.</p>
+        <div class="sr-cards">
+          <article class="sr-card"><div class="sr-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="4"/><path d="M12 4v3M4.9 8.9l2.1 2.1M19.1 8.9L17 11M3 20h18"/></svg></div><h3>Light before wake-up</h3><p>Your screen gradually brightens toward your set alarm time, with a sunrise duration you can choose.</p></article>
+          <article class="sr-card"><div class="sr-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></div><h3>Alarms for your week</h3><p>Set several alarms at once, for example different schedules for weekdays and weekends.</p></article>
+          <article class="sr-card"><div class="sr-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></div><h3>Try the sunrise first</h3><p>Preview a 20-second sunrise before setting an alarm. Snooze and a separate back-up sound are built in.</p></article>
+        </div>
       </div>
     </section>
 
-    <section class="product-tier-section product-tier-section--sunrise" aria-labelledby="sunrise-tiers-title">
-      <div class="product-tier-heading">
-        <h2 id="sunrise-tiers-title" data-reveal>Three free tracking nights. Then Sunrise Pro, if you want it.</h2>
-        <p data-reveal style="--delay: 100ms">The wake-up alarm never depends on Pro. Sleep tracking is optional, and previous sleep records remain available after the free nights.</p>
-      </div>
-      <div class="product-tier-grid">
-        <article class="product-tier" data-reveal>
-          <p class="product-tier-label">FREE · ALWAYS</p>
-          <h3>A reliable light alarm</h3>
-          <ul>
-            <li>Gradual screen sunrise, alarm sound and snooze.</li>
-            <li>Several alarms at once and a separate back-up sound.</li>
-            <li>A 20-second sunrise demo before you set an alarm.</li>
-            <li>Optional sleep tracking for your first 3 successful nights.</li>
-            <li>Keep viewing sleep records you have already made.</li>
-          </ul>
-        </article>
-        <article class="product-tier product-tier--pro" data-reveal style="--delay: 100ms">
-          <p class="product-tier-label">SUNRISE PRO · ONE-TIME PURCHASE</p>
-          <h3>More ways to make it yours</h3>
-          <ul>
-            <li>Unlimited new nights with sleep tracking after the 3 free successful nights.</li>
-            <li>All premium sounds, including Golden Chime, Soft Piano and Morning Bell.</li>
-            <li>All premium themes, including Blue Dawn, with a preview before purchase.</li>
-            <li>No advertising in the app while Pro is active.</li>
-            <li>No subscription or automatic payment. Your light alarm stays free either way.</li>
-          </ul>
-          <p class="product-tier-note">Google Play displays the current one-time price before purchase.</p>
-        </article>
+    <section class="sr-sleep" aria-labelledby="sleep-tracking-title">
+      <div class="sr-wrap sr-sleep-grid">
+        <span class="sr-ph"><img src="../assets/sunrise/s-sleep.webp" alt="Sunrise Alarm sleep report with a sleep score, time asleep and estimated sleep stages" width="864" height="1920" loading="lazy" decoding="async"></span>
+        <div>
+          <span class="sr-eyebrow">Optional · estimated on your phone</span>
+          <h2 id="sleep-tracking-title">Sleep insights, only when you want them.</h2>
+          <p>Turn on sleep tracking when you want it. Sunrise Alarm uses the phone microphone during Sleep Mode to estimate your night.</p>
+          <ul class="sr-metrics"><li>Awake</li><li>Light</li><li>Deep</li><li>REM</li><li>Time asleep</li><li>Breathing rate</li><li>Sleep score</li></ul>
+          <p style="margin-top:24px">Raw audio is never stored or uploaded. If the signal is not good enough, the app explains why instead of showing made-up stages or a score.</p>
+          <div class="sr-note">These estimates are for personal insight, not a medical measurement. The screenshots show sample sleep values to demonstrate the report screen.</div>
+        </div>
       </div>
     </section>
 
-    <section class="product-final-cta" aria-label="Get Sunrise Alarm">
-      <div>
-        <h2>Try a gentler start to the day.</h2>
-        <p class="product-final-note">The light alarm is free. Sleep tracking is optional; Sunrise Pro is a one-time purchase.</p>
+    <section class="sr-tiers" aria-labelledby="sunrise-tiers-title">
+      <div class="sr-wrap">
+        <span class="sr-eyebrow">Free and Pro</span>
+        <h2 id="sunrise-tiers-title">Three free tracking nights. Then Sunrise Pro, if you want it.</h2>
+        <p class="sr-sub">The wake-up alarm never depends on Pro. Sleep tracking is optional, and previous sleep records remain available after the free nights.</p>
+        <div class="sr-tier-grid">
+          <article class="sr-tier"><small>FREE · ALWAYS</small><h3>A reliable light alarm</h3><ul><li>Gradual screen sunrise, alarm sound and snooze.</li><li>Several alarms at once and a separate back-up sound.</li><li>A 20-second sunrise demo before you set an alarm.</li><li>Optional sleep tracking for your first 3 successful nights.</li><li>Keep viewing sleep records you have already made.</li></ul></article>
+          <article class="sr-tier pro"><small>SUNRISE PRO · ONE-TIME PURCHASE</small><h3>More ways to make it yours</h3><ul><li>Unlimited new nights with sleep tracking after the 3 free successful nights.</li><li>All premium sounds, including Golden Chime, Soft Piano and Morning Bell.</li><li>All premium themes, including Blue Dawn, with a preview before purchase.</li><li>No advertising in the app while Pro is active.</li><li>No subscription or automatic payment. Your light alarm stays free either way.</li></ul><p>Google Play displays the current one-time price before purchase.</p></article>
+        </div>
       </div>
-      <a class="product-button" href="https://play.google.com/store/apps/details?id=com.lunavasoftware.sunrisealarm" target="_blank" rel="noopener noreferrer">View Sunrise Alarm on Google Play <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section class="sr-cta" aria-label="Get Sunrise Alarm">
+      <div class="sr-wrap"><div class="sr-cta-box">
+        <div class="l"><img src="../assets/sunrise/icon.webp" alt="Sunrise Alarm app icon" width="96" height="96" loading="lazy"><div><h2>Try a gentler start to the day.</h2><p>The light alarm is free. Sleep tracking is optional; Sunrise Pro is a one-time purchase.</p></div></div>
+        <a class="sr-btn" href="https://play.google.com/store/apps/details?id=com.lunavasoftware.sunrisealarm" target="_blank" rel="noopener noreferrer">View on Google Play <span aria-hidden="true">↗</span></a>
+      </div></div>
     </section>
   </main>
 
