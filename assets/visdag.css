@@ -112,3 +112,10 @@
 .vd-card--nl i{grid-row:1/3;margin:0;width:64px;height:64px;font-size:34px}
 .vd-card--nl h3{margin-bottom:4px!important}
 @media (max-width:640px){.vd-card--nl{display:block}.vd-card--nl i{margin-bottom:16px}}
+.vd-card i img{width:34px;height:34px;display:block}
+.vd-card--nl i img{width:48px;height:48px}
+.vd-card--nl i{background:rgba(255,255,255,.92)}
+.vd-fl{display:flex;align-items:center;gap:10px}
+.vd-fl img{width:28px;height:28px}
+.vd-tier-label{display:flex;align-items:center;gap:8px}
+.vd-tier-label img{width:28px;height:28px}
