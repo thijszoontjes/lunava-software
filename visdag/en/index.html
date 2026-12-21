@@ -72,21 +72,24 @@
           <p class="vd-trust">Free to use · An account only to share with friends</p>
         </div>
         <div class="vd-stage" role="group" aria-label="Visdag screenshots">
+          <span class="vd-bub vd-bub1"></span><span class="vd-bub vd-bub2"></span><span class="vd-bub vd-bub3"></span>
           <span class="vd-phone vd-phone--l"><img src="../../assets/visdag/shot-log.webp" alt="" width="540" height="1169" loading="lazy" decoding="async"></span>
           <span class="vd-phone vd-phone--r"><img src="../../assets/visdag/shot-species.webp" alt="" width="540" height="1169" loading="lazy" decoding="async"></span>
           <span class="vd-phone vd-phone--c"><img src="../../assets/visdag/shot-today.webp" alt="Visdag Today screen with fishing indication 73" width="540" height="1169" fetchpriority="high"></span>
         </div>
       </div>
-      <svg class="vd-wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 180 10 360 70 540 40 S 900 10 1080 40 S 1320 60 1440 30 V70 H0 Z" fill="#F4F9FF"/></svg>
+      <div class="vd-waves" aria-hidden="true"><svg class="vd-w vd-w2" viewBox="0 0 2880 70" preserveAspectRatio="none"><path d="M0 34 C 180 60 360 6 540 34 S 900 60 1080 34 S 1260 6 1440 34 S 1800 60 1980 34 S 2340 6 2520 34 S 2700 50 2880 34 V70 H0 Z" fill="#DCEBFF"/></svg><svg class="vd-w vd-w1" viewBox="0 0 2880 70" preserveAspectRatio="none"><path d="M0 40 C 180 10 360 70 540 40 S 900 10 1080 40 S 1260 70 1440 40 S 1800 10 1980 40 S 2340 70 2520 40 S 2700 10 2880 40 V70 H0 Z" fill="#F4F9FF"/></svg></div>
     </section>
 
     <section class="vd-score" aria-labelledby="vd-score-title">
       <div class="vd-wrap vd-score-grid">
-        <div class="vd-ring" role="img" aria-label="Fishing indication 73 out of 100, good" data-reveal><div class="vd-ring-in"><b>73</b><span>Good</span></div></div>
+        <div class="vd-ring" role="img" aria-label="Fishing indication 73 out of 100, good" data-reveal data-vd-ring>
+          <svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="vd-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2BD17E"/><stop offset="1" stop-color="#0E9A52"/></linearGradient></defs><circle class="vd-track" cx="100" cy="100" r="86"/><circle class="vd-arc" cx="100" cy="100" r="86" pathLength="100"/><circle class="vd-dot" cx="186" cy="100" r="7"/></svg>
+          <div class="vd-ring-in"><b data-count="73">73</b><span>Good</span></div></div>
         <div data-reveal>
           <h2 id="vd-score-title">One score for your fishing day</h2>
           <p class="vd-sub">The fishing indication starts at 50 and adds or subtracts points for air pressure, wind, cloud, temperature and twilight. You see why per factor, so you learn to read the water instead of trusting a number.</p>
-          <ul class="vd-factors"><li><span class="vd-fl"><img src="../../assets/visdag/ic-air-pressure.webp" alt="" width="28" height="28" loading="lazy">Air pressure</span><em>0 points</em></li><li><span class="vd-fl"><img src="../../assets/visdag/ic-wind.webp" alt="" width="28" height="28" loading="lazy">Wind</span><em>+8 points</em></li><li><span class="vd-fl"><img src="../../assets/visdag/ic-cloudy.webp" alt="" width="28" height="28" loading="lazy">Cloud</span><em>+5 points</em></li><li><span class="vd-fl"><img src="../../assets/visdag/ic-sunrise.webp" alt="" width="28" height="28" loading="lazy">Twilight</span><em>+4 points</em></li></ul>
+          <ul class="vd-factors"><li style="--w:0.06;--d:500ms"><span class="vd-fl"><img src="../../assets/visdag/ic-air-pressure.webp" alt="" width="28" height="28" loading="lazy">Air pressure</span><em>0 points</em><i class="vd-bar" aria-hidden="true"></i></li><li style="--w:0.80;--d:640ms"><span class="vd-fl"><img src="../../assets/visdag/ic-wind.webp" alt="" width="28" height="28" loading="lazy">Wind</span><em>+8 points</em><i class="vd-bar" aria-hidden="true"></i></li><li style="--w:0.50;--d:780ms"><span class="vd-fl"><img src="../../assets/visdag/ic-cloudy.webp" alt="" width="28" height="28" loading="lazy">Cloud</span><em>+5 points</em><i class="vd-bar" aria-hidden="true"></i></li><li style="--w:0.40;--d:920ms"><span class="vd-fl"><img src="../../assets/visdag/ic-sunrise.webp" alt="" width="28" height="28" loading="lazy">Twilight</span><em>+4 points</em><i class="vd-bar" aria-hidden="true"></i></li></ul>
           <p class="vd-note">A rule of thumb from weather, air pressure and twilight. No guarantee.</p>
         </div>
       </div>
@@ -142,5 +145,6 @@
     </div>
   </footer>
   <script src="../../assets/site.js?v=20261124-nav2" defer></script>
+  <script src="../../assets/visdag.js?v=1" defer></script>
 </body>
 </html>
