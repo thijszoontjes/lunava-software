@@ -1,0 +1,28 @@
+@font-face{font-family:"Rumpus";src:url("parcel-rumpus/font.woff2");font-display:swap}
+.parcel-page{--night:#232747;--deep:#1a1d38;--paper:#fbf3dc;--kraft:#e2b473;--red:#d8404a;background:var(--night);color:var(--paper)}
+.parcel-page main{overflow:hidden}
+.pr-wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+.parcel-page main h1,.parcel-page main h2,.pr-facts dt{font-family:"Rumpus",system-ui,sans-serif;letter-spacing:0;line-height:1.05;margin:0}
+.pr-hero{padding:56px 0 0;text-align:center}
+.pr-title{display:flex;gap:20px;align-items:center;justify-content:center;flex-wrap:wrap}
+.pr-title img{border-radius:22px}
+.parcel-page main h1{font-size:clamp(44px,8vw,88px);color:var(--paper)}
+.parcel-page main h2{font-size:clamp(28px,4vw,42px);color:var(--paper);margin-bottom:14px}
+.parcel-page main p,.parcel-page main figcaption{color:#d9d7ea;line-height:1.65}
+.pr-lead{max-width:620px;margin:22px auto;font-size:18px}
+.parcel-page main .pr-soon{display:inline-block;margin:0 0 34px;padding:10px 20px;border:3px dashed var(--kraft);border-radius:12px;color:var(--kraft);font-weight:700;transform:rotate(-2deg)}
+.pr-shot{margin:0}
+.pr-shot img{display:block;width:100%;height:auto;border-radius:18px;border:6px solid var(--paper);box-sizing:border-box}
+.pr-shot figcaption{margin-top:10px;font-size:15px}
+.pr-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-block:44px}
+.pr-facts div{background:var(--paper);border-radius:14px;padding:18px;text-align:center;border-bottom:8px solid var(--kraft)}
+.pr-facts dt{font-size:34px;color:var(--red)}
+.pr-facts dd{margin:6px 0 0;color:var(--night);font-size:14px}
+.pr-row{display:grid;grid-template-columns:2fr 3fr;gap:40px;align-items:center;padding-block:44px}
+.pr-flip>div{order:2}
+.pr-flip{grid-template-columns:3fr 2fr}
+.pr-band{background:var(--deep);padding-block:64px;margin-block:30px}
+.pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.pr-fine{padding-block:44px 80px;max-width:760px!important}
+.pr-fine a{color:var(--kraft);margin-right:18px}
+@media(max-width:720px){.pr-row,.pr-grid{grid-template-columns:1fr;gap:20px}.pr-flip>div{order:0}.pr-facts{grid-template-columns:1fr 1fr}}
