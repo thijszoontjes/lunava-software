@@ -64,7 +64,7 @@
   var android = /Android/i.test(navigator.userAgent);
   if (android) {
     // Opens the installed app; when it is not installed Chrome falls back to Google Play.
-    open.href = 'intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=' + PKG +
+    open.href = 'intent://' + (failed ? 'inloggen' : 'bevestigd') + '#Intent;scheme=visdag;package=' + PKG +
       ';S.browser_fallback_url=' + encodeURIComponent(PLAY) + ';end';
     document.getElementById('small').classList.add('hidden');
   } else {
