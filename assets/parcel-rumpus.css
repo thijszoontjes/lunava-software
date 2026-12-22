@@ -10,7 +10,9 @@
 .parcel-page main h2{font-size:clamp(28px,4vw,42px);color:var(--paper);margin-bottom:14px}
 .parcel-page main p,.parcel-page main figcaption{color:#d9d7ea;line-height:1.65}
 .pr-lead{max-width:620px;margin:22px auto;font-size:18px}
-.parcel-page main .pr-soon{display:inline-block;margin:0 0 34px;padding:10px 20px;border:3px dashed var(--kraft);border-radius:12px;color:var(--kraft);font-weight:700;transform:rotate(-2deg)}
+.parcel-page main .pr-play{display:inline-block;margin:0 0 34px;padding:14px 26px;border-radius:12px;background:var(--kraft);color:#14161f;font-weight:700;text-decoration:none}
+.parcel-page main .pr-play:hover,.parcel-page main .pr-play:focus-visible{filter:brightness(1.1);outline:3px solid #fff;outline-offset:2px}
+.parcel-page main .pr-end{text-align:center;padding-top:40px}
 .pr-shot{margin:0}
 .pr-shot img{display:block;width:100%;height:auto;border-radius:18px;border:6px solid var(--paper);box-sizing:border-box}
 .pr-shot figcaption{margin-top:10px;font-size:15px}
