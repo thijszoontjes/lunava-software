@@ -329,20 +329,36 @@ function start() {
   const curve = new THREE.CatmullRomCurve3(pts);
   const SEG = stops.length * 90;
   const threadUniforms = { uT: { value: 0 }, uC1: { value: colors[0].clone() }, uC2: { value: seconds[0].clone() }, fogColor: { value: fog.color }, fogNear: { value: fog.near }, fogFar: { value: fog.far } };
-  function threadMesh(radius, alpha, sides) {
-    const geo = new THREE.TubeGeometry(curve, SEG, radius, sides, false);
+  const LENGTH = curve.getLength();
+  // neon version of an app colour: same hue, always bright and saturated
+  const hsl = {};
+  function neon(c) {
+    c.getHSL(hsl, THREE.SRGBColorSpace);
+    if (hsl.s < 0.15) return c.set('#8a5cff'); // greys have no hue of their own
+    return c.setHSL(hsl.h, Math.max(hsl.s, 0.95), Math.min(0.6, Math.max(hsl.l, 0.52)), THREE.SRGBColorSpace);
+  }
+  // one layer of the line: 'solid' is the crisp neon core and strands, otherwise a soft glow
+  function threadMesh(path, radius, sides, { solid = true, alpha = 1, white = 0, segments = SEG } = {}) {
+    const geo = new THREE.TubeGeometry(path, segments, radius, sides, false);
     const mat = new THREE.ShaderMaterial({
-      uniforms: { ...threadUniforms, uAlpha: { value: alpha } },
-      transparent: alpha < 1, depthWrite: alpha >= 1, fog: false,
-      vertexShader: `varying vec2 v; varying float d; void main(){ v=uv; vec4 mv=modelViewMatrix*vec4(position,1.); d=-mv.z; gl_Position=projectionMatrix*mv; }`,
+      uniforms: { ...threadUniforms, uR: { value: radius }, uAlpha: { value: alpha }, uWhite: { value: white }, uLen: { value: LENGTH } },
+      transparent: !solid, depthWrite: solid, fog: false,
+      // thinner right in front of the lens, so it never turns into a fat beam
+      vertexShader: `uniform float uR; varying vec2 v; varying float d; varying float face; void main(){ v=uv; float close=1.-smoothstep(3.,11.,-(modelViewMatrix*vec4(position,1.)).z); vec4 mv=modelViewMatrix*vec4(position-normal*uR*0.6*close,1.); d=-mv.z; face=abs(dot(normalize(normalMatrix*normal),normalize(-mv.xyz))); gl_Position=projectionMatrix*mv; }`,
       fragmentShader: `
-        uniform float uT,uAlpha,fogNear,fogFar; uniform vec3 fogColor,uC1,uC2; varying vec2 v; varying float d;
+        uniform float uT,uAlpha,uWhite,uLen,fogNear,fogFar; uniform vec3 fogColor,uC1,uC2; varying vec2 v; varying float d; varying float face;
         void main(){
-          vec3 col=mix(uC1,uC2,0.5+0.5*sin(v.x*420.-uT*0.9));
-          float pulse=pow(0.5+0.5*sin(v.x*2600.-uT*4.),14.);
-          col=mix(col,vec3(1.),pulse*0.75);
+          float s=v.x*uLen;                                   // distance along the line
+          vec3 col=mix(uC1,uC2,0.5+0.5*sin(s*0.55-uT*2.4));
+          float comet=pow(fract(s/6.-uT*1.15),7.);            // bright heads with a tail, racing ahead
+          col=mix(col,vec3(1.),uWhite);
+          ${solid ? `
+          col=mix(col,vec3(1.),max(smoothstep(0.92,1.,face)*0.75,comet*0.9));
+          float a=uAlpha;` : `
+          col=mix(col,vec3(1.),comet*0.45);
+          float a=uAlpha*pow(face,2.2)*(1.+comet*1.8);`}
           float f=smoothstep(fogNear,fogFar,d);
-          gl_FragColor=vec4(mix(col,fogColor,f),uAlpha*(1.-f*0.7));
+          gl_FragColor=vec4(mix(col,fogColor,f*0.65),a*(1.-f*0.55));
           #include <colorspace_fragment>
         }`,
     });
@@ -351,22 +367,60 @@ function start() {
     scene.add(m);
     return m;
   }
-  threadMesh(0.055, 1, 8);
-  threadMesh(0.17, 0.2, 10);
-  threadMesh(0.42, 0.06, 10);
+  // two thin strands that twist around the core
+  function strand(phase) {
+    const path = new THREE.Curve();
+    const up = new THREE.Vector3(0, 1, 0), side = new THREE.Vector3(), other = new THREE.Vector3(), dir = new THREE.Vector3();
+    path.getUtoTmapping = (u) => u;
+    path.getPoint = (u, out = new THREE.Vector3()) => {
+      curve.getPointAt(u, out);
+      curve.getTangentAt(u, dir);
+      side.crossVectors(dir, up).normalize();
+      other.crossVectors(dir, side);
+      const turn = (u * LENGTH) / 4.2 * Math.PI * 2 + phase;
+      return out.addScaledVector(side, Math.cos(turn) * 0.27).addScaledVector(other, Math.sin(turn) * 0.27);
+    };
+    threadMesh(path, 0.028, 6, { white: phase ? 0.28 : 0, segments: SEG * 2 });
+  }
+  threadMesh(curve, 0.1, 14);
+  threadMesh(curve, 0.34, 16, { solid: false, alpha: 0.55 });
+  threadMesh(curve, 0.85, 16, { solid: false, alpha: 0.22 });
+  strand(0);
+  strand(Math.PI);
 
   /* a bright bead that rides the thread just ahead of the camera */
-  const bead = new THREE.Mesh(new THREE.SphereGeometry(0.17, 20, 14), new THREE.MeshBasicMaterial({ color: '#ffffff' }));
-  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: (() => {
+  const bead = new THREE.Mesh(new THREE.SphereGeometry(0.22, 24, 16), new THREE.MeshBasicMaterial({ color: '#ffffff' }));
+  const dot = (stops_) => {
     const c = document.createElement('canvas'); c.width = c.height = 128;
-    const x = c.getContext('2d'); const g = x.createRadialGradient(64, 64, 4, 64, 64, 64);
-    g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.3, 'rgba(255,170,130,.7)'); g.addColorStop(1, 'rgba(180,120,255,0)');
+    const x = c.getContext('2d'); const g = x.createRadialGradient(64, 64, 2, 64, 64, 64);
+    stops_.forEach(([at, alpha]) => g.addColorStop(at, `rgba(255,255,255,${alpha})`));
     x.fillStyle = g; x.fillRect(0, 0, 128, 128);
     return new THREE.CanvasTexture(c);
-  })(), transparent: true, depthWrite: false }));
-  halo.scale.setScalar(1.5);
+  };
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot([[0, 1], [0.22, 0.95], [0.5, 0.45], [1, 0]]), transparent: true, depthWrite: false }));
   bead.add(halo);
   scene.add(bead);
+  // sparks that fly off the bead
+  const SPARKS = 70;
+  const sparkAt = new Float32Array(SPARKS * 3);
+  const sparkGeo = new THREE.BufferGeometry();
+  sparkGeo.setAttribute('position', new THREE.BufferAttribute(sparkAt, 3));
+  const sparks = new THREE.Points(sparkGeo, new THREE.PointsMaterial({ size: 0.14, map: dot([[0, 1], [0.35, 1], [1, 0]]), transparent: true, depthWrite: false }));
+  sparks.frustumCulled = false;
+  sparks.visible = !reduced;
+  scene.add(sparks);
+  const spot = new THREE.Vector3();
+  function spark(u, time) {
+    for (let k = 0; k < SPARKS; k++) {
+      const life = (time * (0.55 + (k % 7) * 0.06) + k * 0.618) % 1; // 0 = just born at the bead
+      curve.getPointAt(Math.max(0, u - (life * 5) / LENGTH), spot);
+      const turn = k * 2.4 + time * 2, far = 0.12 + life * (0.45 + (k % 5) * 0.14);
+      sparkAt[k * 3] = spot.x + Math.cos(turn) * far;
+      sparkAt[k * 3 + 1] = spot.y + Math.sin(turn) * far;
+      sparkAt[k * 3 + 2] = spot.z + Math.sin(turn * 1.7) * far;
+    }
+    sparkGeo.attributes.position.needsUpdate = true;
+  }
   // map depth (z) to curve parameter so the bead stays near the camera
   const table = Array.from({ length: 1200 }, (_, k) => ({ u: k / 1199, z: curve.getPointAt(k / 1199).z }));
   const uAt = (z) => (table.find((e) => e.z <= z) || table[table.length - 1]).u;
@@ -653,7 +707,10 @@ function start() {
     skyUniforms.uB.value.copy(tint2);
     threadUniforms.uC1.value.copy(colors[a]).lerp(colors[a + 1], mixing);
     threadUniforms.uC2.value.copy(seconds[a]).lerp(seconds[a + 1], mixing);
-    halo.material.color.copy(tint).lerp(white, 0.45);
+    neon(threadUniforms.uC1.value);
+    neon(threadUniforms.uC2.value);
+    halo.material.color.copy(threadUniforms.uC1.value).lerp(white, 0.12);
+    sparks.material.color.copy(threadUniforms.uC2.value);
     skyUniforms.uT.value = t;
     threadUniforms.uT.value = t;
     fog.color.copy(paper).lerp(tint, 0.18);
@@ -700,6 +757,8 @@ function start() {
 
     const u = uAt(camera.position.z - camDist + 1.5 - sway * 4);
     curve.getPointAt(u, bead.position);
+    halo.scale.setScalar(2.3 + Math.sin(t * 6) * 0.3);
+    if (sparks.visible) spark(u, t);
 
     overlay(cur);
     renderer.render(scene, camera);
