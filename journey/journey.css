@@ -143,6 +143,7 @@ dialog::backdrop { background: rgba(236,230,245,.55); backdrop-filter: blur(14px
 
 /* Fallback without WebGL: a plain stack of apps */
 .plain #scene, .plain .rail, .plain .hint, .plain .counter { display: none; }
+.plain .top .pill { grid-column: 3; }
 .plain .layer { position: static; opacity: 1; visibility: visible; transform: none; }
 .plain #chapter, .plain #card { display: none; }
 .plain #hero, .plain #outro { margin: 120px auto 60px; }
