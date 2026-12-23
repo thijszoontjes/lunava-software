@@ -43,6 +43,8 @@
 .lv-tick { stroke-dasharray: 1 1; }
 .lv-button:hover .lv-tick, .lv-button:focus-visible .lv-tick { animation: stroke-draw 480ms ease both; }
 .lv-badge--blocks { background: #c87855; }
+.lv-badge--thread { background: linear-gradient(140deg, #ff7a59, #b15cff 55%, #2aa7e0); }
+.lv-badge--thread circle { fill: currentColor; stroke: none; }
 .lv-badge rect { fill: currentColor; stroke: none; transform-box: fill-box; transform-origin: center; transition: transform 420ms cubic-bezier(.2, 1.6, .35, 1); }
 .lv-button:hover .lv-badge rect:nth-child(1), .lv-button:focus-visible .lv-badge rect:nth-child(1) { transform: translate(3px, -3px) rotate(24deg); }
 .lv-button:hover .lv-badge rect:nth-child(2), .lv-button:focus-visible .lv-badge rect:nth-child(2) { transform: translate(-3px, -1px) rotate(-14deg); }
