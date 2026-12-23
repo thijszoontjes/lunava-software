@@ -1,4 +1,4 @@
-import * as THREE from './vendor/three.min.js';
+import * as THREE from './vendor/three.min.js?v=20261223-avatar1';
 
 const APPS = window.LUNAVA_APPS;
 const SITE = 'https://lunavasoftware.nl/';
@@ -36,35 +36,12 @@ const iconUrl = (a) => asset(`img/${a.slug}/icon.webp`);
 /* ---------- DOM that needs no 3D ---------- */
 $('count-all').textContent = APPS.length;
 
-const viewer = $('viewer');
-let shown = null;
-function openViewer(app) {
-  shown = app;
-  $('v-icon').src = iconUrl(app);
-  $('v-name').textContent = app.name;
-  $('v-kind').textContent = `${app.kind} · Android`;
-  $('v-more').textContent = app.more;
-  $('v-play').href = app.play;
-  $('v-details').href = `${SITE}${app.slug}/`;
-  const box = $('v-shots');
-  box.classList.toggle('land', app.land);
-  box.replaceChildren(...app.shots.map(([w, h], i) => {
-    const im = new Image(w, h);
-    im.src = asset(`img/${app.slug}/${i + 1}.webp`);
-    im.alt = `${app.name} screenshot ${i + 1}`;
-    return im;
-  }));
-  viewer.showModal();
-  box.scrollLeft = 0;
-}
-const slide = (dir) => $('v-shots').scrollBy({ left: dir * $('v-shots').clientWidth * 0.7, behavior: 'smooth' });
-$('v-prev').onclick = () => slide(-1);
-$('v-next').onclick = () => slide(1);
-viewer.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') slide(1); if (e.key === 'ArrowLeft') slide(-1); });
+// every app has its own page on the site
+const pageOf = (app) => `${SITE}${app.slug}/`;
+const openApp = (app) => { location.href = pageOf(app); };
 
 const index = $('index');
-for (const d of [viewer, index]) d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
-$('v-close').onclick = () => viewer.close();
+index.addEventListener('click', (e) => { if (e.target === index) index.close(); });
 $('i-close').onclick = () => index.close();
 $('index-btn').onclick = () => index.showModal();
 
@@ -88,9 +65,9 @@ for (const cat of Object.keys(CHAPTERS)) {
   }
   $('i-list').append(wrap);
 }
-for (const app of APPS) $('outro-grid').append(iconButton(app, false, () => openViewer(app)));
+for (const app of APPS) $('outro-grid').append(iconButton(app, false, () => openApp(app)));
 
-let jump = (i) => { if (stops[i].app) openViewer(stops[i].app); };
+let jump = (i) => { if (stops[i].app) openApp(stops[i].app); };
 
 /* ---------- WebGL ---------- */
 let renderer;
@@ -307,7 +284,7 @@ function start() {
         let layout;
         if (!app.land) {
           layout = narrow
-            ? { d: [[0, 0.95, 0.2, 0], [-1.85, 0.75, -1.1, 0.34], [1.85, 0.75, -1.1, -0.34]], s: 0.9, tile: [-1.45, 3.15, 1.5], ring: [0, 0.95] }
+            ? { d: [[0, 0.45, 0.2, 0], [-1.85, 0.25, -1.1, 0.34], [1.85, 0.25, -1.1, -0.34]], s: 0.99, tile: [-1.45, 2.95, 1.5], ring: [0, 0.45] }
             : { d: [[2.75, 0, 0.2, -0.1], [0.5, -0.25, -1.3, 0.22], [5.0, -0.15, -1.3, -0.36]], s: 1, tile: [0.15, 2.05, 1.5], ring: [2.75, 0] };
         } else {
           layout = narrow
@@ -328,8 +305,9 @@ function start() {
         parts.ring.scale.setScalar(narrow ? 0.72 : 1);
       } else {
         const hero = stop.type !== 'chapter';
-        parts.orbit.children.forEach((t) => {
-          const a = t.userData.a;
+        parts.orbit.children.forEach((t, k) => {
+          const open = 0.62; // gap at the bottom of the first ring, where the figure stands
+          const a = stop.type === 'hero' ? -Math.PI / 2 + open + (k / (APPS.length - 1)) * (Math.PI * 2 - open * 2) : t.userData.a;
           const rx = narrow ? (hero ? 2.7 : 2.5) : (hero ? 6.6 : 5.8);
           const ry = narrow ? (hero ? 5.1 : 4.4) : (hero ? 3.35 : 3.0);
           const depth = t.userData.k !== undefined ? ((t.userData.k * 7) % 5) * -0.55 : (Math.sin(a * 3) * 0.6);
@@ -343,7 +321,9 @@ function start() {
   }
 
   /* ---------- the thread ---------- */
-  const pts = [new THREE.Vector3(-9, -6, 9)];
+  // the thread passes right under the figure that greets you at the start
+  const STAND = new THREE.Vector3(0, -3.12, 2);
+  const pts = [new THREE.Vector3(-9, -6, 9), STAND];
   anchors.forEach((a, i) => {
     pts.push(new THREE.Vector3(a.x + (i % 2 ? -1.2 : 1.2), a.y - 3.3, a.z - 1.5));
     if (i < LAST) pts.push(new THREE.Vector3((a.x + anchors[i + 1].x) / 2 + Math.sin(i * 2.3) * 3.4, (a.y + anchors[i + 1].y) / 2 - 2 + Math.cos(i * 1.9) * 1.6, a.z - GAP / 2));
@@ -393,6 +373,71 @@ function start() {
   // map depth (z) to curve parameter so the bead stays near the camera
   const table = Array.from({ length: 1200 }, (_, k) => ({ u: k / 1199, z: curve.getPointAt(k / 1199).z }));
   const uAt = (z) => (table.find((e) => e.z <= z) || table[table.length - 1]).u;
+  function onThread(z, out) {
+    const k = table.findIndex((e) => e.z <= z);
+    if (k <= 0) return curve.getPointAt(k ? 1 : 0, out);
+    const a = table[k - 1], b = table[k];
+    return curve.getPointAt(a.u + (b.u - a.u) * clamp((a.z - z) / (a.z - b.z)), out);
+  }
+
+  /* ---------- Thijs: waves at the start, then runs off along the thread ---------- */
+  const me = new THREE.Group();
+  me.visible = false;
+  scene.add(me);
+  const footShadow = shadow(1.7, 1.7, 0.5);
+  footShadow.rotation.x = -Math.PI / 2;
+  footShadow.position.y = 0.06;
+  me.add(footShadow);
+  let avatar = null, yaw = 0, running = 0;
+  const ahead = new THREE.Vector3();
+  pending++;
+  {
+    const ready = (gltf) => {
+      const body = gltf.scene;
+      body.scale.setScalar(1.45);
+      body.traverse((o) => { o.frustumCulled = false; });
+      const mixer = new THREE.AnimationMixer(body);
+      const clip = (name) => {
+        const a = mixer.clipAction(gltf.animations.find((c) => c.name === name));
+        a.play();
+        return a;
+      };
+      avatar = { body, mixer, wave: clip('wave'), run: clip('run') };
+      me.add(body);
+      done++;
+    };
+    const failed = () => { done++; };
+    const url = asset('img/avatar.glb');
+    const loader = new THREE.GLTFLoader();
+    if (url.startsWith('data:')) {
+      const bytes = Uint8Array.from(atob(url.slice(url.indexOf(',') + 1)), (c) => c.charCodeAt(0));
+      loader.parse(bytes.buffer, '', ready, failed);
+    } else loader.load(url, ready, undefined, failed);
+  }
+  // p runs from 0 (start) to 1 (first chapter)
+  function moveMe(p, dt) {
+    me.visible = !!avatar && p < 0.985;
+    if (!me.visible) return;
+    const forwards = vel > -0.05;
+    const going = p > 0.025;
+    // keeps pace with the camera while turning round, then sprints ahead into the haze
+    const z = STAND.z - GAP * p - 24 * smooth(clamp((p - 0.16) / 0.76));
+    onThread(z, me.position);
+    onThread(z - 2.5, ahead);
+    const away = Math.atan2(ahead.x - me.position.x, ahead.z - me.position.z);
+    const wanted = !going ? 0 : forwards ? (away + Math.PI * 2) % (Math.PI * 2) : 0;
+    const blend = reduced ? 1 : 1 - Math.exp(-7 * dt);
+    yaw += (wanted - yaw) * blend;
+    running += ((going && !reduced ? 1 : 0) - running) * blend;
+    me.rotation.y = yaw;
+    const hop = Math.sin(Math.PI * clamp((p - 0.02) / 0.2));
+    avatar.body.position.y = hop * 0.55;
+    footShadow.scale.setScalar(1 - hop * 0.4);
+    me.scale.setScalar(1 - smooth(clamp((p - 0.78) / 0.2)));
+    avatar.wave.setEffectiveWeight(1 - running);
+    avatar.run.setEffectiveWeight(running);
+    avatar.mixer.update(reduced ? 0 : dt);
+  }
 
   /* ---------- floating pebbles and dust ---------- */
   const rand = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
@@ -457,7 +502,7 @@ function start() {
   /* ---------- paged scrolling: one gesture moves one stop ---------- */
   let goal = 0, cur = 0, vel = 0, drag = null;
   document.body.classList.add('paged');
-  const busy = () => viewer.open || index.open;
+  const busy = () => index.open;
   function resize() {
     const w = innerWidth, h = $('scene').clientHeight || innerHeight;
     narrow = w <= 820 || w / h < 0.8;
@@ -562,6 +607,8 @@ function start() {
   function fill(i) {
     const s = stops[i];
     document.documentElement.style.setProperty('--ac', s.color);
+    // remember the app in the address, so "back" from its page returns here
+    try { history.replaceState(null, '', s.app ? `#${s.app.slug}` : location.pathname); } catch (e) { /* not allowed in previews */ }
     ticks.forEach((t, k) => t.classList.toggle('on', k === i));
     let ch = i;
     while (stops[ch].type === 'app') ch--;
@@ -583,8 +630,10 @@ function start() {
         if (t === a.price) li.className = 'price';
         return li;
       }));
+      $('c-sub').textContent = a.kind;
       $('c-play').href = a.play;
-      $('c-shots').onclick = () => openViewer(a);
+      $('c-more').href = pageOf(a);
+      $('c-more').setAttribute('aria-label', `View the ${a.name} page`);
     } else if (s.type === 'chapter') {
       const c = CHAPTERS[s.cat];
       $('ch-num').textContent = `Chapter ${pad(s.no)} of ${pad(chapterNo)}`;
@@ -637,7 +686,7 @@ function start() {
   $('scene').addEventListener('pointerup', (e) => {
     if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 8) return;
     const app = pick(e);
-    if (app) openViewer(app);
+    if (app) openApp(app);
   });
 
   /* ---------- loop ---------- */
@@ -651,7 +700,7 @@ function start() {
     // critically damped spring: eases out of one stop and into the next in about two seconds
     if (reduced) cur = goal;
     else {
-      const w = drag ? 8 : 2.5, x = cur - goal, k = vel + w * x, decay = Math.exp(-w * dt);
+      const w = drag ? 8 : (cur < 1 && goal <= 1 ? 1.5 : 2.5), x = cur - goal, k = vel + w * x, decay = Math.exp(-w * dt);
       cur = goal + (x + k * dt) * decay;
       vel = (vel - w * k * dt) * decay;
       if (Math.abs(goal - cur) < 0.0004 && Math.abs(vel) < 0.002) { cur = goal; vel = 0; }
@@ -720,6 +769,8 @@ function start() {
 
     const u = uAt(camera.position.z - camDist + 1.5 - sway * 4);
     curve.getPointAt(u, bead.position);
+    bead.scale.setScalar(avatar ? smooth(clamp((cur - 0.55) / 0.4)) : 1);
+    moveMe(clamp(cur), dt);
 
     overlay(cur);
     renderer.render(scene, camera);

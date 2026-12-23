@@ -49,7 +49,8 @@ em { font-style: normal; background: linear-gradient(100deg, #ff7a59, #b15cff 55
 .lead { font-size: clamp(16px, 1.5vw, 21px); color: var(--muted); }
 
 .hero, .chapter, .outro { left: 50%; top: 50%; width: min(880px, calc(100vw - 32px)); text-align: center; display: grid; justify-items: center; gap: 18px; pointer-events: none; }
-.hero h1 { font-size: clamp(56px, 10vw, 148px); }
+.hero { top: 34%; }
+.hero h1 { font-size: clamp(56px, min(10vw, 16vh), 148px); }
 .chapter h2 { font-size: clamp(52px, 9vw, 132px); }
 .outro h2 { font-size: clamp(40px, 6vw, 88px); }
 .hero::before, .chapter::before { content: ''; position: absolute; inset: -18% -6%; z-index: -1; background: radial-gradient(closest-side, rgba(251,248,242,.94), rgba(251,248,242,.72) 55%, rgba(251,248,242,0)); }
@@ -65,6 +66,7 @@ em { font-style: normal; background: linear-gradient(100deg, #ff7a59, #b15cff 55
 .card-head { display: flex; align-items: center; gap: 16px; }
 .card-head img { width: 68px; height: 68px; border-radius: 18px; box-shadow: 0 10px 28px color-mix(in srgb, var(--ac) 45%, transparent); }
 .card h2 { font-size: clamp(34px, 3.9vw, 58px); }
+.card .sub { display: none; }
 .line { font-size: clamp(17px, 1.45vw, 21px); line-height: 1.4; max-width: 40ch; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chips li { font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 99px; background: rgba(255,255,255,.8); border: 1px solid var(--line); }
@@ -82,7 +84,7 @@ em { font-style: normal; background: linear-gradient(100deg, #ff7a59, #b15cff 55
 .outro .actions { justify-content: center; }
 .fine { font-size: 13px; color: var(--muted); user-select: all; pointer-events: auto; }
 
-.hint { position: fixed; z-index: 6; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: grid; justify-items: center; gap: 8px; font-size: 12px; color: var(--muted); transition: opacity .4s; }
+.hint { position: fixed; z-index: 6; left: calc(50% + min(170px, 32vw)); bottom: max(20px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: grid; justify-items: center; gap: 8px; font-size: 12px; color: var(--muted); transition: opacity .4s; }
 .hint i { width: 2px; height: 36px; background: linear-gradient(var(--ac), transparent); animation: drop 1.6s ease-in-out infinite; }
 .hint.off { opacity: 0; }
 @keyframes drop { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
@@ -92,18 +94,8 @@ dialog[open] { display: grid; gap: 16px; animation: pop .45s cubic-bezier(.2,.9,
 dialog::backdrop { background: rgba(236,230,245,.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
 @keyframes pop { from { opacity: 0; transform: translateY(30px) scale(.96); } }
 .v-head { display: flex; align-items: center; gap: 14px; }
-.v-head img { width: 56px; height: 56px; border-radius: 15px; }
-.v-head h3 { font-size: 28px; letter-spacing: -.02em; line-height: 1.1; }
-.v-head p { font-size: 14px; color: var(--muted); }
 .v-head .round { margin-left: auto; }
 .round { width: 42px; height: 42px; flex: none; border-radius: 50%; border: 1px solid var(--line); background: #fff; }
-#v-more { color: var(--muted); line-height: 1.5; max-width: 70ch; }
-.shots { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 14px; min-width: 0; }
-.shots img { flex: none; height: min(54dvh, 500px); width: auto; max-width: none; border-radius: 22px; scroll-snap-align: start; box-shadow: 0 10px 30px rgba(30,20,60,.16); }
-.shots.land img { height: auto; width: min(640px, 82vw); }
-.v-foot { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-.arrows { margin-left: auto; display: flex; gap: 8px; }
-
 #i-list { display: grid; gap: 20px; }
 #i-list h4 { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
 #i-list ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
@@ -114,18 +106,20 @@ dialog::backdrop { background: rgba(236,230,245,.55); backdrop-filter: blur(14px
 
 @media (max-width: 820px), (max-aspect-ratio: 4/5) {
   .brand span { display: none; }
-  .card { left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); width: auto; min-width: 0; gap: 10px; padding: 16px; border-radius: 26px; background: var(--glass); border: 1px solid #fff; box-shadow: 0 16px 50px rgba(40,30,80,.14); backdrop-filter: blur(22px) saturate(1.7); -webkit-backdrop-filter: blur(22px) saturate(1.7); }
+  .card { left: 10px; right: 10px; bottom: max(10px, env(safe-area-inset-bottom)); width: auto; min-width: 0; gap: 8px; padding: 12px 14px; border-radius: 22px; background: var(--glass); border: 1px solid #fff; box-shadow: 0 16px 50px rgba(40,30,80,.14); backdrop-filter: blur(22px) saturate(1.7); -webkit-backdrop-filter: blur(22px) saturate(1.7); }
   .card::before { display: none; }
-  .card-head { gap: 12px; }
-  .card-head img { width: 52px; height: 52px; border-radius: 14px; }
-  .card h2 { font-size: 30px; }
-  .line { font-size: 15px; }
-  .chips { gap: 6px; }
-  .chips li { font-size: 12px; padding: 4px 10px; }
-  .btn { padding: 10px 16px; font-size: 14px; }
+  .card .eyebrow { display: none; }
+  .card-head { gap: 10px; }
+  .card-head img { width: 40px; height: 40px; border-radius: 11px; }
+  .card h2 { font-size: 23px; line-height: 1.05; }
+  .card .sub { display: block; font-size: 12px; color: var(--muted); }
+  .line { font-size: 14px; line-height: 1.35; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .chips { gap: 5px; flex-wrap: nowrap; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
+  .chips li { flex: none; font-size: 11px; padding: 2px 8px; }
+  .chips li.price { order: -1; }
+  .btn { padding: 8px 14px; font-size: 13.5px; }
   .card .actions .btn { flex: 1; }
   .rail { right: 4px; }
-  .arrows { display: none; }
   .rail button span { display: none; }
   .rail button i, .rail button.ch i { width: 7px; }
   .rail button.on i { width: 14px; }
