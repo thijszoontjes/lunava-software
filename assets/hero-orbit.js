@@ -75,16 +75,39 @@
     figure.style.setProperty('--ac', app.ac);
   }
 
+  // The swap: the two phones first slide apart, trade places in depth while they
+  // don't touch, and only then does the new one glide over to the front.
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  const ease = (p, from = 0, to = 1) => { const t = clamp((p - from) / (to - from)); return t * t * (3 - 2 * t); };
+  const TRADE = 0.48;
+  const moves = { // keyed by the place a phone is leaving: [x %, y %, turn, size, opacity, layer]
+    front: (p) => [-58 * ease(p, 0, 0.55), 5 * ease(p), -8 * ease(p, 0, 0.6), 1 - 0.18 * ease(p, 0, 0.6), 1, p < TRADE ? 4 : 3],
+    right: (p) => [58 + 12 * Math.sin(Math.PI * clamp(p / 0.8)) - 58 * ease(p, 0.42, 1), 5 * (1 - ease(p, 0.3, 1)), 8 * (1 - ease(p, 0.35, 1)), 0.82 + 0.18 * ease(p, 0.35, 1), 1, p < TRADE ? 3 : 4],
+    left: (p) => [-58 * (1 - ease(p)), 5 - 8 * ease(p), -8 * (1 - ease(p)), 0.82 - 0.14 * ease(p), 1 - ease(p, 0, 0.6), 1],
+    back: (p) => [58 * ease(p, 0.35, 1), -3 + 8 * ease(p, 0.35, 1), 8 * ease(p, 0.35, 1), 0.68 + 0.14 * ease(p, 0.35, 1), ease(p, 0.45, 0.9), p < TRADE ? 0 : 2],
+  };
+  function glide(phone, from) {
+    if (!phone.animate) return;
+    const frames = Array.from({ length: 49 }, (_, k) => {
+      const [x, y, turnBy, size, opacity, layer] = moves[from](k / 48);
+      return { offset: k / 48, transform: `translate(-50%, -50%) translate(${x}%, ${y}%) rotate(${turnBy}deg) scale(${size})`, opacity, zIndex: layer };
+    });
+    phone.animate(frames, { duration: 1400, easing: 'cubic-bezier(.45, 0, .3, 1)' });
+  }
+
   function next() {
     // the hidden phone picks up the app after next, then everyone moves one place
     const back = slots.indexOf('back');
     assign(phones[back], wrap(at + 2));
     const order = { front: 'left', left: 'back', right: 'front', back: 'right' };
+    figure.classList.add('is-live'); // from here on the swap is animated by glide()
+    phones.forEach((phone, i) => glide(phone, slots[i]));
     slots = slots.map((slot) => order[slot]);
     at = wrap(at + 1);
     apply();
+    new Image().src = shot(featured[wrap(at + 2)]); // ready before the next swap
     caption.classList.add('is-changing');
-    window.setTimeout(() => { announce(); caption.classList.remove('is-changing'); }, 260);
+    window.setTimeout(() => { announce(); caption.classList.remove('is-changing'); }, 560); // as the new phone comes forward
   }
 
   let width = 0;

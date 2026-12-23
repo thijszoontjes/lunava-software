@@ -20,7 +20,8 @@
 .js .hero-orbit-stage:not(.is-ready) { animation: ho-appear 0s 2s backwards; }
 @keyframes ho-appear { from { visibility: hidden; } }
 .hero-orbit-stage.is-ready:not(.is-in) .ho-phone { opacity: 0; transform: translate(-50%, -38%) scale(.9); }
-.is-ready .ho-phone { transition: transform 1.15s cubic-bezier(.65, 0, .2, 1), opacity .7s ease, z-index 1.15s linear; }
+.is-ready .ho-phone { transition: transform 1.15s cubic-bezier(.65, 0, .2, 1), opacity .7s ease; }
+.is-ready.is-live .ho-phone { transition: none; }
 .ho-phone img { transition: filter .8s ease; }
 
 .ho-icon { position: absolute; top: 46%; left: 50%; display: block; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 14px; box-shadow: 0 12px 24px -8px rgba(48, 32, 78, .45); will-change: transform; }
