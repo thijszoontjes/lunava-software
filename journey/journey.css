@@ -49,8 +49,7 @@ em { font-style: normal; background: linear-gradient(100deg, #ff7a59, #b15cff 55
 .lead { font-size: clamp(16px, 1.5vw, 21px); color: var(--muted); }
 
 .hero, .chapter, .outro { left: 50%; top: 50%; width: min(880px, calc(100vw - 32px)); text-align: center; display: grid; justify-items: center; gap: 18px; pointer-events: none; }
-.hero { top: 34%; }
-.hero h1 { font-size: clamp(56px, min(10vw, 16vh), 148px); }
+.hero h1 { font-size: clamp(56px, 10vw, 148px); }
 .chapter h2 { font-size: clamp(52px, 9vw, 132px); }
 .outro h2 { font-size: clamp(40px, 6vw, 88px); }
 .hero::before, .chapter::before { content: ''; position: absolute; inset: -18% -6%; z-index: -1; background: radial-gradient(closest-side, rgba(251,248,242,.94), rgba(251,248,242,.72) 55%, rgba(251,248,242,0)); }
@@ -84,7 +83,7 @@ em { font-style: normal; background: linear-gradient(100deg, #ff7a59, #b15cff 55
 .outro .actions { justify-content: center; }
 .fine { font-size: 13px; color: var(--muted); user-select: all; pointer-events: auto; }
 
-.hint { position: fixed; z-index: 6; left: calc(50% + min(170px, 32vw)); bottom: max(20px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: grid; justify-items: center; gap: 8px; font-size: 12px; color: var(--muted); transition: opacity .4s; }
+.hint { position: fixed; z-index: 6; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: grid; justify-items: center; gap: 8px; font-size: 12px; color: var(--muted); transition: opacity .4s; }
 .hint i { width: 2px; height: 36px; background: linear-gradient(var(--ac), transparent); animation: drop 1.6s ease-in-out infinite; }
 .hint.off { opacity: 0; }
 @keyframes drop { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }

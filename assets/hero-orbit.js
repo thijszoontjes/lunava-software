@@ -7,9 +7,9 @@
   if (!figure || !apps) return;
 
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // apps with a plain upright screenshot take turns on the phones, newest and varied first
-  const featured = ['visdag', 'tablepetal', 'dartpuffin', 'sunrise-alarm', 'borderbadger', 'duelgrove', 'securesets', 'stowmark',
-    'towerlit', 'scribeloft', 'impostrich', 'tunebeat', 'geowimble', 'crimpnest', 'pagevane', 'packwick']
+  // apps with a plain upright screenshot take turns on the phones, in this order
+  const featured = ['sunrise-alarm', 'geowimble', 'impostrich', 'visdag', 'tablepetal', 'dartpuffin', 'securesets', 'borderbadger',
+    'duelgrove', 'stowmark', 'towerlit', 'scribeloft', 'tunebeat', 'crimpnest', 'pagevane', 'packwick']
     .map((slug) => apps.find((app) => app.slug === slug))
     .filter(Boolean);
   const shot = (app) => `journey/img/${app.slug}/1.webp`;
@@ -29,7 +29,7 @@
   phones.push(spare);
   let slots = ['front', 'right', 'left', 'back'];
   let at = 0;
-  const holds = [0, 1, featured.length - 1, 2];
+  const holds = [0, 1, 2, 3]; // front, right, left, hidden
 
   function assign(phone, index) {
     const app = featured[index];
