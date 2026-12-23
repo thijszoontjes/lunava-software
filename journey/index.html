@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lunava Software — One thread through every app</title>
+  <meta name="claude:search" content="Scroll-driven 3D tour of the Lunava Software Android apps on a light background. A glowing thread leads past each app icon, a short description and screenshots. An immersive portfolio or app showcase page.">
+  <meta name="description" content="Scroll along one thread through all 21 Lunava Software apps: icons, what each one does and screenshots.">
+  <meta name="theme-color" content="#fbf8f2">
+  <link rel="icon" href="img/logo.png" type="image/png">
+  <link rel="stylesheet" href="journey.css">
+  <link rel="stylesheet" href="../assets/consent.css?v=20261023-analytics-consent">
+</head>
+<body class="is-loading">
+  <a class="skip" href="https://lunavasoftware.nl/apps/">Skip to the plain list of apps</a>
+
+  <div id="loader" role="status">
+    <img src="img/logo.png" alt="" width="64" height="64">
+    <p>Tying the thread</p>
+    <div class="loader-line"><i id="loader-fill"></i></div>
+    <p id="loader-num">000</p>
+  </div>
+
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <header class="top">
+    <a class="brand" href="https://lunavasoftware.nl/"><img src="img/logo.png" alt="" width="34" height="34"><span>Lunava Software</span></a>
+    <div class="counter" aria-live="polite"><b id="count-now">00</b><span>/</span><span id="count-all">21</span></div>
+    <button class="pill" id="index-btn" type="button" aria-haspopup="dialog">All apps <span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+  </header>
+
+  <nav class="rail" id="rail" aria-label="Chapters"></nav>
+
+  <main id="overlay">
+    <section class="hero layer" id="hero">
+      <p class="eyebrow">Independent software studio · The Netherlands</p>
+      <h1>Apps made<br>with <em>care.</em></h1>
+      <p class="lead">One thread, 21 apps. Scroll to follow it.</p>
+    </section>
+
+    <section class="chapter layer" id="chapter" aria-live="polite">
+      <p class="eyebrow" id="ch-num"></p>
+      <h2 id="ch-title"></h2>
+      <p class="lead" id="ch-text"></p>
+      <ul id="ch-icons"></ul>
+    </section>
+
+    <article class="card layer" id="card">
+      <p class="eyebrow"><b id="c-num"></b><i></i><span id="c-kind"></span></p>
+      <div class="card-head">
+        <img id="c-icon" alt="" width="68" height="68">
+        <h2 id="c-name"></h2>
+      </div>
+      <p class="line" id="c-line"></p>
+      <ul class="chips" id="c-chips"></ul>
+      <div class="actions">
+        <button class="btn ink" id="c-shots" type="button">See screenshots</button>
+        <a class="btn" id="c-play" target="_blank" rel="noopener">Google Play ↗</a>
+      </div>
+    </article>
+
+    <section class="outro layer" id="outro">
+      <p class="eyebrow">The end of the thread</p>
+      <h2>Find your <em>next app.</em></h2>
+      <div class="grid" id="outro-grid"></div>
+      <div class="actions">
+        <a class="btn ink" href="https://lunavasoftware.nl/apps/">All apps</a>
+        <a class="btn" href="https://lunavasoftware.nl/saluun/">Saluun for salons</a>
+        <a class="btn" href="https://lunavasoftware.nl/contact/">Contact</a>
+        <button class="btn" id="again" type="button">Start again ↑</button>
+      </div>
+      <p class="fine">lunavasoftware@gmail.com</p>
+    </section>
+  </main>
+
+  <div class="hint" id="hint" aria-hidden="true"><span>Scroll</span><i></i></div>
+
+  <dialog id="viewer" aria-labelledby="v-name">
+    <div class="v-head">
+      <img id="v-icon" alt="" width="56" height="56">
+      <div><h3 id="v-name"></h3><p id="v-kind"></p></div>
+      <button class="round" id="v-close" type="button" aria-label="Close">✕</button>
+    </div>
+    <p id="v-more"></p>
+    <div class="shots" id="v-shots" tabindex="0"></div>
+    <div class="v-foot">
+      <a class="btn ink" id="v-play" target="_blank" rel="noopener">Get it on Google Play ↗</a>
+      <a class="btn" id="v-details">Details</a>
+      <span class="arrows"><button class="round" id="v-prev" type="button" aria-label="Previous screenshots">←</button><button class="round" id="v-next" type="button" aria-label="Next screenshots">→</button></span>
+    </div>
+  </dialog>
+
+  <dialog id="index" aria-labelledby="index-title">
+    <div class="v-head">
+      <h3 id="index-title">All apps</h3>
+      <button class="round" id="i-close" type="button" aria-label="Close">✕</button>
+    </div>
+    <div id="i-list"></div>
+  </dialog>
+
+  <script src="apps-data.js"></script>
+  <script type="module" src="journey.js"></script>
+  <script src="../assets/site.js?v=20261208-duelgrove1" defer></script>
+</body>
+</html>
