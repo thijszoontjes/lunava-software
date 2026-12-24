@@ -801,13 +801,13 @@ window.LUNAVA_APPS=[
   "cat": "games",
   "ac": "#ff4d3d",
   "kind": "Party game",
-  "line": "Everyone knows the secret word except one player. Find the imposter.",
+  "line": "One word, one imposter. Classic or Blind: can you find the bluffer?",
   "chips": [
    "One phone or several",
-   "22 word packs",
-   "Your own rules"
+   "Blind mode",
+   "22 word packs"
   ],
-  "more": "An offline party game where everyone knows the secret word except one player. Pass one phone around or play on several phones, with 22 word packs, your own rules and no account. Free with ads; Remove Ads and Pro are optional.",
+  "more": "An offline imposter word game. In Classic everyone knows the secret word except one player; in Blind mode the imposter gets a similar word without knowing it. Pass one phone around or play on several phones, with 22 word packs, your own rules and no account. Free with ads; Remove Ads and Pro are optional.",
   "play": "https://play.google.com/store/apps/details?id=com.lunavasoftware.impostrich",
   "price": "Free with ads",
   "shots": [
