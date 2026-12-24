@@ -38,7 +38,7 @@
 
   /* ---------- portrait: app icons orbiting on the thread ---------- */
   const portrait = $('portrait');
-  const sats = ['securesets', 'sunrise-alarm', 'geowimble', 'tunebeat', 'visdag', 'impostrich']
+  const sats = ['towerlit', 'impostrich', 'sunrise-alarm', 'geowimble', 'tunebeat', 'visdag']
     .map((slug, i, all) => {
       const img = new Image();
       img.src = `../journey/img/${slug}/icon.webp`;
@@ -119,7 +119,8 @@
     { label: 'Bouwhulp AI', at: [330, 105], href: '#ervaring', title: 'Backend developer · Active Collective', text: 'Werkt aan Bouwhulp AI met Laravel, Filament en Livewire: backend, AI-integraties en applicatietests.', extra: 'werk baan ervaring php laravel filament livewire ai integratie tests' },
     { label: 'Web', at: [488, 62], href: '#vaardigheden', title: 'Backend en web', text: 'PHP, Laravel, Filament, Livewire, MySQL, HTML en CSS.', extra: 'database frontend webontwikkeling vaardigheden' },
     { label: 'Testen', at: [492, 165], href: '#vaardigheden', title: 'Testen en tools', text: 'Pest, Playwright, Git en Vite.', extra: 'test testen tests kwaliteit versiebeheer tooling vaardigheden' },
-    { label: 'SecureSets', at: [118, 215], href: '#apps', title: 'SecureSets · fitness-app', text: 'Gebouwd met React Native en Expo: trainingsplanning, sessies, voortgang, oefeningencatalogus en 1RM-calculator.', extra: 'app apps android mobiel sport training gym' },
+    { label: 'Impostrich', at: [118, 222], href: '#apps', title: 'Impostrich · party game', text: 'Een party game voor Android: iedereen krijgt het geheime woord, behalve één speler. Met één of meerdere telefoons.', extra: 'app apps game games spel android mobiel imposter bedrieger google play gepubliceerd' },
+    { label: 'React Native', at: [80, 140], href: '#vaardigheden', title: 'Apps en AI', text: 'React Native, Expo, Android, OpenAI API en retrieval.', extra: 'app apps mobiel vaardigheden' },
     { label: 'Sunrise Alarm', at: [130, 315], href: '#apps', title: 'Sunrise Alarm · Android-app', text: 'Wekker met gesimuleerde zonsopgang, natuurgeluiden en betaalde opties.', extra: 'app apps android mobiel slapen wakker google play gepubliceerd' },
     { label: '20+ apps', at: [292, 250], href: '#apps', title: 'Meer dan 20 Android-apps', text: 'Ontwikkeld en gepubliceerd in Google Play, van idee en ontwerp tot publicatie.', extra: 'app apps android mobiel projecten portfolio lunava gemaakt gebouwd publiceren' },
     { label: 'Informatica', at: [430, 268], href: '#opleiding', title: 'HBO Informatica · Inholland Haarlem', text: 'Sinds 2022, nu in de afstudeerfase. Minors Understanding AI en App Design & Development.', extra: 'studie studeren student opleiding school hbo minor hogeschool' },

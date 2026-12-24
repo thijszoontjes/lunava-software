@@ -78,7 +78,8 @@ em { font-style: normal; background: var(--grad); -webkit-background-clip: text;
 .arch::before { content: ''; position: absolute; inset: 0; background: radial-gradient(45% 35% at 72% 26%, rgba(255,255,255,.9), transparent), radial-gradient(50% 40% at 20% 75%, rgba(255,122,89,.35), transparent); animation: breathe 9s ease-in-out infinite alternate; }
 @keyframes breathe { to { transform: translate(6%, -4%) scale(1.12); } }
 .person { position: absolute; inset: 0; z-index: 2; overflow: hidden; border-radius: 0 0 36px 36px; transform: translate3d(calc(var(--tx) * 6px), 0, 0); }
-.person img { position: absolute; left: 50%; bottom: -9%; width: 96%; max-width: none; transform: translateX(-50%); }
+/* zoomed in on the face: 57% across the cut-out is the middle of the head */
+.person img { position: absolute; left: 50%; top: 1.5%; width: 128%; max-width: none; transform: translateX(-57%); }
 .orbit { position: absolute; left: -7%; width: 114%; top: 62%; overflow: visible; fill: none; stroke: url(#neon); stroke-width: 4; stroke-linecap: round; transform: rotate(-9deg); filter: drop-shadow(0 0 6px #b15cff) drop-shadow(0 0 16px rgba(255,122,89,.7)); }
 .orbit.back { z-index: 1; opacity: .75; }
 .orbit.front { z-index: 3; }
@@ -245,7 +246,7 @@ em { font-style: normal; background: var(--grad); -webkit-background-clip: text;
   .lead { font-size: 10.5pt; max-width: none; }
   .portrait { order: 0; aspect-ratio: auto; width: 40mm; height: 44mm; max-width: none; transform: none; }
   .person { position: relative; inset: auto; overflow: hidden; border-radius: 4mm; background: #ece6f7; width: 40mm; height: 44mm; transform: none; }
-  .person img { left: 50%; bottom: auto; top: 1mm; width: 118%; }
+  .person img { left: 50%; top: 1mm; width: 146%; }
   .print-only { display: block; font-weight: 650; }
   .block { gap: 3mm; padding-top: 6mm; }
   .head { gap: 1.5mm; break-after: avoid; }
