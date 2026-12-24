@@ -129,7 +129,7 @@ em { font-style: normal; background: var(--grad); -webkit-background-clip: text;
 .timeline { display: grid; gap: 16px; position: relative; padding-left: 30px; }
 .timeline::before { content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(#ff7a59, #b15cff 55%, #1fb1d1); border-radius: 2px; }
 .timeline > li { position: relative; padding: 24px 28px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
-.timeline > li::before { content: ''; position: absolute; left: -29px; top: 30px; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid #8b6cff; box-shadow: 0 0 0 5px rgba(139,108,255,.18); }
+.timeline > li::before { content: ''; box-sizing: border-box; position: absolute; left: -33px; top: 30px; width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 3px solid #8b6cff; box-shadow: 0 0 0 5px rgba(139,108,255,.18); }
 .when { font-size: 13px; font-weight: 700; color: var(--muted); }
 .where { font-weight: 650; color: #5b43c4; margin-top: -4px; }
 .timeline p a { font-weight: 650; white-space: nowrap; }
@@ -207,7 +207,7 @@ em { font-style: normal; background: var(--grad); -webkit-background-clip: text;
   .timeline { padding-left: 22px; }
   .timeline::before { left: 4px; }
   .timeline > li { padding: 18px; }
-  .timeline > li::before { left: -24px; width: 12px; height: 12px; top: 24px; }
+  .timeline > li::before { left: -27px; width: 18px; height: 18px; top: 24px; }
   .earlier { margin-left: 22px; padding: 16px 18px; }
   #ask { flex-wrap: wrap; }
   #q, #ask .btn { flex: 1 1 100%; }
