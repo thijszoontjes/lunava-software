@@ -170,7 +170,7 @@
   }
 
   /* ---------- the picture: a small "vector space" that lights up ---------- */
-  const COLORS = { ai: '#b388ff', web: '#5fb4ff', apps: '#ff8a65', study: '#3ddbc4', other: '#ff86c8' };
+  const COLORS = { ai: '#8b4dff', web: '#1f7fe0', apps: '#ee6230', study: '#0b9c87', other: '#d93d90' };
   const HOME = [300, 222]; // where the question sits
   const map = $('map');
   const svg = (name, attrs, parent = map) => {
@@ -180,7 +180,7 @@
     return el;
   };
   const defs = svg('defs', {});
-  for (const [kind, color] of Object.entries({ ...COLORS, q: '#ff9a76' })) {
+  for (const [kind, color] of Object.entries({ ...COLORS, q: '#ff8a5c' })) {
     const glow = svg('radialGradient', { id: `glow-${kind}` }, defs);
     svg('stop', { offset: 0, 'stop-color': color, 'stop-opacity': 0.95 }, glow);
     svg('stop', { offset: 0.4, 'stop-color': color, 'stop-opacity': 0.35 }, glow);
