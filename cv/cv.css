@@ -269,5 +269,5 @@ em { font-style: normal; background: var(--grad); -webkit-background-clip: text;
   .app-title img, .kind { display: none; }
   .skills { grid-template-columns: repeat(3, 1fr); gap: 5mm; break-inside: avoid; }
   .skills > div { padding: 0; border: 0; gap: 1mm; }
-  #opleiding { break-inside: avoid; }
+  #opleiding, #nu { break-inside: avoid; }
 }

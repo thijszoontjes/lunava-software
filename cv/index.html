@@ -20,7 +20,7 @@
   <link rel="icon" href="../assets/branding/favicon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="../assets/branding/apple-touch-icon.png">
   <link rel="preload" href="../journey/vendor/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="cv.css?v=20261224-3">
+  <link rel="stylesheet" href="cv.css?v=20261224-5">
   <link rel="stylesheet" href="../assets/consent.css?v=20261023-analytics-consent">
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -38,11 +38,11 @@
 
   <nav class="rail" id="rail" aria-label="Onderdelen van dit cv">
     <a href="#start"><span>Start</span><i></i></a>
-    <a href="#nu"><span>Nu</span><i></i></a>
     <a href="#ervaring"><span>Ervaring</span><i></i></a>
+    <a href="#opleiding"><span>Opleiding</span><i></i></a>
+    <a href="#nu"><span>Afstuderen</span><i></i></a>
     <a href="#apps"><span>Apps</span><i></i></a>
     <a href="#vaardigheden"><span>Vaardigheden</span><i></i></a>
-    <a href="#opleiding"><span>Opleiding</span><i></i></a>
     <a href="#contact"><span>Contact</span><i></i></a>
   </nav>
 
@@ -56,7 +56,7 @@
         <p class="print-only">Backend developer · lunavasoftware@gmail.com · lunavasoftware.nl/cv</p>
         <p class="lead">Praktisch ingestelde ontwikkelaar met ervaring in backend, AI en mobiele apps. Ik bouw graag bruikbare producten met aandacht voor kwaliteit en gebruiksgemak.</p>
         <div class="actions">
-          <a class="btn ink" href="#nu">Volg de draad ↓</a>
+          <a class="btn ink" href="#ervaring">Volg de draad ↓</a>
           <a class="btn" href="mailto:lunavasoftware@gmail.com">Mail mij</a>
         </div>
         <ul class="facts">
@@ -78,10 +78,77 @@
       </div>
     </section>
 
+    <!-- ───── Ervaring ───── -->
+    <section id="ervaring" class="block" data-theme="#4f7df3,#9a7cf5">
+      <header class="head rv">
+        <p class="eyebrow"><b>01</b><i></i>Werkervaring</p>
+        <h2>Waar ik <em>werk.</em></h2>
+      </header>
+
+      <ol class="timeline">
+        <li class="glass rv" id="job-backend">
+          <p class="when">mrt 2026 – heden</p>
+          <h3>Backend developer</h3>
+          <p class="where">Active Collective</p>
+          <p>Ik werk aan <strong>Bouwhulp AI</strong> met Laravel, Filament en Livewire, en ontwikkel backendfunctionaliteit, AI-integraties en applicatietests.</p>
+          <ul class="chips"><li>Laravel</li><li>Filament</li><li>Livewire</li><li>AI-integraties</li><li>Applicatietests</li></ul>
+        </li>
+        <li class="glass rv">
+          <p class="when">sep 2026 – jan 2027</p>
+          <h3>Afstudeerstage</h3>
+          <p class="where">Active Collective</p>
+          <p>Onderzoek voor Baudex AI naar retrieval en vectorstores, met aandacht voor Europese hosting en evaluatie van zoekresultaten. <a href="#nu">Lees meer ↓</a></p>
+          <ul class="chips"><li>Retrieval</li><li>Vectorstores</li></ul>
+        </li>
+        <li class="glass rv">
+          <p class="when">vanaf aug 2021</p>
+          <h3>Thuishulp</h3>
+          <p class="where">ViVa! Zorggroep</p>
+          <p>Ondersteuning bij huishoudelijke werkzaamheden en persoonlijk contact met cliënten.</p>
+        </li>
+      </ol>
+
+      <div class="earlier glass rv">
+        <h3>Eerder</h3>
+        <ul>
+          <li><span>Gamma · Hulpkracht</span><time>2019 – 2020</time></li>
+          <li><span>Vomar · Vakkenvuller</span><time>2017 – 2019</time></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ───── Opleiding ───── -->
+    <section id="opleiding" class="block" data-theme="#2bb8d6,#4f7df3">
+      <header class="head rv">
+        <p class="eyebrow"><b>02</b><i></i>Opleiding</p>
+        <h2>Blijven <em>leren.</em></h2>
+      </header>
+      <ol class="timeline">
+        <li class="glass rv">
+          <p class="when">2022 – heden · afstudeerfase</p>
+          <h3>HBO Informatica</h3>
+          <p class="where">Inholland Haarlem</p>
+          <p>Met de minors:</p>
+          <ul class="chips"><li>Understanding AI</li><li>App Design &amp; Development</li></ul>
+        </li>
+        <li class="glass rv">
+          <p class="when">2019 – 2022</p>
+          <h3>Applicatie- en mediaontwikkeling</h3>
+          <p class="where">Nova College</p>
+          <p>Stage: een applicatie voor het beheren en bestellen van servers.</p>
+        </li>
+        <li class="glass rv">
+          <p class="when">2013 – 2019</p>
+          <h3>Havo E&amp;M</h3>
+          <p class="where">Bonhoeffer College</p>
+        </li>
+      </ol>
+    </section>
+
     <!-- ───── Nu ───── -->
     <section id="nu" class="block" data-theme="#7c6cf0,#2bb8d6">
       <header class="head rv">
-        <p class="eyebrow"><b>01</b><i></i>Nu · Afstuderen · sep 2026 – jan 2027</p>
+        <p class="eyebrow"><b>03</b><i></i>Afstudeerproject · sep 2026 – jan 2027</p>
         <h2>Retrieval, <em>van binnenuit.</em></h2>
         <p class="lead">Voor mijn afstudeerproject bij <strong>Active Collective</strong> doe ik voor <strong>Baudex AI</strong> onderzoek naar retrieval en vectorstores. Ik onderzoek en ontwikkel een eigen retrievallaag als alternatief voor OpenAI Vector Stores.</p>
       </header>
@@ -116,49 +183,10 @@
       </div>
     </section>
 
-    <!-- ───── Ervaring ───── -->
-    <section id="ervaring" class="block" data-theme="#4f7df3,#9a7cf5">
-      <header class="head rv">
-        <p class="eyebrow"><b>02</b><i></i>Werkervaring</p>
-        <h2>Waar ik <em>werk.</em></h2>
-      </header>
-
-      <ol class="timeline">
-        <li class="glass rv" id="job-backend">
-          <p class="when">mrt 2026 – heden</p>
-          <h3>Backend developer</h3>
-          <p class="where">Active Collective</p>
-          <p>Ik werk aan <strong>Bouwhulp AI</strong> met Laravel, Filament en Livewire, en ontwikkel backendfunctionaliteit, AI-integraties en applicatietests.</p>
-          <ul class="chips"><li>Laravel</li><li>Filament</li><li>Livewire</li><li>AI-integraties</li><li>Applicatietests</li></ul>
-        </li>
-        <li class="glass rv">
-          <p class="when">sep 2026 – jan 2027</p>
-          <h3>Afstudeerstage</h3>
-          <p class="where">Active Collective</p>
-          <p>Onderzoek voor Baudex AI naar retrieval en vectorstores, met aandacht voor Europese hosting en evaluatie van zoekresultaten. <a href="#nu">Lees meer ↑</a></p>
-          <ul class="chips"><li>Retrieval</li><li>Vectorstores</li></ul>
-        </li>
-        <li class="glass rv">
-          <p class="when">vanaf aug 2021</p>
-          <h3>Thuishulp</h3>
-          <p class="where">ViVa! Zorggroep</p>
-          <p>Ondersteuning bij huishoudelijke werkzaamheden en persoonlijk contact met cliënten.</p>
-        </li>
-      </ol>
-
-      <div class="earlier glass rv">
-        <h3>Eerder</h3>
-        <ul>
-          <li><span>Gamma · Hulpkracht</span><time>2019 – 2020</time></li>
-          <li><span>Vomar · Vakkenvuller</span><time>2017 – 2019</time></li>
-        </ul>
-      </div>
-    </section>
-
     <!-- ───── Apps ───── -->
     <section id="apps" class="block wide" data-theme="#f0913c,#ff6fa8">
       <header class="head rv">
-        <p class="eyebrow"><b>03</b><i></i>Eigen projecten</p>
+        <p class="eyebrow"><b>04</b><i></i>Eigen projecten</p>
         <h2>20+ apps, <em>in Google Play.</em></h2>
         <p class="lead">Ik heb meer dan 20 Android-apps ontwikkeld en gepubliceerd. Van idee en ontwerp tot ontwikkeling en publicatie.</p>
       </header>
@@ -212,7 +240,7 @@
     <!-- ───── Vaardigheden ───── -->
     <section id="vaardigheden" class="block" data-theme="#22b59a,#7fd6a0">
       <header class="head rv">
-        <p class="eyebrow"><b>04</b><i></i>Vaardigheden</p>
+        <p class="eyebrow"><b>05</b><i></i>Vaardigheden</p>
         <h2>Mijn <em>gereedschap.</em></h2>
       </header>
       <div class="skills">
@@ -229,34 +257,6 @@
           <ul class="chips big"><li>Pest</li><li>Playwright</li><li>Git</li><li>Vite</li></ul>
         </div>
       </div>
-    </section>
-
-    <!-- ───── Opleiding ───── -->
-    <section id="opleiding" class="block" data-theme="#2bb8d6,#4f7df3">
-      <header class="head rv">
-        <p class="eyebrow"><b>05</b><i></i>Opleiding</p>
-        <h2>Blijven <em>leren.</em></h2>
-      </header>
-      <ol class="timeline">
-        <li class="glass rv">
-          <p class="when">2022 – heden · afstudeerfase</p>
-          <h3>HBO Informatica</h3>
-          <p class="where">Inholland Haarlem</p>
-          <p>Met de minors:</p>
-          <ul class="chips"><li>Understanding AI</li><li>App Design &amp; Development</li></ul>
-        </li>
-        <li class="glass rv">
-          <p class="when">2019 – 2022</p>
-          <h3>Applicatie- en mediaontwikkeling</h3>
-          <p class="where">Nova College</p>
-          <p>Stage: een applicatie voor het beheren en bestellen van servers.</p>
-        </li>
-        <li class="glass rv">
-          <p class="when">2013 – 2019</p>
-          <h3>Havo E&amp;M</h3>
-          <p class="where">Bonhoeffer College</p>
-        </li>
-      </ol>
     </section>
 
     <!-- ───── Contact ───── -->
