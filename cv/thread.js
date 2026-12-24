@@ -19,8 +19,8 @@ function start() {
   const sections = [...document.querySelectorAll('main > section')];
   const themes = sections.map((s) => s.dataset.theme.split(',').map((c) => new THREE.Color(c)));
   const scene = new THREE.Scene();
-  const FOV = 40, DIST = 20;
-  const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 80);
+  const FOV = 24, DIST = 34.25;
+  const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 110);
   const VIEW = 2 * DIST * Math.tan((FOV * Math.PI) / 360); // world height of the screen at depth 0
   const paper = new THREE.Color('#fbf8f2');
   const white = new THREE.Color('#ffffff');
@@ -75,19 +75,128 @@ function start() {
   sparks.visible = !reduced;
   scene.add(sparks);
 
-  const box = (() => {
+  /* ---------- floating things: planets, dice, candy rings, gems and knots ---------- */
+  // a soft studio for the glossy surfaces to reflect
+  const studio = (() => {
+    const c = document.createElement('canvas'); c.width = 512; c.height = 256;
+    const x = c.getContext('2d');
+    const bg = x.createLinearGradient(0, 0, 0, 256);
+    bg.addColorStop(0, '#ffffff'); bg.addColorStop(0.45, '#d9cdf5'); bg.addColorStop(0.62, '#f3c9bd'); bg.addColorStop(1, '#6f628f');
+    x.fillStyle = bg; x.fillRect(0, 0, 512, 256);
+    x.fillStyle = '#ffffff';
+    for (const [px, py, pw, ph] of [[40, 40, 90, 46], [220, 18, 46, 90], [380, 56, 100, 26], [310, 112, 16, 60]]) {
+      x.beginPath(); x.roundRect(px, py, pw, ph, 12); x.fill();
+    }
+    const t = new THREE.CanvasTexture(c);
+    t.mapping = THREE.EquirectangularReflectionMapping;
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  })();
+  scene.environment = studio;
+  scene.environmentIntensity = 0.55;
+
+  // patterns are drawn in white and grey, the section colour is multiplied over them
+  function pattern(w, h, draw, rx = 1, ry = 1) {
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const x = c.getContext('2d');
+    x.fillStyle = '#ffffff'; x.fillRect(0, 0, w, h);
+    draw(x, w, h);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.repeat.set(rx, ry);
+    t.anisotropy = 4;
+    return t;
+  }
+  const grey = (v) => `rgb(${v},${v},${v})`;
+  const bands = pattern(512, 256, (x, w) => {
+    for (const [y, h, v] of [[18, 10, 205], [40, 26, 232], [78, 6, 180], [96, 38, 214], [146, 8, 255], [158, 22, 188], [196, 12, 226], [222, 18, 200]]) {
+      x.fillStyle = grey(v); x.beginPath(); x.moveTo(0, y);
+      for (let i = 0; i <= w; i += 8) x.lineTo(i, y + Math.sin((i / w) * Math.PI * 4 + y) * 4);
+      for (let i = w; i >= 0; i -= 8) x.lineTo(i, y + h + Math.sin((i / w) * Math.PI * 6 + y) * 3);
+      x.fill();
+    }
+    for (let i = 0; i < 26; i++) { x.fillStyle = grey(i % 3 ? 170 : 255); x.beginPath(); x.ellipse((i * 137) % w, 30 + (i * 71) % 196, 3 + (i % 4) * 2, 2 + (i % 3) * 2, 0, 0, 7); x.fill(); }
+  });
+  const dice = pattern(256, 256, (x) => {
+    x.strokeStyle = grey(190); x.lineWidth = 12; x.beginPath(); x.roundRect(42, 42, 172, 172, 40); x.stroke();
+    x.strokeStyle = grey(225); x.lineWidth = 5; x.beginPath(); x.roundRect(68, 68, 120, 120, 26); x.stroke();
+    x.fillStyle = grey(175); x.beginPath(); x.arc(128, 128, 24, 0, 7); x.fill();
+  });
+  const stripes = pattern(128, 64, (x) => {
+    x.fillStyle = grey(190);
+    x.beginPath(); x.moveTo(0, 0); x.lineTo(48, 0); x.lineTo(112, 64); x.lineTo(64, 64); x.fill();
+    x.fillStyle = grey(225); x.fillRect(120, 0, 8, 64);
+  }, 14, 1);
+
+  const soft = (() => {
     // a soft cube: a box with its corners pushed towards a sphere
-    const g = new THREE.BoxGeometry(1, 1, 1, 8, 8, 8), p = g.attributes.position, v = new THREE.Vector3(), c = new THREE.Vector3();
+    const g = new THREE.BoxGeometry(1, 1, 1, 12, 12, 12), p = g.attributes.position, v = new THREE.Vector3(), c = new THREE.Vector3();
     for (let i = 0; i < p.count; i++) {
       v.fromBufferAttribute(p, i);
-      c.set(clamp(v.x, -0.3, 0.3), clamp(v.y, -0.3, 0.3), clamp(v.z, -0.3, 0.3));
-      v.sub(c).normalize().multiplyScalar(0.2).add(c);
+      c.set(clamp(v.x, -0.32, 0.32), clamp(v.y, -0.32, 0.32), clamp(v.z, -0.32, 0.32));
+      v.sub(c).normalize().multiplyScalar(0.18).add(c);
       p.setXYZ(i, v.x, v.y, v.z);
     }
     g.computeVertexNormals();
     return g;
   })();
-  const shapes = [box, new THREE.SphereGeometry(0.5, 20, 14), new THREE.TorusGeometry(0.45, 0.17, 12, 32)];
+  const gemGeo = new THREE.IcosahedronGeometry(0.56, 0);
+  const geos = {
+    planet: new THREE.SphereGeometry(0.5, 40, 28),
+    moon: new THREE.SphereGeometry(0.09, 16, 12),
+    hoop: new THREE.TorusGeometry(0.78, 0.022, 8, 90),
+    hoop2: new THREE.TorusGeometry(0.9, 0.009, 6, 90),
+    dice: soft,
+    candy: new THREE.TorusGeometry(0.45, 0.17, 20, 56),
+    gem: gemGeo,
+    edges: new THREE.EdgesGeometry(gemGeo),
+    knot: new THREE.TorusKnotGeometry(0.34, 0.105, 120, 14),
+  };
+  const gloss = { roughness: 0.22, metalness: 0.08, clearcoat: 1, clearcoatRoughness: 0.12 };
+  const cache = new Map();
+  function material(kind, hex) {
+    const key = `${kind}${hex}`;
+    if (cache.has(key)) return cache.get(key);
+    let m;
+    if (kind === 'edge') m = new THREE.LineBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.85 });
+    else {
+      const extra = { planet: { map: bands }, dice: { map: dice }, candy: { map: stripes }, gem: { flatShading: true, metalness: 0.35, roughness: 0.12, iridescence: 1, iridescenceIOR: 1.6 }, knot: { metalness: 0.3 }, trim: {} }[kind];
+      m = new THREE.MeshPhysicalMaterial({ ...gloss, ...extra, color: hex });
+    }
+    cache.set(key, m);
+    return m;
+  }
+  function thing(kind, main, accent, rand) {
+    const g = new THREE.Group();
+    g.add(new THREE.Mesh(geos[kind], material(kind, main)));
+    if (kind === 'gem') g.add(new THREE.LineSegments(geos.edges, material('edge', '')));
+    let moon = null;
+    if (kind === 'planet') {
+      const r = rand();
+      if (r < 0.6) {
+        for (const geo of [geos.hoop, geos.hoop2]) {
+          const ring = new THREE.Mesh(geo, material('trim', accent));
+          ring.rotation.x = Math.PI / 2 - 0.35;
+          g.add(ring);
+        }
+      }
+      if (r > 0.35) { moon = new THREE.Mesh(geos.moon, material('trim', accent)); g.add(moon); }
+    }
+    g.userData.moon = moon;
+    return g;
+  }
+  // tiny four-point glints in between
+  const glint = (() => {
+    const c = document.createElement('canvas'); c.width = c.height = 64;
+    const x = c.getContext('2d');
+    x.fillStyle = '#ffffff';
+    x.beginPath(); x.moveTo(32, 2);
+    for (const [px, py] of [[62, 32], [32, 62], [2, 32], [32, 2]]) x.quadraticCurveTo(32, 32, px, py);
+    x.fill();
+    return new THREE.CanvasTexture(c);
+  })();
+  let things = [];
 
   /* ---------- the world, rebuilt when the page changes size ---------- */
   let world = null, curve = null, table = [], unit = 1, anchors = [], vw = 0, vh = 0, docH = 0;
@@ -117,12 +226,14 @@ function start() {
     });
     const m = new THREE.Mesh(geo, mat);
     m.frustumCulled = false;
+    m.userData.own = true;
     group.add(m);
   }
 
   function build() {
     if (world) {
-      world.traverse((o) => { if (o.isMesh) { o.material.dispose(); if (!shapes.includes(o.geometry)) o.geometry.dispose(); } if (o.isInstancedMesh) o.dispose(); });
+      // the shapes share their geometry and material and stay; the thread and glints are rebuilt
+      world.traverse((o) => { if (o.userData.own) { o.geometry.dispose(); o.material.dispose(); } });
       scene.remove(world);
     }
     world = new THREE.Group();
@@ -135,14 +246,14 @@ function start() {
       const k = (DIST - z) / DIST;
       return new THREE.Vector3((px - vw / 2) * unit * k, -py * unit, z);
     };
-    const bands = sections.map((s) => ({ top: s.offsetTop, h: s.offsetHeight }));
+    const bands_ = sections.map((s) => ({ top: s.offsetTop, h: s.offsetHeight }));
     const margin = Math.max(14, (vw - Math.min(1040, vw - 40)) / 2); // free space beside the text
 
     // the thread weaves: it crosses between sections and runs beside (or behind) the content
     const pts = [at(vw * 1.08, -vh * 0.1, 2)];
     if (narrow) pts.push(at(vw * 0.9, vh * 0.16, -1), at(vw * 0.1, vh * 0.52, -3));
     else pts.push(at(vw * 0.72, vh * 0.1, -5), at(vw * 0.49, vh * 0.5, -3), at(vw * 0.62, vh * 0.92, 1));
-    bands.slice(1).forEach((b, i) => {
+    bands_.slice(1).forEach((b, i) => {
       const left = i % 2 === 0;
       const edge = left ? margin * 0.5 : vw - margin * 0.5;
       const other = left ? vw - margin * 0.5 : margin * 0.5;
@@ -154,7 +265,7 @@ function start() {
         pts.push(at(vw / 2, y, -7), at(k % 2 ? other : edge, y + vh * 0.45, -0.5));
       }
     });
-    const end = bands[bands.length - 1];
+    const end = bands_[bands_.length - 1];
     pts.push(at(vw * 0.5, end.top + end.h * 0.86, -1), at(vw * 0.5, end.top + end.h + vh * 0.5, -4));
     pts.sort((a, b) => b.y - a.y);
     curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
@@ -186,31 +297,57 @@ function start() {
     /* floating shapes along both sides, coloured by the section they pass */
     let seed = 11;
     const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    const dummy = new THREE.Object3D(), color = new THREE.Color();
-    const screens = docH / vh;
-    anchors = bands.map((b) => (b.top + b.h / 2) * unit);
-    shapes.forEach((geo, g) => {
-      const count = Math.round(screens * (narrow ? [3, 3, 1] : [8, 8, 3])[g]);
-      const mesh = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ roughness: [0.45, 0.25, 0.35][g], metalness: 0.05 }), count);
-      for (let i = 0; i < count; i++) {
-        const py = rand() * docH;
-        const side = rand() < 0.5 ? -1 : 1;
-        const z = -2 - rand() * 12;
-        const k = (DIST - z) / DIST;
-        const x = side * half * k * (narrow ? 0.82 + rand() * 0.3 : 0.62 + rand() * 0.42);
-        dummy.position.set(x, -py * unit, z);
-        dummy.rotation.set(rand() * 6, rand() * 6, rand() * 6);
-        dummy.scale.setScalar(0.18 + rand() * rand() * (narrow ? 0.7 : 1.15));
-        dummy.updateMatrix();
-        mesh.setMatrixAt(i, dummy.matrix);
-        let s = 0;
-        while (s < bands.length - 1 && py > bands[s + 1].top) s++;
-        color.copy(themes[s][rand() < 0.65 ? 0 : 1]).lerp(white, 0.2 + rand() * 0.45);
-        mesh.setColorAt(i, color);
-      }
-      mesh.frustumCulled = false;
-      world.add(mesh);
-    });
+    const color = new THREE.Color();
+    anchors = bands_.map((b) => (b.top + b.h / 2) * unit);
+    const sectionAt = (py) => { let i = 0; while (i < bands_.length - 1 && py > bands_[i + 1].top) i++; return i; };
+    const tone = (c, lift) => `#${color.copy(c).lerp(white, lift).getHexString()}`;
+    const kinds = ['planet', 'dice', 'planet', 'candy', 'gem', 'planet', 'knot', 'dice', 'candy'];
+    const count = Math.round((docH / vh) * (narrow ? 5 : 13));
+    things = [];
+    for (let i = 0; i < count; i++) {
+      // spread evenly down the page with a little jitter, so they never clump
+      const py = ((i + rand()) / count) * docH;
+      const side = rand() < 0.5 ? -1 : 1;
+      const z = -1 - rand() * 11;
+      const k = (DIST - z) / DIST;
+      const x = side * half * k * (narrow ? 0.84 + rand() * 0.26 : 0.64 + rand() * 0.38);
+      const theme = themes[sectionAt(py)];
+      const first = rand() < 0.6 ? 0 : 1;
+      const o = thing(kinds[i % kinds.length], tone(theme[first], 0.12), tone(theme[1 - first], 0.3), rand);
+      o.position.set(x, -py * unit, z);
+      o.rotation.set(rand() * 1.2 - 0.6, rand() * 6, rand() * 1.2 - 0.6);
+      o.scale.setScalar((narrow ? 0.42 : 0.68) + rand() * rand() * (narrow ? 0.5 : 0.95));
+      Object.assign(o.userData, { rx: o.rotation.x, ry: o.rotation.y, spin: (0.12 + rand() * 0.28) * side, phase: rand() * 6 });
+      pose(o, 0);
+      things.push(o);
+      world.add(o);
+    }
+
+    const n = count * 5;
+    const at3 = new Float32Array(n * 3), tint3 = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) {
+      const py = rand() * docH;
+      const z = -2 - rand() * 12;
+      at3.set([(rand() - 0.5) * 2 * half * ((DIST - z) / DIST), -py * unit, z], i * 3);
+      color.copy(themes[sectionAt(py)][i % 2]).lerp(white, i % 3 ? 0 : 0.8);
+      tint3.set([color.r, color.g, color.b], i * 3);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(at3, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(tint3, 3));
+    const glints = new THREE.Points(geo, new THREE.PointsMaterial({ size: narrow ? 0.14 : 0.19, map: glint, vertexColors: true, transparent: true, opacity: 0.85, depthWrite: false }));
+    glints.userData.own = true;
+    world.add(glints);
+  }
+
+  function pose(o, time) {
+    const u = o.userData;
+    o.rotation.y = u.ry + time * u.spin;
+    o.rotation.x = u.rx + Math.sin(time * 0.4 + u.phase) * 0.18;
+    if (u.moon) {
+      const a = time * 0.9 + u.phase;
+      u.moon.position.set(Math.cos(a) * 0.98, Math.sin(a) * 0.3, Math.sin(a) * 0.9);
+    }
   }
 
   /* the bead sits where the thread crosses the reading height */
@@ -273,6 +410,7 @@ function start() {
       }
       sparkGeo.attributes.position.needsUpdate = true;
     }
+    if (!reduced) for (const o of things) if (Math.abs(o.position.y + centre) < VIEW * 1.2) pose(o, t);
     renderer.render(scene, camera);
   }
 
