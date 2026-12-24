@@ -233,7 +233,7 @@
   press(chips[0]);
   show(chips[0].textContent);
 
-  /* ---------- copy + print ---------- */
+  /* ---------- copy + print (the designed pdf is built by tools/cv-pdf) ---------- */
   const copy = $('copy');
   copy.onclick = async () => {
     try {
@@ -250,5 +250,4 @@
     document.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });
   };
   addEventListener('beforeprint', beforePrint);
-  $('print').onclick = () => { beforePrint(); print(); };
 })();

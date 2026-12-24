@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Thijs Zoontjes — cv</title>
+<style>
+  @font-face { font-family: B; src: url(b400.ttf); font-weight: 400; }
+  @font-face { font-family: B; src: url(b600.ttf); font-weight: 600; }
+  @font-face { font-family: B; src: url(b750.ttf); font-weight: 750; }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: B, sans-serif; font-size: 9.6pt; line-height: 1.45; color: #2a2638; width: 210mm; }
+  a { color: inherit; text-decoration: none; }
+  ul { list-style: none; }
+  .page { width: 210mm; height: 297mm; display: grid; grid-template-columns: 68mm 142mm; overflow: hidden; }
+
+  /* ───── sidebar ───── */
+  aside { position: relative; background: #1e1935; color: #ece9fb; padding: 12mm 8mm 10mm; display: flex; flex-direction: column; gap: 6.5mm; overflow: hidden; }
+  aside > * { position: relative; }
+  aside .art { position: absolute; left: 0; bottom: 0; width: 100%; }
+  .photo { width: 50mm; height: 50mm; margin: 0 auto; border-radius: 50%; padding: 1.3mm; background: conic-gradient(from 210deg, #ff7a59, #b15cff, #1fb1d1, #ff7a59); }
+  .photo img { width: 100%; height: 100%; border-radius: 50%; display: block; border: 1mm solid #1e1935; }
+  h3 { font-size: 8pt; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; color: #b9a8ff; padding-bottom: 1.6mm; border-bottom: .25mm solid #423a66; margin-bottom: 2.8mm; }
+  .contact li { display: grid; grid-template-columns: 6mm 1fr; align-items: center; margin-bottom: 2mm; font-size: 8.8pt; }
+  .contact svg { width: 3.8mm; height: 3.8mm; fill: none; stroke: #ff9a80; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .group { margin-bottom: 3mm; }
+  .group b { display: block; font-weight: 600; font-size: 8.8pt; margin-bottom: 1.5mm; }
+  .chips { display: flex; flex-wrap: wrap; gap: 1.2mm; }
+  .chips li { font-size: 8.2pt; padding: .5mm 2.2mm; border-radius: 9mm; background: #2f2850; border: .2mm solid #493f75; }
+  .minors li { font-size: 8.8pt; margin-bottom: 1.2mm; padding-left: 4mm; position: relative; }
+  .minors li::before { content: ''; position: absolute; left: 0; top: 1.5mm; width: 1.6mm; height: 1.6mm; border-radius: 50%; background: #1fb1d1; }
+
+  /* ───── main column ───── */
+  main { padding: 13mm 12mm 9mm 11mm; display: flex; flex-direction: column; gap: 5.6mm; }
+  h1 { font-size: 34pt; line-height: 1; font-weight: 750; letter-spacing: -.03em; color: #1d1a2b; }
+  h1 span { color: #7048e0; }
+  .role { margin-top: 2.4mm; font-size: 8.4pt; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; color: #6d6884; }
+  .bar { width: 26mm; height: 1.3mm; border-radius: 2mm; margin: 3.4mm 0 3.4mm; background: linear-gradient(90deg, #ff7a59, #b15cff 55%, #1fb1d1); }
+  .profile { font-size: 10pt; line-height: 1.5; max-width: 112mm; }
+  h2 { display: flex; align-items: center; gap: 3mm; font-size: 12.5pt; font-weight: 750; color: #1d1a2b; margin-bottom: 3mm; }
+  h2 i { flex: none; width: 7mm; height: 7mm; border-radius: 2.2mm; background: #efeafd; display: grid; place-items: center; }
+  h2 svg { width: 4.2mm; height: 4.2mm; fill: none; stroke: #7048e0; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  h2::after { content: ''; flex: 1; height: .25mm; background: #e4e0f0; }
+  .line { position: relative; margin-left: 3.4mm; padding-left: 6.6mm; }
+  .line::before { content: ''; position: absolute; left: 0; top: 1.6mm; bottom: 1mm; width: .4mm; background: #d8d0f6; }
+  .job { position: relative; margin-bottom: 3.2mm; }
+  .job:last-child { margin-bottom: 0; }
+  /* dot centred on the line: line centre .2mm, dot 2.8mm wide */
+  .job::before { content: ''; position: absolute; left: -7.8mm; top: .9mm; width: 2.8mm; height: 2.8mm; border-radius: 50%; background: #fff; border: .6mm solid #7048e0; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .top strong { font-size: 10.4pt; font-weight: 750; color: #1d1a2b; }
+  .top time { flex: none; font-size: 8pt; font-weight: 600; color: #5b43c4; background: #f1edfd; border-radius: 9mm; padding: .3mm 2.4mm; }
+  .org { font-weight: 600; color: #6d6884; font-size: 9pt; }
+  .job p { margin-top: .6mm; }
+  .small { display: flex; justify-content: space-between; font-size: 8.8pt; color: #56516c; padding: .4mm 0; }
+  .small b { font-weight: 600; color: #2a2638; }
+
+  .intro { margin-bottom: 2.6mm; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+  .card { border: .25mm solid #e4e0f0; border-radius: 3mm; padding: 3mm; display: grid; grid-template-columns: 11mm 1fr; gap: 3mm; align-content: start; }
+  .card img { width: 11mm; height: 11mm; border-radius: 2.6mm; }
+  .card strong { font-size: 10pt; font-weight: 750; color: #1d1a2b; display: block; line-height: 1.2; }
+  .card p { font-size: 8.7pt; line-height: 1.4; margin-top: .6mm; }
+  .icons { display: flex; align-items: center; justify-content: space-between; margin-top: 3mm; }
+  .icons img { width: 8.4mm; height: 8.4mm; border-radius: 2.2mm; display: block; }
+  .icons a.more { font-size: 8.4pt; font-weight: 750; color: #7048e0; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="page">
+  <aside>
+    <div class="photo"><img src="portrait.jpg" alt="Thijs Zoontjes"></div>
+
+    <section>
+      <h3>Contact</h3>
+      <ul class="contact">
+        <li><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><a href="mailto:lunavasoftware@gmail.com">lunavasoftware@gmail.com</a></li>
+        <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18-3-3-3-15 0-18"/></svg><a href="https://lunavasoftware.nl/cv/">lunavasoftware.nl/cv</a></li>
+        <li><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg><a href="https://lunavasoftware.nl/apps/">lunavasoftware.nl/apps</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>Vaardigheden</h3>
+      <div class="group"><b>Backend &amp; web</b><ul class="chips"><li>PHP</li><li>Laravel</li><li>Filament</li><li>Livewire</li><li>MySQL</li><li>HTML</li><li>CSS</li></ul></div>
+      <div class="group"><b>Apps &amp; AI</b><ul class="chips"><li>React Native</li><li>Expo</li><li>Android</li><li>OpenAI API</li><li>Retrieval</li><li>Vectorstores</li></ul></div>
+      <div class="group"><b>Testen &amp; tools</b><ul class="chips"><li>Pest</li><li>Playwright</li><li>Git</li><li>Vite</li></ul></div>
+    </section>
+
+    <section>
+      <h3>Minors</h3>
+      <ul class="minors"><li>Understanding AI</li><li>App Design &amp; Development</li></ul>
+    </section>
+
+    <!-- the Lunava thread -->
+    <svg class="art" viewBox="0 0 680 520" aria-hidden="true">
+      <defs><linearGradient id="g" x1="0" x2="1" y1="1" y2="0"><stop offset="0" stop-color="#ff7a59"/><stop offset=".55" stop-color="#b15cff"/><stop offset="1" stop-color="#1fb1d1"/></linearGradient></defs>
+      <g fill="none" stroke="url(#g)" stroke-linecap="round">
+        <path d="M-20 470C160 520 250 330 390 350S520 500 700 300" stroke-width="7"/>
+        <path d="M-20 448C170 540 240 300 400 374S530 470 700 322" stroke-width="2"/>
+        <path d="M-20 492C150 500 265 360 382 328S515 530 700 278" stroke-width="2"/>
+      </g>
+      <circle cx="390" cy="350" r="15" fill="#fff"/><circle cx="390" cy="350" r="30" fill="#fff" fill-opacity=".18"/>
+    </svg>
+  </aside>
+
+  <main>
+    <header>
+      <h1>Thijs <span>Zoontjes</span></h1>
+      <p class="role">Backend developer · Softwareontwikkelaar</p>
+      <div class="bar"></div>
+      <p class="profile">Praktisch ingestelde ontwikkelaar met ervaring in backend, AI en mobiele apps. Ik bouw graag bruikbare producten met aandacht voor kwaliteit en gebruiksgemak.</p>
+    </header>
+
+    <section>
+      <h2><i><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></i>Werkervaring</h2>
+      <div class="line">
+        <div class="job">
+          <div class="top"><strong>Backend developer</strong><time>mrt 2026 – heden</time></div>
+          <div class="org">Active Collective</div>
+          <p>Werk aan Bouwhulp AI met Laravel, Filament en Livewire: backendfunctionaliteit, AI-integraties en applicatietests.</p>
+        </div>
+        <div class="job">
+          <div class="top"><strong>Afstudeerstage</strong><time>sep 2026 – jan 2027</time></div>
+          <div class="org">Active Collective</div>
+          <p>Onderzoek voor Baudex AI naar retrieval en vectorstores, en ontwikkeling van een eigen retrievallaag als alternatief voor OpenAI Vector Stores, met aandacht voor Europese hosting en evaluatie van zoekresultaten.</p>
+        </div>
+        <div class="job">
+          <div class="top"><strong>Thuishulp</strong><time>vanaf aug 2021</time></div>
+          <div class="org">ViVa! Zorggroep</div>
+          <p>Ondersteuning bij huishoudelijke werkzaamheden en persoonlijk contact met cliënten.</p>
+        </div>
+        <div class="job">
+          <div class="small"><span><b>Hulpkracht</b> · Gamma</span><span>2019 – 2020</span></div>
+          <div class="small"><span><b>Vakkenvuller</b> · Vomar</span><span>2017 – 2019</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2><i><svg viewBox="0 0 24 24"><path d="M2 9 12 4l10 5-10 5z"/><path d="M6 11v5c3 3 9 3 12 0v-5M22 9v6"/></svg></i>Opleiding</h2>
+      <div class="line">
+        <div class="job">
+          <div class="top"><strong>HBO Informatica</strong><time>2022 – heden</time></div>
+          <div class="org">Inholland Haarlem · afstudeerfase</div>
+        </div>
+        <div class="job">
+          <div class="top"><strong>Applicatie- en mediaontwikkeling</strong><time>2019 – 2022</time></div>
+          <div class="org">Nova College</div>
+          <p>Stage: een applicatie voor het beheren en bestellen van servers.</p>
+        </div>
+        <div class="job">
+          <div class="top"><strong>Havo E&amp;M</strong><time>2013 – 2019</time></div>
+          <div class="org">Bonhoeffer College</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2><i><svg viewBox="0 0 24 24"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg></i>Eigen projecten</h2>
+      <p class="intro">Meer dan 20 Android-apps ontwikkeld en gepubliceerd in Google Play, van idee en ontwerp tot publicatie.</p>
+      <div class="cards">
+        <a class="card" href="https://lunavasoftware.nl/impostrich/"><img src="impostrich.jpg" alt=""><div><strong>Impostrich</strong><p>Party game: iedereen krijgt het geheime woord, behalve één speler.</p></div></a>
+        <a class="card" href="https://lunavasoftware.nl/sunrise-alarm/"><img src="sunrise-alarm.jpg" alt=""><div><strong>Sunrise Alarm</strong><p>Wekker met gesimuleerde zonsopgang, natuurgeluiden en betaalde opties.</p></div></a>
+      </div>
+      <div class="icons">
+        <img src="securesets.jpg" alt="SecureSets"><img src="geowimble.jpg" alt="GeoWimble"><img src="tunebeat.jpg" alt="Tunebeat"><img src="visdag.jpg" alt="Visdag"><img src="stowmark.jpg" alt="Stowmark"><img src="scribeloft.jpg" alt="Scribeloft"><img src="crimpnest.jpg" alt="Crimpnest"><img src="towerlit.jpg" alt="Towerlit">
+        <a class="more" href="https://lunavasoftware.nl/apps/">en meer ›</a>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>
