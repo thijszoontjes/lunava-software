@@ -152,6 +152,9 @@ em { font-style: normal; background: var(--grad); -webkit-background-clip: text;
 #hits .hit-head a::after { content: ''; position: absolute; inset: 0; border-radius: 20px; }
 #hits .match { order: -1; font-size: 11.5px; font-weight: 700; color: var(--c); }
 #hits p { font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+/* sits above the stretched link that makes the whole card clickable */
+#hits .all { position: relative; z-index: 1; display: inline-flex; align-items: center; min-height: 36px; margin-top: 10px; padding: 7px 16px; border-radius: 99px; background: var(--ink); color: #fff; font-size: 13.5px; font-weight: 700; text-decoration: none; transition: transform .25s; }
+#hits .all:hover { transform: translateY(-2px); }
 .fine { font-size: 12.5px; color: var(--muted); }
 
 /* ───── timeline ───── */

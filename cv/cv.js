@@ -122,7 +122,7 @@
     { label: 'Impostrich', kind: 'apps', at: [70, 282], href: '#apps', title: 'Impostrich · party game', text: 'Een party game voor Android: iedereen krijgt het geheime woord, behalve één speler. Met één of meerdere telefoons.', extra: 'app apps game games spel android mobiel imposter bedrieger google play gepubliceerd' },
     { label: 'Apps & AI', kind: 'ai', at: [72, 160], href: '#vaardigheden', title: 'Apps en AI', text: 'React Native, Expo, Android, OpenAI API en retrieval.', extra: 'app apps mobiel vaardigheden' },
     { label: 'Sunrise Alarm', kind: 'apps', at: [88, 388], href: '#apps', title: 'Sunrise Alarm · Android-app', text: 'Wekker met gesimuleerde zonsopgang, natuurgeluiden en betaalde opties.', extra: 'app apps android mobiel slapen wakker google play gepubliceerd' },
-    { label: '20+ apps', kind: 'apps', at: [212, 350], href: '#apps', title: 'Meer dan 20 Android-apps', text: 'Ontwikkeld en gepubliceerd in Google Play, van idee en ontwerp tot publicatie.', extra: 'app apps android mobiel projecten portfolio lunava gemaakt gebouwd publiceren' },
+    { label: '20+ apps', all: true, kind: 'apps', at: [212, 350], href: '#apps', title: 'Meer dan 20 Android-apps', text: 'Ontwikkeld en gepubliceerd in Google Play, van idee en ontwerp tot publicatie.', extra: 'app apps android mobiel projecten portfolio lunava gemaakt gebouwd publiceren' },
     { label: 'Informatica', kind: 'study', at: [478, 298], href: '#opleiding', title: 'HBO Informatica · Inholland Haarlem', text: 'Sinds 2022, nu in de afstudeerfase. Minors Understanding AI en App Design & Development.', extra: 'studie studeren student opleiding school hbo minor hogeschool' },
     { label: 'Nova College', kind: 'study', at: [496, 390], href: '#opleiding', title: 'Applicatie- en mediaontwikkeling · Nova College', text: '2019 – 2022, met een stage aan een applicatie voor het beheren en bestellen van servers.', extra: 'studie opleiding school mbo stage' },
     { label: 'Zorg', kind: 'other', at: [340, 392], href: '#ervaring', title: 'Thuishulp · ViVa! Zorggroep', text: 'Huishoudelijke ondersteuning en persoonlijk contact met cliënten.', extra: 'werk bijbaan ervaring mensen klanten sociaal' },
@@ -155,7 +155,7 @@
       terms.set(stem(word), 1);
       for (const syn of SYN[word] || []) if (!terms.has(stem(syn))) terms.set(stem(syn), 0.6);
     }
-    return index.map((tokens, i) => {
+    const ranked = index.map((tokens, i) => {
       let score = 0;
       for (const [term, weight] of terms) {
         const match = (tokens_) => tokens_.filter((t) => t === term || (term.length >= 4 && t.startsWith(term))).length;
@@ -166,7 +166,12 @@
         score += weight * idf * (tf * 2.2) / (tf + 1.2 * (0.25 + 0.75 * tokens.length / avg));
       }
       return { i, score };
-    }).filter((r) => r.score > 0.3).sort((a, b) => b.score - a.score).slice(0, 3);
+    }).filter((r) => r.score > 0.3).sort((a, b) => b.score - a.score);
+    // a question about apps ends with the overview of all of them, after the single apps
+    const top = ranked.slice(0, 3);
+    const all = ranked.find((r) => DOCS[r.i].all);
+    if (!all || !top.some((r) => DOCS[r.i].kind === 'apps')) return top;
+    return [...ranked.filter((r) => r !== all).slice(0, 2), all];
   }
 
   /* ---------- the picture: a small "vector space" that lights up ---------- */
@@ -260,8 +265,9 @@
       }
       const li = document.createElement('li');
       li.style.setProperty('--c', color);
-      const match = rank === 0 ? 'Beste match' : r.score / results[0].score >= 0.6 ? 'Sterke match' : 'Ook relevant';
-      li.innerHTML = `<span class="rank">${rank + 1}</span><div><div class="hit-head"><a href="${d.href}">${d.title}</a><span class="match">${match}</span></div><p>${d.text}</p></div>`;
+      const match = rank === 0 ? 'Beste match' : d.all ? 'Overzicht' : r.score / results[0].score >= 0.6 ? 'Sterke match' : 'Ook relevant';
+      const more = d.all ? '<a class="all" href="../apps/">Alle apps →</a>' : '';
+      li.innerHTML = `<span class="rank">${rank + 1}</span><div><div class="hit-head"><a href="${d.href}">${d.title}</a><span class="match">${match}</span></div><p>${d.text}</p>${more}</div>`;
       list.append(li);
     });
   }
