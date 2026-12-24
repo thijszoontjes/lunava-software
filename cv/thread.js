@@ -1,0 +1,304 @@
+/* The 3D world behind /cv: the same glowing thread as /journey, now running down the whole page.
+   The camera follows the scroll; at depth 0 one world unit moves exactly with the text. */
+import * as THREE from '../journey/vendor/three.min.js?v=20261223-v2';
+
+const canvas = document.getElementById('scene');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+} catch (e) {
+  document.documentElement.classList.add('plain');
+}
+if (renderer) start();
+
+function start() {
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  const sections = [...document.querySelectorAll('main > section')];
+  const themes = sections.map((s) => s.dataset.theme.split(',').map((c) => new THREE.Color(c)));
+  const scene = new THREE.Scene();
+  const FOV = 40, DIST = 20;
+  const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 80);
+  const VIEW = 2 * DIST * Math.tan((FOV * Math.PI) / 360); // world height of the screen at depth 0
+  const paper = new THREE.Color('#fbf8f2');
+  const white = new THREE.Color('#ffffff');
+  scene.add(new THREE.HemisphereLight('#ffffff', '#cbbfe8', 2.3));
+  const sun = new THREE.DirectionalLight('#fff4e6', 1.5);
+  sun.position.set(-4, 7, 8);
+  scene.add(sun);
+
+  /* soft aurora sky */
+  const skyUniforms = { uA: { value: themes[0][0].clone() }, uB: { value: themes[0][1].clone() }, uT: { value: 0 }, uAspect: { value: 1 } };
+  const sky = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+    uniforms: skyUniforms, depthWrite: false, depthTest: false,
+    vertexShader: 'varying vec2 v; void main(){ v=uv; gl_Position=vec4(position.xy,0.,1.); }',
+    fragmentShader: `
+      uniform vec3 uA,uB; uniform float uT,uAspect; varying vec2 v;
+      float blob(vec2 c,float r){ vec2 d=v-c; d.x*=uAspect; return exp(-dot(d,d)/(r*r)); }
+      void main(){
+        vec3 base=mix(vec3(0.984,0.956,0.930),vec3(0.940,0.945,0.985),smoothstep(0.,1.,v.y))*0.985;
+        float a=blob(vec2(0.82+0.06*sin(uT*.11),0.68+0.08*cos(uT*.13)),0.52);
+        float b=blob(vec2(0.14+0.08*cos(uT*.09),0.18+0.07*sin(uT*.12)),0.55);
+        vec3 col=mix(base,uA,0.05);
+        col=mix(col,uA,a*0.5);
+        col=mix(col,uB,b*0.42);
+        col+=fract(sin(dot(v*913.1,vec2(12.9,78.2)))*43758.5)*0.012-0.006;
+        gl_FragColor=vec4(col,1.);
+        #include <colorspace_fragment>
+      }`,
+  }));
+  sky.frustumCulled = false;
+  sky.renderOrder = -10;
+  scene.add(sky);
+
+  /* shared pieces */
+  const threadUniforms = { uT: { value: 0 }, uHead: { value: 0 }, uC1: { value: themes[0][0].clone() }, uC2: { value: themes[0][1].clone() }, uLen: { value: 1 }, uDim: { value: 1 } };
+  const dot = (stops) => {
+    const c = document.createElement('canvas'); c.width = c.height = 128;
+    const x = c.getContext('2d'); const g = x.createRadialGradient(64, 64, 2, 64, 64, 64);
+    stops.forEach(([at, alpha]) => g.addColorStop(at, `rgba(255,255,255,${alpha})`));
+    x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+    return new THREE.CanvasTexture(c);
+  };
+  const bead = new THREE.Mesh(new THREE.SphereGeometry(0.16, 20, 14), new THREE.MeshBasicMaterial({ color: '#ffffff' }));
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot([[0, 1], [0.22, 0.9], [0.5, 0.4], [1, 0]]), transparent: true, depthWrite: false }));
+  bead.add(halo);
+  scene.add(bead);
+  const SPARKS = 50;
+  const sparkAt = new Float32Array(SPARKS * 3);
+  const sparkGeo = new THREE.BufferGeometry();
+  sparkGeo.setAttribute('position', new THREE.BufferAttribute(sparkAt, 3));
+  const sparks = new THREE.Points(sparkGeo, new THREE.PointsMaterial({ size: 0.11, map: dot([[0, 1], [0.35, 1], [1, 0]]), transparent: true, depthWrite: false }));
+  sparks.frustumCulled = false;
+  sparks.visible = !reduced;
+  scene.add(sparks);
+
+  const box = (() => {
+    // a soft cube: a box with its corners pushed towards a sphere
+    const g = new THREE.BoxGeometry(1, 1, 1, 8, 8, 8), p = g.attributes.position, v = new THREE.Vector3(), c = new THREE.Vector3();
+    for (let i = 0; i < p.count; i++) {
+      v.fromBufferAttribute(p, i);
+      c.set(clamp(v.x, -0.3, 0.3), clamp(v.y, -0.3, 0.3), clamp(v.z, -0.3, 0.3));
+      v.sub(c).normalize().multiplyScalar(0.2).add(c);
+      p.setXYZ(i, v.x, v.y, v.z);
+    }
+    g.computeVertexNormals();
+    return g;
+  })();
+  const shapes = [box, new THREE.SphereGeometry(0.5, 20, 14), new THREE.TorusGeometry(0.45, 0.17, 12, 32)];
+
+  /* ---------- the world, rebuilt when the page changes size ---------- */
+  let world = null, curve = null, table = [], unit = 1, anchors = [], vw = 0, vh = 0, docH = 0;
+
+  function threadMesh(group, path, radius, sides, { solid = true, alpha = 1, white: w = 0, segments }) {
+    const geo = new THREE.TubeGeometry(path, segments, radius, sides, false);
+    const mat = new THREE.ShaderMaterial({
+      uniforms: { ...threadUniforms, uAlpha: { value: alpha }, uWhite: { value: w } },
+      transparent: true, depthWrite: solid,
+      vertexShader: 'varying vec2 v; varying float face; void main(){ v=uv; vec4 mv=modelViewMatrix*vec4(position,1.); face=abs(dot(normalize(normalMatrix*normal),normalize(-mv.xyz))); gl_Position=projectionMatrix*mv; }',
+      fragmentShader: `
+        uniform float uT,uHead,uAlpha,uWhite,uLen,uDim; uniform vec3 uC1,uC2; varying vec2 v; varying float face;
+        void main(){
+          float s=v.x*uLen;
+          vec3 col=mix(uC1,uC2,0.5+0.5*sin(s*0.5-uT*2.2));
+          float comet=pow(fract(s/6.-uT*1.0),7.);
+          float lit=1.-smoothstep(uHead-0.005,uHead+0.012,v.x);   // behind the bead the thread glows, ahead it waits
+          col=mix(col,vec3(1.),uWhite);
+          ${solid ? `
+          col=mix(col,vec3(1.),max(smoothstep(0.92,1.,face)*0.7,comet*0.85*lit));
+          float a=uAlpha*mix(0.32,1.,lit);` : `
+          col=mix(col,vec3(1.),comet*0.4);
+          float a=uAlpha*pow(face,2.2)*(1.+comet*1.6)*mix(0.12,1.,lit);`}
+          gl_FragColor=vec4(col,a*uDim);
+          #include <colorspace_fragment>
+        }`,
+    });
+    const m = new THREE.Mesh(geo, mat);
+    m.frustumCulled = false;
+    group.add(m);
+  }
+
+  function build() {
+    if (world) {
+      world.traverse((o) => { if (o.isMesh) { o.material.dispose(); if (!shapes.includes(o.geometry)) o.geometry.dispose(); } if (o.isInstancedMesh) o.dispose(); });
+      scene.remove(world);
+    }
+    world = new THREE.Group();
+    scene.add(world);
+    unit = VIEW / vh; // world units per CSS pixel
+    const narrow = vw <= 860;
+    const half = (vw * unit) / 2;
+    const at = (px, py, z = 0) => {
+      // place a point so that it appears at (px, py) on the page, whatever its depth
+      const k = (DIST - z) / DIST;
+      return new THREE.Vector3((px - vw / 2) * unit * k, -py * unit, z);
+    };
+    const bands = sections.map((s) => ({ top: s.offsetTop, h: s.offsetHeight }));
+    const margin = Math.max(14, (vw - Math.min(1040, vw - 40)) / 2); // free space beside the text
+
+    // the thread weaves: it crosses between sections and runs beside (or behind) the content
+    const pts = [at(vw * 1.08, -vh * 0.1, 2)];
+    if (narrow) pts.push(at(vw * 0.9, vh * 0.16, -1), at(vw * 0.1, vh * 0.52, -3));
+    else pts.push(at(vw * 0.72, vh * 0.1, -5), at(vw * 0.49, vh * 0.5, -3), at(vw * 0.62, vh * 0.92, 1));
+    bands.slice(1).forEach((b, i) => {
+      const left = i % 2 === 0;
+      const edge = left ? margin * 0.5 : vw - margin * 0.5;
+      const other = left ? vw - margin * 0.5 : margin * 0.5;
+      pts.push(at(vw * (left ? 0.62 : 0.38), b.top + 20, -5));
+      pts.push(at(edge, b.top + Math.min(b.h * 0.2, vh * 0.55), 0.5));
+      const loops = Math.floor(b.h / (vh * 1.25));
+      for (let k = 1; k <= loops; k++) {
+        const y = b.top + (b.h * k) / (loops + 1);
+        pts.push(at(vw / 2, y, -7), at(k % 2 ? other : edge, y + vh * 0.45, -0.5));
+      }
+    });
+    const end = bands[bands.length - 1];
+    pts.push(at(vw * 0.5, end.top + end.h * 0.86, -1), at(vw * 0.5, end.top + end.h + vh * 0.5, -4));
+    pts.sort((a, b) => b.y - a.y);
+    curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
+    curve.arcLengthDivisions = pts.length * 60;
+    const length = curve.getLength();
+    threadUniforms.uLen.value = length;
+    threadUniforms.uDim.value = narrow ? 0.8 : 1;
+    const segments = Math.min(1800, Math.round(length * 7));
+    const thick = narrow ? 0.62 : 1;
+    threadMesh(world, curve, 0.07 * thick, 10, { segments });
+    threadMesh(world, curve, 0.24 * thick, 12, { solid: false, alpha: 0.5, segments });
+    threadMesh(world, curve, 0.62 * thick, 12, { solid: false, alpha: 0.2, segments });
+    for (const phase of [0, Math.PI]) {
+      const path = new THREE.Curve();
+      const up = new THREE.Vector3(0, 0, 1), side = new THREE.Vector3(), other = new THREE.Vector3(), dir = new THREE.Vector3();
+      path.getPointAt = path.getPoint = (u, out = new THREE.Vector3()) => {
+        curve.getPointAt(u, out);
+        curve.getTangentAt(u, dir);
+        side.crossVectors(dir, up).normalize();
+        other.crossVectors(dir, side);
+        const turn = (u * length) / 3.6 * Math.PI * 2 + phase;
+        return out.addScaledVector(side, Math.cos(turn) * 0.2 * thick).addScaledVector(other, Math.sin(turn) * 0.2 * thick);
+      };
+      path.computeFrenetFrames = (n) => curve.computeFrenetFrames(n);
+      threadMesh(world, path, 0.018 * thick, 5, { white: phase ? 0.28 : 0, segments: segments * 2 });
+    }
+    table = Array.from({ length: 1400 }, (_, k) => ({ u: k / 1399, y: curve.getPointAt(k / 1399).y }));
+
+    /* floating shapes along both sides, coloured by the section they pass */
+    let seed = 11;
+    const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const dummy = new THREE.Object3D(), color = new THREE.Color();
+    const screens = docH / vh;
+    anchors = bands.map((b) => (b.top + b.h / 2) * unit);
+    shapes.forEach((geo, g) => {
+      const count = Math.round(screens * (narrow ? [3, 3, 1] : [8, 8, 3])[g]);
+      const mesh = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ roughness: [0.45, 0.25, 0.35][g], metalness: 0.05 }), count);
+      for (let i = 0; i < count; i++) {
+        const py = rand() * docH;
+        const side = rand() < 0.5 ? -1 : 1;
+        const z = -2 - rand() * 12;
+        const k = (DIST - z) / DIST;
+        const x = side * half * k * (narrow ? 0.82 + rand() * 0.3 : 0.62 + rand() * 0.42);
+        dummy.position.set(x, -py * unit, z);
+        dummy.rotation.set(rand() * 6, rand() * 6, rand() * 6);
+        dummy.scale.setScalar(0.18 + rand() * rand() * (narrow ? 0.7 : 1.15));
+        dummy.updateMatrix();
+        mesh.setMatrixAt(i, dummy.matrix);
+        let s = 0;
+        while (s < bands.length - 1 && py > bands[s + 1].top) s++;
+        color.copy(themes[s][rand() < 0.65 ? 0 : 1]).lerp(white, 0.2 + rand() * 0.45);
+        mesh.setColorAt(i, color);
+      }
+      mesh.frustumCulled = false;
+      world.add(mesh);
+    });
+  }
+
+  /* the bead sits where the thread crosses the reading height */
+  const uAt = (y) => {
+    let lo = 0, hi = table.length - 1;
+    while (lo < hi) { const mid = (lo + hi) >> 1; if (table[mid].y > y) lo = mid + 1; else hi = mid; }
+    return table[lo].u;
+  };
+
+  const look = new THREE.Vector2(), mouse = new THREE.Vector2();
+  addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') mouse.set(e.clientX / innerWidth - 0.5, e.clientY / innerHeight - 0.5); }, { passive: true });
+
+  const spot = new THREE.Vector3(), tint = new THREE.Color(), tint2 = new THREE.Color();
+  const hsl = {};
+  const neon = (c) => {
+    c.getHSL(hsl, THREE.SRGBColorSpace);
+    return c.setHSL(hsl.h, Math.max(hsl.s, 0.95), clamp(hsl.l, 0.52, 0.6), THREE.SRGBColorSpace);
+  };
+
+  let shownScroll = scrollY, t = 0, last = 0, head = 0;
+  function frame(now = 0) {
+    const dt = Math.min((now - last) / 1000 || 0.016, 0.05);
+    last = now;
+    if (!reduced) t += dt;
+    shownScroll = reduced ? scrollY : shownScroll + (scrollY - shownScroll) * (1 - Math.exp(-dt * 9));
+    const centre = (shownScroll + vh / 2) * unit;
+    look.lerp(mouse, 0.04);
+    camera.position.set(reduced ? 0 : look.x * 0.5, -centre - (reduced ? 0 : look.y * 0.35), DIST);
+
+    // colours drift from one section theme into the next
+    let i = 0;
+    while (i < anchors.length - 1 && centre > anchors[i + 1]) i++;
+    const j = Math.min(i + 1, anchors.length - 1);
+    const f = j === i ? 0 : clamp((centre - anchors[i]) / (anchors[j] - anchors[i]));
+    tint.copy(themes[i][0]).lerp(themes[j][0], f);
+    tint2.copy(themes[i][1]).lerp(themes[j][1], f);
+    skyUniforms.uA.value.copy(tint);
+    skyUniforms.uB.value.copy(tint2);
+    skyUniforms.uT.value = t;
+    neon(threadUniforms.uC1.value.copy(tint));
+    neon(threadUniforms.uC2.value.copy(tint2));
+    threadUniforms.uT.value = t;
+
+    const atEnd = scrollY + vh >= docH - 4;
+    head = uAt(-(centre + VIEW * (atEnd ? 0.36 : 0.12)));
+    threadUniforms.uHead.value = head;
+    curve.getPointAt(head, bead.position);
+    halo.scale.setScalar(1.5 + Math.sin(t * 6) * 0.2);
+    halo.material.color.copy(threadUniforms.uC1.value).lerp(white, 0.12);
+    sparks.material.color.copy(threadUniforms.uC2.value);
+    if (sparks.visible) {
+      const len = threadUniforms.uLen.value;
+      for (let k = 0; k < SPARKS; k++) {
+        const life = (t * (0.55 + (k % 7) * 0.06) + k * 0.618) % 1;
+        curve.getPointAt(Math.max(0, head - (life * 3.6) / len), spot);
+        const turn = k * 2.4 + t * 2, far = 0.1 + life * (0.3 + (k % 5) * 0.1);
+        sparkAt[k * 3] = spot.x + Math.cos(turn) * far;
+        sparkAt[k * 3 + 1] = spot.y + Math.sin(turn) * far;
+        sparkAt[k * 3 + 2] = spot.z + Math.sin(turn * 1.7) * far;
+      }
+      sparkGeo.attributes.position.needsUpdate = true;
+    }
+    renderer.render(scene, camera);
+  }
+
+  function resize() {
+    const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight;
+    const d = document.querySelector('main').offsetHeight + document.querySelector('.foot').offsetHeight;
+    // mobile address bars change the height a little: that needs no rebuild
+    const changed = w !== vw || Math.abs(h - vh) > 120 || Math.abs(d - docH) > 60;
+    if (!changed) return;
+    vw = w; vh = h; docH = d;
+    renderer.setPixelRatio(Math.min(devicePixelRatio, w <= 860 ? 1.5 : 1.75));
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    skyUniforms.uAspect.value = camera.aspect;
+    build();
+    if (reduced) frame(performance.now());
+  }
+
+  let pending = 0;
+  const later = () => { clearTimeout(pending); pending = setTimeout(resize, 180); };
+  addEventListener('resize', later);
+  if ('ResizeObserver' in window) new ResizeObserver(later).observe(document.querySelector('main'));
+  canvas.addEventListener('webglcontextlost', () => document.documentElement.classList.add('plain'));
+
+  resize();
+  if (reduced) addEventListener('scroll', () => requestAnimationFrame(frame), { passive: true });
+  else renderer.setAnimationLoop(frame);
+}
