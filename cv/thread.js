@@ -1,6 +1,7 @@
 /* The 3D world behind /cv: the same glowing thread as /journey, now running down the whole page.
    The camera follows the scroll; at depth 0 one world unit moves exactly with the text. */
 import * as THREE from '../journey/vendor/three.min.js?v=20261223-v2';
+import { hobbies } from './hobbies.js?v=20261224-3';
 
 const canvas = document.getElementById('scene');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -42,8 +43,8 @@ function start() {
         float a=blob(vec2(0.82+0.06*sin(uT*.11),0.68+0.08*cos(uT*.13)),0.52);
         float b=blob(vec2(0.14+0.08*cos(uT*.09),0.18+0.07*sin(uT*.12)),0.55);
         vec3 col=mix(base,uA,0.05);
-        col=mix(col,uA,a*0.5);
-        col=mix(col,uB,b*0.42);
+        col=mix(col,uA,a*0.34);
+        col=mix(col,uB,b*0.28);
         col+=fract(sin(dot(v*913.1,vec2(12.9,78.2)))*43758.5)*0.012-0.006;
         gl_FragColor=vec4(col,1.);
         #include <colorspace_fragment>
@@ -75,7 +76,7 @@ function start() {
   sparks.visible = !reduced;
   scene.add(sparks);
 
-  /* ---------- floating things: planets, dice, candy rings, gems and knots ---------- */
+  /* ---------- the studio the glossy toys reflect ---------- */
   // a soft studio for the glossy surfaces to reflect
   const studio = (() => {
     const c = document.createElement('canvas'); c.width = 512; c.height = 256;
@@ -95,97 +96,9 @@ function start() {
   scene.environment = studio;
   scene.environmentIntensity = 0.55;
 
-  // patterns are drawn in white and grey, the section colour is multiplied over them
-  function pattern(w, h, draw, rx = 1, ry = 1) {
-    const c = document.createElement('canvas'); c.width = w; c.height = h;
-    const x = c.getContext('2d');
-    x.fillStyle = '#ffffff'; x.fillRect(0, 0, w, h);
-    draw(x, w, h);
-    const t = new THREE.CanvasTexture(c);
-    t.colorSpace = THREE.SRGBColorSpace;
-    t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    t.repeat.set(rx, ry);
-    t.anisotropy = 4;
-    return t;
-  }
-  const grey = (v) => `rgb(${v},${v},${v})`;
-  const bands = pattern(512, 256, (x, w) => {
-    for (const [y, h, v] of [[18, 10, 205], [40, 26, 232], [78, 6, 180], [96, 38, 214], [146, 8, 255], [158, 22, 188], [196, 12, 226], [222, 18, 200]]) {
-      x.fillStyle = grey(v); x.beginPath(); x.moveTo(0, y);
-      for (let i = 0; i <= w; i += 8) x.lineTo(i, y + Math.sin((i / w) * Math.PI * 4 + y) * 4);
-      for (let i = w; i >= 0; i -= 8) x.lineTo(i, y + h + Math.sin((i / w) * Math.PI * 6 + y) * 3);
-      x.fill();
-    }
-    for (let i = 0; i < 26; i++) { x.fillStyle = grey(i % 3 ? 170 : 255); x.beginPath(); x.ellipse((i * 137) % w, 30 + (i * 71) % 196, 3 + (i % 4) * 2, 2 + (i % 3) * 2, 0, 0, 7); x.fill(); }
-  });
-  const dice = pattern(256, 256, (x) => {
-    x.strokeStyle = grey(190); x.lineWidth = 12; x.beginPath(); x.roundRect(42, 42, 172, 172, 40); x.stroke();
-    x.strokeStyle = grey(225); x.lineWidth = 5; x.beginPath(); x.roundRect(68, 68, 120, 120, 26); x.stroke();
-    x.fillStyle = grey(175); x.beginPath(); x.arc(128, 128, 24, 0, 7); x.fill();
-  });
-  const stripes = pattern(128, 64, (x) => {
-    x.fillStyle = grey(190);
-    x.beginPath(); x.moveTo(0, 0); x.lineTo(48, 0); x.lineTo(112, 64); x.lineTo(64, 64); x.fill();
-    x.fillStyle = grey(225); x.fillRect(120, 0, 8, 64);
-  }, 14, 1);
+  const toy = hobbies(THREE, dot([[0, 1], [0.3, 0.6], [1, 0]]));
+  const KINDS = ['dumbbell', 'golf', 'campfire', 'float', 'pool', 'plane', 'suitcase'];
 
-  const soft = (() => {
-    // a soft cube: a box with its corners pushed towards a sphere
-    const g = new THREE.BoxGeometry(1, 1, 1, 12, 12, 12), p = g.attributes.position, v = new THREE.Vector3(), c = new THREE.Vector3();
-    for (let i = 0; i < p.count; i++) {
-      v.fromBufferAttribute(p, i);
-      c.set(clamp(v.x, -0.32, 0.32), clamp(v.y, -0.32, 0.32), clamp(v.z, -0.32, 0.32));
-      v.sub(c).normalize().multiplyScalar(0.18).add(c);
-      p.setXYZ(i, v.x, v.y, v.z);
-    }
-    g.computeVertexNormals();
-    return g;
-  })();
-  const gemGeo = new THREE.IcosahedronGeometry(0.56, 0);
-  const geos = {
-    planet: new THREE.SphereGeometry(0.5, 40, 28),
-    moon: new THREE.SphereGeometry(0.09, 16, 12),
-    hoop: new THREE.TorusGeometry(0.78, 0.022, 8, 90),
-    hoop2: new THREE.TorusGeometry(0.9, 0.009, 6, 90),
-    dice: soft,
-    candy: new THREE.TorusGeometry(0.45, 0.17, 20, 56),
-    gem: gemGeo,
-    edges: new THREE.EdgesGeometry(gemGeo),
-    knot: new THREE.TorusKnotGeometry(0.34, 0.105, 120, 14),
-  };
-  const gloss = { roughness: 0.22, metalness: 0.08, clearcoat: 1, clearcoatRoughness: 0.12 };
-  const cache = new Map();
-  function material(kind, hex) {
-    const key = `${kind}${hex}`;
-    if (cache.has(key)) return cache.get(key);
-    let m;
-    if (kind === 'edge') m = new THREE.LineBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.85 });
-    else {
-      const extra = { planet: { map: bands }, dice: { map: dice }, candy: { map: stripes }, gem: { flatShading: true, metalness: 0.35, roughness: 0.12, iridescence: 1, iridescenceIOR: 1.6 }, knot: { metalness: 0.3 }, trim: {} }[kind];
-      m = new THREE.MeshPhysicalMaterial({ ...gloss, ...extra, color: hex });
-    }
-    cache.set(key, m);
-    return m;
-  }
-  function thing(kind, main, accent, rand) {
-    const g = new THREE.Group();
-    g.add(new THREE.Mesh(geos[kind], material(kind, main)));
-    if (kind === 'gem') g.add(new THREE.LineSegments(geos.edges, material('edge', '')));
-    let moon = null;
-    if (kind === 'planet') {
-      const r = rand();
-      if (r < 0.6) {
-        for (const geo of [geos.hoop, geos.hoop2]) {
-          const ring = new THREE.Mesh(geo, material('trim', accent));
-          ring.rotation.x = Math.PI / 2 - 0.35;
-          g.add(ring);
-        }
-      }
-      if (r > 0.35) { moon = new THREE.Mesh(geos.moon, material('trim', accent)); g.add(moon); }
-    }
-    g.userData.moon = moon;
-    return g;
-  }
   // tiny four-point glints in between
   const glint = (() => {
     const c = document.createElement('canvas'); c.width = c.height = 64;
@@ -294,34 +207,35 @@ function start() {
     }
     table = Array.from({ length: 1400 }, (_, k) => ({ u: k / 1399, y: curve.getPointAt(k / 1399).y }));
 
-    /* floating shapes along both sides, coloured by the section they pass */
+    /* my hobbies, floating along both sides */
     let seed = 11;
     const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const color = new THREE.Color();
     anchors = bands_.map((b) => (b.top + b.h / 2) * unit);
     const sectionAt = (py) => { let i = 0; while (i < bands_.length - 1 && py > bands_[i + 1].top) i++; return i; };
-    const tone = (c, lift) => `#${color.copy(c).lerp(white, lift).getHexString()}`;
-    const kinds = ['planet', 'dice', 'planet', 'candy', 'gem', 'planet', 'knot', 'dice', 'candy'];
-    const count = Math.round((docH / vh) * (narrow ? 5 : 13));
-    things = [];
-    for (let i = 0; i < count; i++) {
+    const count = Math.round((docH / vh) * (narrow ? 5 : 11));
+    things.forEach((o) => o.group.removeFromParent());
+    const seen = {};
+    let next = 0;
+    things = Array.from({ length: count }, (_, i) => {
+      // the map now and then, the rest takes turns
+      const name = i % 19 === 6 ? 'europe' : KINDS[next++ % KINDS.length];
+      seen[name] = (seen[name] || 0) + 1;
+      const { g, move } = toy(name, seen[name]);
+      const group = new THREE.Group();
+      group.add(g);
       // spread evenly down the page with a little jitter, so they never clump
       const py = ((i + rand()) / count) * docH;
       const side = rand() < 0.5 ? -1 : 1;
       const z = -1 - rand() * 11;
       const k = (DIST - z) / DIST;
-      const x = side * half * k * (narrow ? 0.84 + rand() * 0.26 : 0.64 + rand() * 0.38);
-      const theme = themes[sectionAt(py)];
-      const first = rand() < 0.6 ? 0 : 1;
-      const o = thing(kinds[i % kinds.length], tone(theme[first], 0.12), tone(theme[1 - first], 0.3), rand);
-      o.position.set(x, -py * unit, z);
-      o.rotation.set(rand() * 1.2 - 0.6, rand() * 6, rand() * 1.2 - 0.6);
-      o.scale.setScalar((narrow ? 0.42 : 0.68) + rand() * rand() * (narrow ? 0.5 : 0.95));
-      Object.assign(o.userData, { rx: o.rotation.x, ry: o.rotation.y, spin: (0.12 + rand() * 0.28) * side, phase: rand() * 6 });
-      pose(o, 0);
-      things.push(o);
-      world.add(o);
-    }
+      group.position.set(side * half * k * (narrow ? 0.84 + rand() * 0.26 : 0.64 + rand() * 0.38), -py * unit, z);
+      const size = (narrow ? 0.8 : 1.3) + rand() * rand() * (narrow ? 0.45 : 0.8);
+      group.scale.setScalar(name === 'europe' ? size * 1.45 : size);
+      world.add(group);
+      return { name, group, move, y: group.position.y, size, phase: rand() * 6, spin: (0.25 + rand() * 0.3) * side, lean: rand() * 0.5 - 0.25 };
+    });
+    things.forEach((o) => pose(o, 0));
 
     const n = count * 5;
     const at3 = new Float32Array(n * 3), tint3 = new Float32Array(n * 3);
@@ -340,14 +254,13 @@ function start() {
     world.add(glints);
   }
 
+  // a slow float and turn, never so far that a thing shows only its side
   function pose(o, time) {
-    const u = o.userData;
-    o.rotation.y = u.ry + time * u.spin;
-    o.rotation.x = u.rx + Math.sin(time * 0.4 + u.phase) * 0.18;
-    if (u.moon) {
-      const a = time * 0.9 + u.phase;
-      u.moon.position.set(Math.cos(a) * 0.98, Math.sin(a) * 0.3, Math.sin(a) * 0.9);
-    }
+    o.group.position.y = o.y + Math.sin(time * 0.7 + o.phase) * o.size * 0.08;
+    o.group.rotation.y = Math.sin(time * o.spin + o.phase) * 0.7;
+    o.group.rotation.x = Math.sin(time * 0.4 + o.phase) * 0.18;
+    o.group.rotation.z = o.lean;
+    if (o.move) o.move(time + o.phase);
   }
 
   /* the bead sits where the thread crosses the reading height */
@@ -410,7 +323,7 @@ function start() {
       }
       sparkGeo.attributes.position.needsUpdate = true;
     }
-    if (!reduced) for (const o of things) if (Math.abs(o.position.y + centre) < VIEW * 1.2) pose(o, t);
+    if (!reduced) for (const o of things) if (Math.abs(o.y + centre) < VIEW) pose(o, t);
     renderer.render(scene, camera);
   }
 
