@@ -20,7 +20,7 @@
   <link rel="icon" href="../assets/branding/favicon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="../assets/branding/apple-touch-icon.png">
   <link rel="preload" href="../journey/vendor/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="cv.css?v=20261224-5">
+  <link rel="stylesheet" href="cv.css?v=20261224-7">
   <link rel="stylesheet" href="../assets/consent.css?v=20261023-analytics-consent">
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -159,14 +159,15 @@
         <li class="glass rv"><span>03</span><h3>Evaluatie</h3><p>Aandacht voor het beoordelen van de zoekresultaten.</p></li>
       </ol>
 
-      <div class="demo glass rv">
+      <div class="demo rv">
         <div class="demo-head">
+          <span class="live"><i></i>Retrieval-demo</span>
           <h3>Vraag het mijn cv</h3>
           <p>Een kleine knipoog naar mijn onderzoek: stel een vraag en zie welke stukjes van dit cv worden opgehaald.</p>
         </div>
         <form id="ask" autocomplete="off">
           <label class="sr" for="q">Jouw vraag</label>
-          <input id="q" type="search" placeholder="Bijvoorbeeld: werk je met Laravel?" maxlength="120" enterkeyhint="search">
+          <input id="q" type="search" placeholder="Stel een vraag…" maxlength="120" enterkeyhint="search">
           <button class="btn ink" type="submit">Zoek</button>
         </form>
         <div class="suggest" id="suggest">
@@ -176,10 +177,13 @@
           <button type="button">Wat studeer je?</button>
         </div>
         <div class="demo-body">
-          <svg id="map" viewBox="0 0 600 420" role="img" aria-label="Kaart van cv-fragmenten; de gevonden fragmenten worden met lijnen verbonden"></svg>
-          <ol id="hits" aria-live="polite"></ol>
+          <svg id="map" viewBox="0 0 600 440" role="img" aria-label="Kaart van cv-fragmenten; de gevonden fragmenten worden met lijnen verbonden"></svg>
+          <div class="results">
+            <p id="count"></p>
+            <ol id="hits" aria-live="polite"></ol>
+          </div>
         </div>
-        <p class="fine">Speelse demo die in je browser op woorden en een kleine synoniemenlijst zoekt (BM25). Geen embeddings, en niet het systeem uit mijn onderzoek. De plek van de stippen is alleen illustratief.</p>
+        <p class="fine">Speelse demo die in je browser op woorden en een kleine synoniemenlijst zoekt. Geen embeddings, en niet het systeem uit mijn onderzoek. De plek van de stippen is alleen illustratief.</p>
       </div>
     </section>
 
@@ -283,7 +287,7 @@
   </footer>
 
   <script src="../journey/apps-data.js?v=20261223-v2" defer></script>
-  <script src="cv.js?v=20261224-6" defer></script>
+  <script src="cv.js?v=20261224-7" defer></script>
   <script src="thread.js?v=20261224-4" type="module"></script>
   <script src="../assets/site.js?v=20261208-duelgrove1" defer></script>
 </body>

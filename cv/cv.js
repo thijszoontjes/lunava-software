@@ -115,17 +115,17 @@
 
   /* ---------- "Vraag het mijn cv": a tiny word-based retriever (BM25) ---------- */
   const DOCS = [
-    { label: 'Retrieval', at: [165, 70], href: '#nu', title: 'Afstudeerproject · Baudex AI', text: 'Onderzoek naar retrieval en vectorstores bij Active Collective: een eigen retrievallaag als alternatief voor OpenAI Vector Stores.', extra: 'afstuderen afstudeerstage onderzoek zoeken ai openai europese hosting evaluatie zoekresultaten' },
-    { label: 'Bouwhulp AI', at: [330, 105], href: '#ervaring', title: 'Backend developer · Active Collective', text: 'Werkt aan Bouwhulp AI met Laravel, Filament en Livewire: backend, AI-integraties en applicatietests.', extra: 'werk baan ervaring php laravel filament livewire ai integratie tests' },
-    { label: 'Web', at: [488, 62], href: '#vaardigheden', title: 'Backend en web', text: 'PHP, Laravel, Filament, Livewire, MySQL, HTML en CSS.', extra: 'database frontend webontwikkeling vaardigheden' },
-    { label: 'Testen', at: [492, 165], href: '#vaardigheden', title: 'Testen en tools', text: 'Pest, Playwright, Git en Vite.', extra: 'test testen tests kwaliteit versiebeheer tooling vaardigheden' },
-    { label: 'Impostrich', at: [118, 222], href: '#apps', title: 'Impostrich · party game', text: 'Een party game voor Android: iedereen krijgt het geheime woord, behalve één speler. Met één of meerdere telefoons.', extra: 'app apps game games spel android mobiel imposter bedrieger google play gepubliceerd' },
-    { label: 'React Native', at: [80, 140], href: '#vaardigheden', title: 'Apps en AI', text: 'React Native, Expo, Android, OpenAI API en retrieval.', extra: 'app apps mobiel vaardigheden' },
-    { label: 'Sunrise Alarm', at: [130, 315], href: '#apps', title: 'Sunrise Alarm · Android-app', text: 'Wekker met gesimuleerde zonsopgang, natuurgeluiden en betaalde opties.', extra: 'app apps android mobiel slapen wakker google play gepubliceerd' },
-    { label: '20+ apps', at: [292, 250], href: '#apps', title: 'Meer dan 20 Android-apps', text: 'Ontwikkeld en gepubliceerd in Google Play, van idee en ontwerp tot publicatie.', extra: 'app apps android mobiel projecten portfolio lunava gemaakt gebouwd publiceren' },
-    { label: 'Informatica', at: [430, 268], href: '#opleiding', title: 'HBO Informatica · Inholland Haarlem', text: 'Sinds 2022, nu in de afstudeerfase. Minors Understanding AI en App Design & Development.', extra: 'studie studeren student opleiding school hbo minor hogeschool' },
-    { label: 'Nova College', at: [490, 355], href: '#opleiding', title: 'Applicatie- en mediaontwikkeling · Nova College', text: '2019 – 2022, met een stage aan een applicatie voor het beheren en bestellen van servers.', extra: 'studie opleiding school mbo stage' },
-    { label: 'Zorg', at: [315, 365], href: '#ervaring', title: 'Thuishulp · ViVa! Zorggroep', text: 'Huishoudelijke ondersteuning en persoonlijk contact met cliënten.', extra: 'werk bijbaan ervaring mensen klanten sociaal' },
+    { label: 'Retrieval', kind: 'ai', at: [168, 72], href: '#nu', title: 'Afstudeerproject · Baudex AI', text: 'Onderzoek naar retrieval en vectorstores bij Active Collective: een eigen retrievallaag als alternatief voor OpenAI Vector Stores.', extra: 'afstuderen afstudeerstage onderzoek zoeken ai openai europese hosting evaluatie zoekresultaten' },
+    { label: 'Bouwhulp AI', kind: 'web', at: [345, 62], href: '#ervaring', title: 'Backend developer · Active Collective', text: 'Werkt aan Bouwhulp AI met Laravel, Filament en Livewire: backend, AI-integraties en applicatietests.', extra: 'werk baan ervaring php laravel filament livewire ai integratie tests' },
+    { label: 'Web', kind: 'web', at: [498, 88], href: '#vaardigheden', title: 'Backend en web', text: 'PHP, Laravel, Filament, Livewire, MySQL, HTML en CSS.', extra: 'database frontend webontwikkeling vaardigheden' },
+    { label: 'Testen', kind: 'web', at: [522, 196], href: '#vaardigheden', title: 'Testen en tools', text: 'Pest, Playwright, Git en Vite.', extra: 'test testen tests kwaliteit versiebeheer tooling vaardigheden' },
+    { label: 'Impostrich', kind: 'apps', at: [70, 282], href: '#apps', title: 'Impostrich · party game', text: 'Een party game voor Android: iedereen krijgt het geheime woord, behalve één speler. Met één of meerdere telefoons.', extra: 'app apps game games spel android mobiel imposter bedrieger google play gepubliceerd' },
+    { label: 'Apps & AI', kind: 'ai', at: [72, 160], href: '#vaardigheden', title: 'Apps en AI', text: 'React Native, Expo, Android, OpenAI API en retrieval.', extra: 'app apps mobiel vaardigheden' },
+    { label: 'Sunrise Alarm', kind: 'apps', at: [88, 388], href: '#apps', title: 'Sunrise Alarm · Android-app', text: 'Wekker met gesimuleerde zonsopgang, natuurgeluiden en betaalde opties.', extra: 'app apps android mobiel slapen wakker google play gepubliceerd' },
+    { label: '20+ apps', kind: 'apps', at: [212, 350], href: '#apps', title: 'Meer dan 20 Android-apps', text: 'Ontwikkeld en gepubliceerd in Google Play, van idee en ontwerp tot publicatie.', extra: 'app apps android mobiel projecten portfolio lunava gemaakt gebouwd publiceren' },
+    { label: 'Informatica', kind: 'study', at: [478, 298], href: '#opleiding', title: 'HBO Informatica · Inholland Haarlem', text: 'Sinds 2022, nu in de afstudeerfase. Minors Understanding AI en App Design & Development.', extra: 'studie studeren student opleiding school hbo minor hogeschool' },
+    { label: 'Nova College', kind: 'study', at: [496, 390], href: '#opleiding', title: 'Applicatie- en mediaontwikkeling · Nova College', text: '2019 – 2022, met een stage aan een applicatie voor het beheren en bestellen van servers.', extra: 'studie opleiding school mbo stage' },
+    { label: 'Zorg', kind: 'other', at: [340, 392], href: '#ervaring', title: 'Thuishulp · ViVa! Zorggroep', text: 'Huishoudelijke ondersteuning en persoonlijk contact met cliënten.', extra: 'werk bijbaan ervaring mensen klanten sociaal' },
   ];
   const STOP = new Set('de het een en of ik je jij hij zij we wat wie waar hoe waarom welke heb hebt heeft doe doet doen kan kun kunt ken met van voor bij in op aan te is ben bent zijn er ook al dat dit die deze mij mijn jouw uw u over naar om dan als niet wel nog veel iets ooit zoal gebruik gebruikt werk werkt'.split(' '));
   const SYN = {
@@ -169,6 +169,9 @@
     }).filter((r) => r.score > 0.3).sort((a, b) => b.score - a.score).slice(0, 3);
   }
 
+  /* ---------- the picture: a small "vector space" that lights up ---------- */
+  const COLORS = { ai: '#b388ff', web: '#5fb4ff', apps: '#ff8a65', study: '#3ddbc4', other: '#ff86c8' };
+  const HOME = [300, 222]; // where the question sits
   const map = $('map');
   const svg = (name, attrs, parent = map) => {
     const el = document.createElementNS('http://www.w3.org/2000/svg', name);
@@ -176,49 +179,91 @@
     parent.append(el);
     return el;
   };
+  const defs = svg('defs', {});
+  for (const [kind, color] of Object.entries({ ...COLORS, q: '#ff9a76' })) {
+    const glow = svg('radialGradient', { id: `glow-${kind}` }, defs);
+    svg('stop', { offset: 0, 'stop-color': color, 'stop-opacity': 0.95 }, glow);
+    svg('stop', { offset: 0.4, 'stop-color': color, 'stop-opacity': 0.35 }, glow);
+    svg('stop', { offset: 1, 'stop-color': color, 'stop-opacity': 0 }, glow);
+  }
+  // stars, orbits and the faint threads between related fragments
+  const sky = svg('g', { 'aria-hidden': 'true' });
+  for (let i = 0; i < 70; i++) {
+    const star = svg('circle', { class: 'star', cx: (i * 149.7) % 600, cy: (i * 91.3 + (i % 7) * 13) % 440, r: i % 11 ? 0.9 : 1.8 }, sky);
+    star.style.animationDelay = `${(i % 9) * 0.4}s`;
+  }
+  for (const r of [88, 158, 232]) svg('ellipse', { class: 'orbit-ring', cx: HOME[0], cy: HOME[1], rx: r * 1.18, ry: r * 0.84 }, sky);
+  const at = (label) => DOCS.find((d) => d.label === label).at;
+  for (const [from, to] of [['Retrieval', 'Bouwhulp AI'], ['Bouwhulp AI', 'Web'], ['Web', 'Testen'], ['Informatica', 'Nova College'], ['Retrieval', 'Apps & AI'],
+    ['Apps & AI', 'Impostrich'], ['Impostrich', 'Sunrise Alarm'], ['Sunrise Alarm', '20+ apps'], ['Impostrich', '20+ apps']]) {
+    svg('line', { class: 'kin', x1: at(from)[0], y1: at(from)[1], x2: at(to)[0], y2: at(to)[1] }, sky);
+  }
   const linkLayer = svg('g', {});
   const nodes = DOCS.map((d) => {
+    const [x, y] = d.at;
     const g = svg('g', { class: 'node' });
-    svg('circle', { cx: d.at[0], cy: d.at[1], r: 8 }, g);
-    svg('text', { x: d.at[0], y: d.at[1] + 30, 'text-anchor': 'middle' }, g).textContent = d.label;
+    g.style.setProperty('--c', COLORS[d.kind]);
+    svg('circle', { class: 'glow', cx: x, cy: y, r: 30, fill: `url(#glow-${d.kind})` }, g);
+    svg('circle', { class: 'core', cx: x, cy: y, r: 7 }, g);
+    svg('text', { class: 'name', x, y: y + 32, 'text-anchor': 'middle' }, g).textContent = d.label;
+    const badge = svg('g', { class: 'badge' }, g);
+    svg('circle', { cx: x + 16, cy: y - 14, r: 11 }, badge);
+    svg('text', { x: x + 16, y: y - 9.5, 'text-anchor': 'middle' }, badge);
     return g;
   });
-  const query = svg('g', { class: 'query', visibility: 'hidden' });
-  const halo = svg('circle', { class: 'halo', r: 22 }, query);
-  const core = svg('circle', { r: 10 }, query);
-  const qLabel = svg('text', { 'text-anchor': 'middle' }, query);
-  qLabel.textContent = 'jouw vraag';
+  const query = svg('g', { class: 'query' });
+  const pulse = svg('circle', { class: 'pulse', cx: HOME[0], cy: HOME[1], r: 200 }, query);
+  svg('circle', { class: 'glow', cx: HOME[0], cy: HOME[1], r: 46, fill: 'url(#glow-q)' }, query);
+  svg('circle', { class: 'spin', cx: HOME[0], cy: HOME[1], r: 19 }, query);
+  svg('circle', { class: 'core', cx: HOME[0], cy: HOME[1], r: 10 }, query);
+  svg('text', { x: HOME[0], y: HOME[1] + 44, 'text-anchor': 'middle' }, query).textContent = 'jouw vraag';
 
   function show(question) {
     const results = search(question);
     linkLayer.replaceChildren();
     nodes.forEach((n, i) => {
-      const hit = results.some((r) => r.i === i);
-      n.classList.toggle('hit', hit);
-      n.firstChild.setAttribute('r', hit ? 12 : 8);
+      const rank = results.findIndex((r) => r.i === i);
+      n.classList.toggle('hit', rank >= 0);
+      n.querySelector('.badge text').textContent = rank >= 0 ? rank + 1 : '';
+      n.querySelector('.core').setAttribute('r', rank >= 0 ? 11 - rank : 7);
     });
+    // restart the radar ping
+    pulse.classList.remove('go');
+    void map.getBoundingClientRect();
+    pulse.classList.add('go');
+
     const list = $('hits');
     list.replaceChildren();
+    $('count').textContent = results.length ? `${results.length} van ${DOCS.length} fragmenten opgehaald` : `0 van ${DOCS.length} fragmenten opgehaald`;
     if (!results.length) {
-      query.setAttribute('visibility', 'hidden');
       const li = document.createElement('li');
+      li.className = 'none';
       li.innerHTML = '<p>Daar vind ik niets over in dit cv. Probeer andere woorden, of <a href="mailto:lunavasoftware@gmail.com">mail mij</a> gewoon.</p>';
       list.append(li);
       return;
     }
-    // the question sits in the middle and reaches out to what it retrieved
-    const x = 292, y = 180;
-    for (const el of [halo, core]) { el.setAttribute('cx', x); el.setAttribute('cy', y); }
-    qLabel.setAttribute('x', x); qLabel.setAttribute('y', y + 40);
-    query.setAttribute('visibility', 'visible');
-    for (const r of results) {
-      const [tx, ty] = DOCS[r.i].at;
-      svg('path', { class: 'link', pathLength: 1, d: `M${x} ${y} Q${(x + tx) / 2} ${(y + ty) / 2 - 24} ${tx} ${ty}` }, linkLayer);
-      const d = DOCS[r.i];
+    results.forEach((r, rank) => {
+      const d = DOCS[r.i], color = COLORS[d.kind];
+      const [x, y] = d.at;
+      // a beam from the fragment to the question, with light running home along it
+      const path = `M${x} ${y} Q${(x + HOME[0]) / 2} ${(y + HOME[1]) / 2 - 36} ${HOME[0]} ${HOME[1]}`;
+      const beam = svg('g', { class: 'beam' }, linkLayer);
+      beam.style.setProperty('--c', color);
+      beam.style.setProperty('--w', 3.6 - rank * 0.8);
+      svg('path', { class: 'halo', d: path, pathLength: 1 }, beam);
+      svg('path', { class: 'link', d: path, pathLength: 1 }, beam);
+      if (!reduced) {
+        for (let k = 0; k < 3; k++) {
+          const spark = svg('circle', { class: 'spark', r: 3.4 - rank * 0.5 }, beam);
+          svg('animateMotion', { dur: '1.5s', begin: `${-k * 0.5 - rank * 0.17}s`, repeatCount: 'indefinite', path }, spark);
+        }
+      }
       const li = document.createElement('li');
-      li.innerHTML = `<div class="hit-head"><a href="${d.href}">${d.title}</a><span class="score">score ${r.score.toFixed(1)}</span></div><p>${d.text}</p><div class="bar"><i style="width:${Math.round(r.score / results[0].score * 100)}%"></i></div>`;
+      li.style.setProperty('--c', color);
+      const match = rank === 0 ? 'Beste match' : r.score / results[0].score >= 0.6 ? 'Sterke match' : 'Ook relevant';
+      li.innerHTML = `<span class="rank">${rank + 1}</span><div><div class="hit-head"><a href="${d.href}">${d.title}</a><span class="match">${match}</span></div><p>${d.text}</p></div>`;
       list.append(li);
-    }
+    });
   }
   const chips = [...$('suggest').children];
   const press = (chip) => chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
