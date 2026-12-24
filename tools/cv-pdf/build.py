@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Build cv/Thijs-Zoontjes-cv.pdf from template.html.
+"""Build the Dutch and English cv pdf in cv/ from template.html.
 
 Needs Pillow, fontTools with brotli, and Chrome or Chromium (set CHROME to its path if needed).
-The text lives in template.html: change it there too when the cv page changes.
+The text lives in template.html (Dutch, with the English in data-en): change it there too when the cv page changes.
 """
 import os, shutil, subprocess, sys, tempfile
 from pathlib import Path
@@ -12,12 +12,10 @@ from fontTools.varLib.instancer import instantiateVariableFont
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-OUT = ROOT / 'cv' / 'Thijs-Zoontjes-cv.pdf'
+OUTPUTS = {'nl': 'Thijs-Zoontjes-cv.pdf', 'en': 'Thijs-Zoontjes-cv-en.pdf'}
 
 with tempfile.TemporaryDirectory() as tmp:
     tmp = Path(tmp)
-    shutil.copy(HERE / 'template.html', tmp / 'cv.html')
-
     # fixed weights: a variable font ends up badly embedded in a pdf
     for weight in (400, 600, 750):
         font = TTFont(ROOT / 'journey' / 'vendor' / 'bricolage.woff2')
@@ -51,7 +49,12 @@ with tempfile.TemporaryDirectory() as tmp:
     chrome = os.environ.get('CHROME') or shutil.which('google-chrome') or shutil.which('chromium')
     if not chrome:
         sys.exit('Chrome not found: set CHROME=/path/to/chrome')
-    subprocess.run([chrome, '--headless', '--disable-gpu', '--no-sandbox', '--no-pdf-header-footer',
-                    '--allow-file-access-from-files', f'--print-to-pdf={OUT}', (tmp / 'cv.html').as_uri()],
-                   check=True, capture_output=True)
-print(OUT)
+    template = (HERE / 'template.html').read_text(encoding='utf-8')
+    for lang, name in OUTPUTS.items():
+        page = tmp / f'cv-{lang}.html'
+        page.write_text(template.replace('<html lang="nl">', f'<html lang="{lang}">', 1), encoding='utf-8')
+        out = ROOT / 'cv' / name
+        subprocess.run([chrome, '--headless', '--disable-gpu', '--no-sandbox', '--no-pdf-header-footer',
+                        '--allow-file-access-from-files', f'--print-to-pdf={out}', page.as_uri()],
+                       check=True, capture_output=True)
+        print(out)

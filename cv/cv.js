@@ -4,6 +4,46 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const APPS = window.LUNAVA_APPS || [];
 
+  /* ---------- Dutch or English ---------- */
+  // Dutch is written in the html; the English sits next to it in data-en attributes
+  const spots = [];
+  document.querySelectorAll('*').forEach((el) => {
+    if (el.dataset.en !== undefined) spots.push({ el, nl: el.innerHTML, en: el.dataset.en });
+    for (const attr of ['alt', 'placeholder', 'aria-label', 'content', 'href', 'download']) {
+      const en = el.getAttribute(`data-en-${attr}`);
+      if (en !== null) spots.push({ el, attr, nl: el.getAttribute(attr), en });
+    }
+  });
+  const relang = []; // what this script draws itself, redrawn after a switch
+  const asked = new URLSearchParams(location.search).get('lang');
+  let stored = null;
+  try { stored = localStorage.getItem('lunava-cv-lang'); } catch (e) { /* private mode */ }
+  let lang = (asked || stored) === 'en' ? 'en' : 'nl';
+  const tr = (nl, en) => (lang === 'en' ? en : nl);
+  const switches = [...$('lang').children];
+  function translate() {
+    document.documentElement.lang = lang;
+    for (const s of spots) {
+      if (s.attr) s.el.setAttribute(s.attr, s[lang]);
+      else s.el.innerHTML = s[lang];
+    }
+    switches.forEach((b) => b.setAttribute('aria-pressed', String(b.value === lang)));
+  }
+  switches.forEach((b) => {
+    b.onclick = () => {
+      if (b.value === lang) return;
+      lang = b.value;
+      try { localStorage.setItem('lunava-cv-lang', lang); } catch (e) { /* private mode */ }
+      // keeps the address shareable in the chosen language
+      const url = new URL(location.href);
+      if (lang === 'en') url.searchParams.set('lang', 'en'); else url.searchParams.delete('lang');
+      history.replaceState(null, '', url);
+      translate();
+      relang.forEach((redraw) => redraw());
+    };
+  });
+  if (lang === 'en') translate();
+
   /* ---------- reveal on scroll ---------- */
   const items = document.querySelectorAll('.rv');
   if ('IntersectionObserver' in window) {
@@ -78,7 +118,10 @@
   }
 
   /* ---------- app wall ---------- */
-  const CATS = { all: 'Alles', health: 'Gezondheid & sport', tools: 'Handige tools', learn: 'Schrijven & leren', games: 'Games' };
+  const CATS = {
+    all: ['Alles', 'All'], health: ['Gezondheid & sport', 'Health & fitness'], tools: ['Handige tools', 'Handy tools'],
+    learn: ['Schrijven & leren', 'Writing & learning'], games: ['Games', 'Games'],
+  };
   const grid = $('apps-grid');
   if (!APPS.length) $('wall').hidden = true;
   const cells = APPS.map((app) => {
@@ -99,7 +142,9 @@
   for (const [key, label] of Object.entries(CATS)) {
     const b = document.createElement('button');
     b.type = 'button';
-    b.textContent = label;
+    const name = () => { b.textContent = tr(...label); };
+    name();
+    relang.push(name);
     b.setAttribute('aria-pressed', String(key === 'all'));
     b.onclick = () => {
       [...$('filters').children].forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
@@ -115,18 +160,35 @@
 
   /* ---------- "Vraag het mijn cv": a tiny word-based retriever (BM25) ---------- */
   const DOCS = [
-    { label: 'Retrieval', kind: 'ai', at: [168, 72], href: '#nu', title: 'Afstudeerproject · Baudex AI', text: 'Onderzoek naar retrieval en vectorstores bij Active Collective: een eigen retrievallaag als alternatief voor OpenAI Vector Stores.', extra: 'afstuderen afstudeerstage onderzoek zoeken ai openai europese hosting evaluatie zoekresultaten' },
-    { label: 'Bouwhulp AI', kind: 'web', at: [345, 62], href: '#ervaring', title: 'Backend developer · Active Collective', text: 'Werkt aan Bouwhulp AI met Laravel, Filament en Livewire: backend, AI-integraties en applicatietests.', extra: 'werk baan ervaring php laravel filament livewire ai integratie tests' },
-    { label: 'Web', kind: 'web', at: [498, 88], href: '#vaardigheden', title: 'Backend en web', text: 'PHP, Laravel, Filament, Livewire, MySQL, HTML en CSS.', extra: 'database frontend webontwikkeling vaardigheden' },
-    { label: 'Testen', kind: 'web', at: [522, 196], href: '#vaardigheden', title: 'Testen en tools', text: 'Pest, Playwright, Git en Vite.', extra: 'test testen tests kwaliteit versiebeheer tooling vaardigheden' },
-    { label: 'Impostrich', kind: 'apps', at: [70, 282], href: '#apps', title: 'Impostrich · party game', text: 'Een party game voor Android: iedereen krijgt het geheime woord, behalve één speler. Met één of meerdere telefoons.', extra: 'app apps game games spel android mobiel imposter bedrieger google play gepubliceerd' },
-    { label: 'Apps & AI', kind: 'ai', at: [72, 160], href: '#vaardigheden', title: 'Apps en AI', text: 'React Native, Expo, Android, OpenAI API en retrieval.', extra: 'app apps mobiel vaardigheden' },
-    { label: 'Sunrise Alarm', kind: 'apps', at: [88, 388], href: '#apps', title: 'Sunrise Alarm · Android-app', text: 'Wekker met gesimuleerde zonsopgang, natuurgeluiden en betaalde opties.', extra: 'app apps android mobiel slapen wakker google play gepubliceerd' },
-    { label: '20+ apps', all: true, kind: 'apps', at: [212, 350], href: '#apps', title: 'Meer dan 20 Android-apps', text: 'Ontwikkeld en gepubliceerd in Google Play, van idee en ontwerp tot publicatie.', extra: 'app apps android mobiel projecten portfolio lunava gemaakt gebouwd publiceren' },
-    { label: 'Informatica', kind: 'study', at: [478, 298], href: '#opleiding', title: 'HBO Informatica · Inholland Haarlem', text: 'Sinds 2022, nu in de afstudeerfase. Minors Understanding AI en App Design & Development.', extra: 'studie studeren student opleiding school hbo minor hogeschool' },
-    { label: 'Nova College', kind: 'study', at: [496, 390], href: '#opleiding', title: 'Applicatie- en mediaontwikkeling · Nova College', text: '2019 – 2022, met een stage aan een applicatie voor het beheren en bestellen van servers.', extra: 'studie opleiding school mbo stage' },
-    { label: 'Zorg', kind: 'other', at: [340, 392], href: '#ervaring', title: 'Thuishulp · ViVa! Zorggroep', text: 'Huishoudelijke ondersteuning en persoonlijk contact met cliënten.', extra: 'werk bijbaan ervaring mensen klanten sociaal' },
+    { label: 'Retrieval', kind: 'ai', at: [168, 72], href: '#nu', title: 'Afstudeerproject · Baudex AI', text: 'Onderzoek naar retrieval en vectorstores bij Active Collective: een eigen retrievallaag als alternatief voor OpenAI Vector Stores.', extra: 'afstuderen afstudeerstage onderzoek zoeken ai openai europese hosting evaluatie zoekresultaten',
+      en: { label: 'Retrieval', title: 'Graduation project · Baudex AI', text: 'Research into retrieval and vector stores at Active Collective: our own retrieval layer as an alternative to OpenAI Vector Stores.', extra: 'graduation graduating thesis internship research search ai openai european hosting evaluation results' } },
+    { label: 'Bouwhulp AI', kind: 'web', at: [345, 62], href: '#ervaring', title: 'Backend developer · Active Collective', text: 'Werkt aan Bouwhulp AI met Laravel, Filament en Livewire: backend, AI-integraties en applicatietests.', extra: 'werk baan ervaring php laravel filament livewire ai integratie tests',
+      en: { label: 'Bouwhulp AI', title: 'Backend developer · Active Collective', text: 'Works on Bouwhulp AI with Laravel, Filament and Livewire: backend, AI integrations and application tests.', extra: 'work job experience php laravel filament livewire ai integration test' } },
+    { label: 'Web', kind: 'web', at: [498, 88], href: '#vaardigheden', title: 'Backend en web', text: 'PHP, Laravel, Filament, Livewire, MySQL, HTML en CSS.', extra: 'database frontend webontwikkeling vaardigheden',
+      en: { label: 'Web', title: 'Backend and web', text: 'PHP, Laravel, Filament, Livewire, MySQL, HTML and CSS.', extra: 'database frontend web development skills' } },
+    { label: 'Testen', kind: 'web', at: [522, 196], href: '#vaardigheden', title: 'Testen en tools', text: 'Pest, Playwright, Git en Vite.', extra: 'test testen tests kwaliteit versiebeheer tooling vaardigheden',
+      en: { label: 'Testing', title: 'Testing and tools', text: 'Pest, Playwright, Git and Vite.', extra: 'test testing tests code quality version control tooling skills' } },
+    { label: 'Impostrich', kind: 'apps', at: [70, 282], href: '#apps', title: 'Impostrich · party game', text: 'Een party game voor Android: iedereen krijgt het geheime woord, behalve één speler. Met één of meerdere telefoons.', extra: 'app apps game games spel android mobiel imposter bedrieger google play gepubliceerd',
+      en: { label: 'Impostrich', title: 'Impostrich · party game', text: 'A party game for Android: everyone gets the secret word except one player. With one phone or several.', extra: 'app apps game games android mobile impostor google play published' } },
+    { label: 'Apps & AI', kind: 'ai', at: [72, 160], href: '#vaardigheden', title: 'Apps en AI', text: 'React Native, Expo, Android, OpenAI API en retrieval.', extra: 'app apps mobiel vaardigheden',
+      en: { label: 'Apps & AI', title: 'Apps and AI', text: 'React Native, Expo, Android, OpenAI API and retrieval.', extra: 'app apps mobile skills' } },
+    { label: 'Sunrise Alarm', kind: 'apps', at: [88, 388], href: '#apps', title: 'Sunrise Alarm · Android-app', text: 'Wekker met gesimuleerde zonsopgang, natuurgeluiden en betaalde opties.', extra: 'app apps android mobiel slapen wakker google play gepubliceerd',
+      en: { label: 'Sunrise Alarm', title: 'Sunrise Alarm · Android app', text: 'Alarm clock with a simulated sunrise, nature sounds and paid options.', extra: 'app apps android mobile sleep wake google play published' } },
+    { label: '20+ apps', all: true, kind: 'apps', at: [212, 350], href: '#apps', title: 'Meer dan 20 Android-apps', text: 'Ontwikkeld en gepubliceerd in Google Play, van idee en ontwerp tot publicatie.', extra: 'app apps android mobiel projecten portfolio lunava gemaakt gebouwd publiceren',
+      en: { label: '20+ apps', title: 'More than 20 Android apps', text: 'Developed and published on Google Play, from idea and design through to release.', extra: 'app apps android mobile projects portfolio lunava made built publish published' } },
+    { label: 'Informatica', kind: 'study', at: [478, 298], href: '#opleiding', title: 'HBO Informatica · Inholland Haarlem', text: 'Sinds 2022, nu in de afstudeerfase. Minors Understanding AI en App Design & Development.', extra: 'studie studeren student opleiding school hbo minor hogeschool',
+      en: { label: 'Comp. Science', title: 'Computer Science · Inholland Haarlem', text: 'Since 2022, now in the final phase. Minors Understanding AI and App Design & Development.', extra: 'study studying student education school bachelor minor university degree' } },
+    { label: 'Nova College', kind: 'study', at: [496, 390], href: '#opleiding', title: 'Applicatie- en mediaontwikkeling · Nova College', text: '2019 – 2022, met een stage aan een applicatie voor het beheren en bestellen van servers.', extra: 'studie opleiding school mbo stage',
+      en: { label: 'Nova College', title: 'Application and media development · Nova College', text: '2019 – 2022, with an internship on an application for managing and ordering servers.', extra: 'education school internship' } },
+    { label: 'Zorg', kind: 'other', at: [340, 392], href: '#ervaring', title: 'Thuishulp · ViVa! Zorggroep', text: 'Huishoudelijke ondersteuning en persoonlijk contact met cliënten.', extra: 'werk bijbaan ervaring mensen klanten sociaal',
+      en: { label: 'Care', title: 'Home care assistant · ViVa! Zorggroep', text: 'Household support and personal contact with clients.', extra: 'work job side experience people care clients social' } },
   ];
+  const STOP_EN = new Set('the a an and or of i you he she they we it what who where how why which do does did have has had is are am was be can could with for from on in at to about your my me this that there any some ever also use used using work works'.split(' '));
+  const SYN_EN = {
+    studying: ['study', 'education'], study: ['education'], learned: ['study', 'education'], degree: ['education'], university: ['study'],
+    job: ['work', 'developer'], experience: ['work', 'developer'], mobile: ['android', 'app'], phone: ['android', 'app'],
+    graduating: ['graduation'], thesis: ['graduation', 'research'], search: ['retrieval'], artificial: ['ai'], intelligence: ['ai'],
+  };
   const STOP = new Set('de het een en of ik je jij hij zij we wat wie waar hoe waarom welke heb hebt heeft doe doet doen kan kun kunt ken met van voor bij in op aan te is ben bent zijn er ook al dat dit die deze mij mijn jouw uw u over naar om dan als niet wel nog veel iets ooit zoal gebruik gebruikt werk werkt'.split(' '));
   const SYN = {
     ai: ['ai', 'openai', 'retrieval', 'vectorstores'], kunstmatige: ['ai'], intelligentie: ['ai'], llm: ['ai', 'openai'], rag: ['retrieval', 'vectorstores'],
@@ -143,17 +205,22 @@
     const s = t.length > 4 ? t.replace(/(en|s)$/, '') : t.replace(/s$/, '');
     return s.length > 5 ? s.replace(/[et]$/, '') : s;
   };
-  const index = DOCS.map((d) => clean(`${d.title} ${d.text} ${d.extra}`).map(stem));
-  const avg = index.reduce((n, t) => n + t.length, 0) / index.length;
+  const indexOf = (pick) => DOCS.map((d) => { const f = pick(d); return clean(`${f.title} ${f.text} ${f.extra}`).map(stem); });
+  const INDEX = { nl: indexOf((d) => d), en: indexOf((d) => d.en) };
+  const view = (d) => (lang === 'en' ? d.en : d);
 
   function search(question) {
+    const index = INDEX[lang];
+    const avg = index.reduce((n, t) => n + t.length, 0) / index.length;
+    const stop = tr(STOP, STOP_EN);
+    const synonyms = tr(SYN, { ...SYN, ...SYN_EN });
     let words = clean(question);
-    const meaningful = words.filter((t) => !STOP.has(t));
-    words = meaningful.length ? meaningful : words.filter((t) => t === 'werk' || t === 'werkt');
+    const meaningful = words.filter((t) => !stop.has(t));
+    words = meaningful.length ? meaningful : words.filter((t) => ['werk', 'werkt', 'work'].includes(t));
     const terms = new Map();
     for (const word of words) {
       terms.set(stem(word), 1);
-      for (const syn of SYN[word] || []) if (!terms.has(stem(syn))) terms.set(stem(syn), 0.6);
+      for (const syn of synonyms[word] || []) if (!terms.has(stem(syn))) terms.set(stem(syn), 0.6);
     }
     const ranked = index.map((tokens, i) => {
       let score = 0;
@@ -210,7 +277,10 @@
     g.style.setProperty('--c', COLORS[d.kind]);
     svg('circle', { class: 'glow', cx: x, cy: y, r: 30, fill: `url(#glow-${d.kind})` }, g);
     svg('circle', { class: 'core', cx: x, cy: y, r: 7 }, g);
-    svg('text', { class: 'name', x, y: y + 32, 'text-anchor': 'middle' }, g).textContent = d.label;
+    const name = svg('text', { class: 'name', x, y: y + 32, 'text-anchor': 'middle' }, g);
+    const write = () => { name.textContent = view(d).label; };
+    write();
+    relang.push(write);
     const badge = svg('g', { class: 'badge' }, g);
     svg('circle', { cx: x + 16, cy: y - 14, r: 11 }, badge);
     svg('text', { x: x + 16, y: y - 9.5, 'text-anchor': 'middle' }, badge);
@@ -221,9 +291,14 @@
   svg('circle', { class: 'glow', cx: HOME[0], cy: HOME[1], r: 46, fill: 'url(#glow-q)' }, query);
   svg('circle', { class: 'spin', cx: HOME[0], cy: HOME[1], r: 19 }, query);
   svg('circle', { class: 'core', cx: HOME[0], cy: HOME[1], r: 10 }, query);
-  svg('text', { x: HOME[0], y: HOME[1] + 44, 'text-anchor': 'middle' }, query).textContent = 'jouw vraag';
+  const you = svg('text', { x: HOME[0], y: HOME[1] + 44, 'text-anchor': 'middle' }, query);
+  const writeYou = () => { you.textContent = tr('jouw vraag', 'your question'); };
+  writeYou();
+  relang.push(writeYou);
 
+  let lastQuestion = '';
   function show(question) {
+    lastQuestion = question;
     const results = search(question);
     linkLayer.replaceChildren();
     nodes.forEach((n, i) => {
@@ -239,11 +314,12 @@
 
     const list = $('hits');
     list.replaceChildren();
-    $('count').textContent = results.length ? `${results.length} van ${DOCS.length} fragmenten opgehaald` : `0 van ${DOCS.length} fragmenten opgehaald`;
+    $('count').textContent = tr(`${results.length} van ${DOCS.length} fragmenten opgehaald`, `${results.length} of ${DOCS.length} fragments retrieved`);
     if (!results.length) {
       const li = document.createElement('li');
       li.className = 'none';
-      li.innerHTML = '<p>Daar vind ik niets over in dit cv. Probeer andere woorden, of <a href="mailto:lunavasoftware@gmail.com">mail mij</a> gewoon.</p>';
+      li.innerHTML = tr('<p>Daar vind ik niets over in dit cv. Probeer andere woorden, of <a href="mailto:lunavasoftware@gmail.com">mail mij</a> gewoon.</p>',
+        '<p>I can’t find anything about that in this CV. Try other words, or just <a href="mailto:lunavasoftware@gmail.com">email me</a>.</p>');
       list.append(li);
       return;
     }
@@ -265,9 +341,9 @@
       }
       const li = document.createElement('li');
       li.style.setProperty('--c', color);
-      const match = rank === 0 ? 'Beste match' : d.all ? 'Overzicht' : r.score / results[0].score >= 0.6 ? 'Sterke match' : 'Ook relevant';
-      const more = d.all ? '<a class="all" href="../apps/">Alle apps →</a>' : '';
-      li.innerHTML = `<span class="rank">${rank + 1}</span><div><div class="hit-head"><a href="${d.href}">${d.title}</a><span class="match">${match}</span></div><p>${d.text}</p>${more}</div>`;
+      const match = rank === 0 ? tr('Beste match', 'Best match') : d.all ? tr('Overzicht', 'Overview') : r.score / results[0].score >= 0.6 ? tr('Sterke match', 'Strong match') : tr('Ook relevant', 'Also relevant');
+      const more = d.all ? `<a class="all" href="../apps/">${tr('Alle apps', 'All apps')} →</a>` : '';
+      li.innerHTML = `<span class="rank">${rank + 1}</span><div><div class="hit-head"><a href="${d.href}">${view(d).title}</a><span class="match">${match}</span></div><p>${view(d).text}</p>${more}</div>`;
       list.append(li);
     });
   }
@@ -283,17 +359,22 @@
   });
   press(chips[0]);
   show(chips[0].textContent);
+  relang.push(() => {
+    const chip = chips.find((c) => c.getAttribute('aria-pressed') === 'true');
+    if (chip) $('q').value = $('q').value && chip.textContent;
+    show(chip ? chip.textContent : lastQuestion);
+  });
 
   /* ---------- copy + print (the designed pdf is built by tools/cv-pdf) ---------- */
   const copy = $('copy');
   copy.onclick = async () => {
     try {
       await navigator.clipboard.writeText('lunavasoftware@gmail.com');
-      copy.textContent = 'Gekopieerd ✓';
+      copy.textContent = tr('Gekopieerd ✓', 'Copied ✓');
     } catch (e) {
-      copy.textContent = 'Selecteer het adres hieronder';
+      copy.textContent = tr('Selecteer het adres hieronder', 'Select the address below');
     }
-    setTimeout(() => { copy.textContent = 'Kopieer e-mailadres'; }, 2400);
+    setTimeout(() => { copy.textContent = tr('Kopieer e-mailadres', 'Copy email address'); }, 2400);
   };
   // lazy images and reveals must be there before the printer takes its picture
   const beforePrint = () => {
