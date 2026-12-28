@@ -978,5 +978,97 @@ window.LUNAVA_APPS=[
   ],
   "land": true,
   "art": false
+ },
+ {
+  "theme": [
+   "#6c3df4",
+   "#ffc93c"
+  ],
+  "slug": "duellama",
+  "name": "Duellama",
+  "cat": "games",
+  "ac": "#6c3df4",
+  "kind": "1v1 mini games",
+  "line": "Quick 1v1 duels of about a minute. Win points for your country.",
+  "chips": [
+   "8 duels in one game",
+   "Country rankings",
+   "Play a friend"
+  ],
+  "more": "Quick 1v1 duels of about a minute. Win points for your country.",
+  "play": "https://play.google.com/store/apps/details?id=com.lunavasoftware.duellama",
+  "price": "Free with ads",
+  "shots": [
+   [
+    647,
+    1150
+   ],
+   [
+    647,
+    1150
+   ],
+   [
+    647,
+    1150
+   ]
+  ],
+  "land": false,
+  "art": true,
+  "noPage": true
+ },
+ {
+  "theme": [
+   "#d98a2b",
+   "#2e6f73"
+  ],
+  "slug": "torchmoth",
+  "name": "Torchmoth",
+  "cat": "games",
+  "ac": "#d99a3f",
+  "kind": "First-person horror",
+  "line": "Your torch keeps you alive, and draws the creatures.",
+  "chips": [
+   "8 chapters, 3 free",
+   "No ads",
+   "Plays offline"
+  ],
+  "more": "Your torch keeps you alive, and draws the creatures.",
+  "play": "https://play.google.com/store/apps/details?id=com.lunavasoftware.torchmoth",
+  "price": "Free to try",
+  "shots": [
+   [
+    933,
+    431
+   ],
+   [
+    933,
+    431
+   ],
+   [
+    933,
+    431
+   ]
+  ],
+  "land": true,
+  "art": false
+ },
+ {
+  "theme": [
+   "#5aa84a",
+   "#8fd0e8"
+  ],
+  "slug": "woolpup",
+  "name": "Woolpup",
+  "cat": "games",
+  "ac": "#5aa84a",
+  "kind": "Sheep herding game",
+  "line": "You are the sheepdog: drag your finger and bring every sheep into the pen.",
+  "chips": [],
+  "more": "You are the sheepdog: drag your finger and bring every sheep into the pen.",
+  "play": "https://play.google.com/store/apps/details?id=com.lunavasoftware.woolpup",
+  "price": "",
+  "shots": [],
+  "land": false,
+  "art": false
  }
 ];

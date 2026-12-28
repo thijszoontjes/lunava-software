@@ -8,23 +8,14 @@ const smooth = (t) => t * t * t * (t * (t * 6 - 15) + 10);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const pad = (n) => String(n).padStart(2, '0');
 
-const CHAPTERS = {
-  health: { title: 'Health &<br><em>sport.</em>', name: 'Health & sport', text: 'Train, sleep, climb and fish. Your data stays yours.', theme: ['#22b59a', '#7fd6a0'] },
-  tools: { title: 'Everyday<br><em>tools.</em>', name: 'Everyday tools', text: 'Small jobs, done properly: from warranties to seating plans.', theme: ['#f0913c', '#f2c25a'] },
-  learn: { title: 'Writing &<br><em>learning.</em>', name: 'Writing & learning', text: 'A quiet place to write and to study.', theme: ['#4f7df3', '#9a7cf5'] },
-  games: { title: 'Time to<br><em>play.</em>', name: 'Games', text: 'Towers, mysteries, darts, duels and heists.', theme: ['#a14dff', '#ff6fa8'] },
-};
+// the list behind the "All apps" button
+const GROUPS = { health: 'Health & sport', tools: 'Everyday tools', learn: 'Writing & learning', games: 'Games' };
+// the apps the tour stops at, in this order
+const HIGHLIGHTS = ['sunrise-alarm', 'impostrich', 'duellama', 'torchmoth', 'geowimble', 'visdag'].map((slug) => APPS.find((a) => a.slug === slug));
 
 /* ---------- Stops along the thread ---------- */
 const stops = [{ type: 'hero', theme: ['#ff7a59', '#9d6bff'] }];
-let lastCat = null, chapterNo = 0, appNo = 0;
-for (const app of APPS) {
-  if (app.cat !== lastCat) {
-    lastCat = app.cat;
-    stops.push({ type: 'chapter', cat: app.cat, no: ++chapterNo, theme: CHAPTERS[app.cat].theme });
-  }
-  stops.push({ type: 'app', app, no: ++appNo, theme: app.theme });
-}
+HIGHLIGHTS.forEach((app, k) => stops.push({ type: 'app', app, no: k + 1, theme: app.theme }));
 stops.push({ type: 'outro', theme: ['#8b6cff', '#ff9a6b'] });
 for (const s of stops) s.color = s.theme[0];
 const LAST = stops.length - 1;
@@ -34,10 +25,11 @@ const asset = (path) => window.LUNAVA_IMG?.[path] || path;
 const iconUrl = (a) => asset(`img/${a.slug}/icon.webp`);
 
 /* ---------- DOM that needs no 3D ---------- */
-$('count-all').textContent = APPS.length;
+$('count-all').textContent = HIGHLIGHTS.length;
+document.querySelectorAll('.app-total').forEach((el) => { el.textContent = APPS.length; });
 
-// every app has its own page on the site
-const pageOf = (app) => `${SITE}${app.slug}/`;
+// every app has its own page on the site; without one we link to Google Play
+const pageOf = (app) => (app.noPage ? app.play : `${SITE}${app.slug}/`);
 const openApp = (app) => { location.href = pageOf(app); };
 
 const index = $('index');
@@ -54,18 +46,21 @@ function iconButton(app, withName, onClick) {
   b.onclick = onClick;
   return b;
 }
-for (const cat of Object.keys(CHAPTERS)) {
-  const list = APPS.filter((a) => a.cat === cat);
+for (const [cat, title] of Object.entries(GROUPS)) {
   const wrap = document.createElement('div');
-  wrap.innerHTML = `<h4>${CHAPTERS[cat].name}</h4><ul></ul>`;
-  for (const app of list) {
+  wrap.innerHTML = `<h4>${title}</h4><ul></ul>`;
+  for (const app of APPS.filter((a) => a.cat === cat)) {
     const li = document.createElement('li');
-    li.append(iconButton(app, true, () => { index.close(); jump(stopOf(app.slug)); }));
+    li.append(iconButton(app, true, () => {
+      index.close();
+      const i = stopOf(app.slug);
+      if (i < 0) openApp(app); else jump(i);
+    }));
     wrap.querySelector('ul').append(li);
   }
   $('i-list').append(wrap);
 }
-for (const app of APPS) $('outro-grid').append(iconButton(app, false, () => openApp(app)));
+for (const app of APPS) $('hero-grid').append(iconButton(app, false, () => openApp(app)));
 
 let jump = (i) => { if (stops[i].app) openApp(stops[i].app); };
 
@@ -250,18 +245,7 @@ function start() {
       ring.position.z = -2.4;
       g.add(ring);
       st.parts.ring = ring;
-    } else if (stop.type === 'chapter') {
-      const list = APPS.filter((a) => a.cat === stop.cat);
-      const orbit = new THREE.Group();
-      list.forEach((app, k) => {
-        const t = iconTile(app, 1.15);
-        const a = (k / list.length) * Math.PI * 2 + 0.5;
-        t.userData.a = a;
-        orbit.add(t);
-      });
-      g.add(orbit);
-      st.parts.orbit = orbit;
-    } else {
+    } else if (stop.type === 'outro') {
       const swirl = new THREE.Group();
       APPS.forEach((app, k) => {
         const t = iconTile(app, 0.95);
@@ -303,12 +287,11 @@ function start() {
         parts.tile.scale.setScalar(narrow ? 0.82 : 1);
         parts.ring.position.set(layout.ring[0], layout.ring[1], -2.4);
         parts.ring.scale.setScalar(narrow ? 0.72 : 1);
-      } else {
-        const hero = stop.type !== 'chapter';
+      } else if (parts.orbit) {
         parts.orbit.children.forEach((t) => {
           const a = t.userData.a;
-          const rx = narrow ? (hero ? 2.7 : 2.5) : (hero ? 6.6 : 5.8);
-          const ry = narrow ? (hero ? 5.1 : 4.4) : (hero ? 3.35 : 3.0);
+          const rx = narrow ? 2.7 : 6.6;
+          const ry = narrow ? 5.1 : 3.35;
           const depth = t.userData.k !== undefined ? ((t.userData.k * 7) % 5) * -0.55 : (Math.sin(a * 3) * 0.6);
           t.position.set(Math.cos(a) * rx, Math.sin(a) * ry, depth);
           t.rotation.set(Math.sin(a * 2) * 0.18, Math.cos(a) * -0.35, Math.sin(a * 5) * 0.16);
@@ -577,7 +560,7 @@ function start() {
   const ticks = stops.map((s, i) => {
     const b = document.createElement('button');
     b.type = 'button';
-    const label = s.type === 'hero' ? 'Start' : s.type === 'outro' ? 'The end' : s.type === 'chapter' ? CHAPTERS[s.cat].name : s.app.name;
+    const label = s.type === 'hero' ? 'Start' : s.type === 'outro' ? 'All apps' : s.app.name;
     b.innerHTML = `<span>${label}</span><i></i>`;
     b.setAttribute('aria-label', label);
     if (s.type !== 'app') b.className = 'ch';
@@ -587,7 +570,7 @@ function start() {
   });
 
   /* ---------- overlay text ---------- */
-  const layers = { hero: $('hero'), chapter: $('chapter'), app: $('card'), outro: $('outro') };
+  const layers = { hero: $('hero'), app: $('card'), outro: $('outro') };
   let current = -1;
   function fill(i) {
     const s = stops[i];
@@ -595,12 +578,10 @@ function start() {
     // remember the app in the address, so "back" from its page returns here
     try { history.replaceState(null, '', s.app ? `#${s.app.slug}` : location.pathname); } catch (e) { /* not allowed in previews */ }
     ticks.forEach((t, k) => t.classList.toggle('on', k === i));
-    let ch = i;
-    while (stops[ch].type === 'app') ch--;
-    ticks.forEach((t, k) => t.classList.toggle('cur', k === ch));
+    ticks.forEach((t, k) => t.classList.toggle('cur', k === i && s.type !== 'app'));
     let no = 0;
     for (let k = i; k >= 0; k--) if (stops[k].type === 'app') { no = stops[k].no; break; }
-    $('count-now').textContent = pad(s.type === 'outro' ? APPS.length : no);
+    $('count-now').textContent = pad(s.type === 'outro' ? HIGHLIGHTS.length : no);
     $('hint').classList.toggle('off', i > 0);
     if (s.type === 'app') {
       const a = s.app;
@@ -618,18 +599,8 @@ function start() {
       $('c-sub').textContent = a.kind;
       $('c-play').href = a.play;
       $('c-more').href = pageOf(a);
+      $('c-more').hidden = !!a.noPage;
       $('c-more').setAttribute('aria-label', `View the ${a.name} page`);
-    } else if (s.type === 'chapter') {
-      const c = CHAPTERS[s.cat];
-      $('ch-num').textContent = `Chapter ${pad(s.no)} of ${pad(chapterNo)}`;
-      $('ch-title').innerHTML = c.title;
-      $('ch-text').textContent = c.text;
-      const ul = $('ch-icons');
-      ul.replaceChildren(...APPS.filter((a) => a.cat === s.cat).map((a) => {
-        const li = document.createElement('li');
-        li.append(iconButton(a, false, () => jump(stopOf(a.slug))));
-        return li;
-      }));
     }
   }
 
@@ -735,9 +706,9 @@ function start() {
         });
         st.parts.ring.rotation.z = t * 0.1;
         st.parts.ring.material.opacity = 0.45 * clamp(1 + off * 4);
-      } else {
+      } else if (st.parts.orbit) {
         const orbit = st.parts.orbit;
-        orbit.visible = !(narrow && st.stop.type === 'outro'); // the grid already shows them
+        orbit.visible = !narrow; // no room for it next to the text on a phone
         orbit.children.forEach((tile, k) => {
           const home = tile.userData.home;
           tile.position.x = home.x + Math.sin(t * 0.5 + k) * 0.12;

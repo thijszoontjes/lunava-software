@@ -127,7 +127,7 @@
   const cells = APPS.map((app) => {
     const li = document.createElement('li');
     const a = document.createElement('a');
-    a.href = `../${app.slug}/`;
+    a.href = app.noPage ? app.play : `../${app.slug}/`;
     const img = new Image(68, 68);
     img.loading = 'lazy';
     img.alt = '';

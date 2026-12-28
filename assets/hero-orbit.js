@@ -36,7 +36,7 @@
     const image = phone.querySelector('img');
     if (!image.src.endsWith(shot(app))) image.src = shot(app);
     image.alt = `${app.name} screenshot`;
-    phone.href = `${app.slug}/`;
+    phone.href = (app.noPage ? app.play : `${app.slug}/`);
     phone.setAttribute('aria-label', `${app.name}: ${app.kind}`);
     phone.dataset.app = app.slug;
   }
@@ -56,7 +56,7 @@
   // every app, on a tilted ring around the phones
   const ring = apps.map((app) => {
     const link = make('a', 'ho-icon');
-    link.href = `${app.slug}/`;
+    link.href = (app.noPage ? app.play : `${app.slug}/`);
     link.title = app.name;
     link.setAttribute('aria-label', app.name);
     link.style.setProperty('--ac', app.ac);
@@ -67,7 +67,7 @@
 
   function announce() {
     const app = featured[at];
-    caption.href = `${app.slug}/`;
+    caption.href = (app.noPage ? app.play : `${app.slug}/`);
     caption.querySelector('img').src = icon(app);
     caption.querySelector('b').textContent = app.name;
     caption.querySelector('small').textContent = app.kind;
