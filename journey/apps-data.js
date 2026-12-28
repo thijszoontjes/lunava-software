@@ -1000,20 +1000,20 @@ window.LUNAVA_APPS=[
   "price": "Free with ads",
   "shots": [
    [
-    647,
+    531,
     1150
    ],
    [
-    647,
+    531,
     1150
    ],
    [
-    647,
+    531,
     1150
    ]
   ],
   "land": false,
-  "art": true,
+  "art": false,
   "noPage": true
  },
  {

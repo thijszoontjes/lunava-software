@@ -24,6 +24,18 @@ const stopOf = (slug) => stops.findIndex((s) => s.app && s.app.slug === slug);
 const asset = (path) => window.LUNAVA_IMG?.[path] || path;
 const iconUrl = (a) => asset(`img/${a.slug}/icon.webp`);
 
+// Where the icons float on the first screen: [x, y] as a share of half the screen,
+// loosely scattered around the title. One entry per app, so all of them are in view.
+const SCATTER_WIDE = [
+  [-.87, .50], [-.66, .62], [-.47, .53], [-.27, .68], [-.07, .57], [.13, .67], [.33, .54], [.52, .65], [.73, .56], [.88, .55],
+  [-.74, .27], [.71, .25], [-.88, -.04], [.86, -.08], [-.67, -.24], [.68, -.33],
+  [-.85, -.55], [-.55, -.53], [-.33, -.70], [-.12, -.51], [.10, -.71], [.30, -.52], [.52, -.68], [.84, -.57],
+];
+const SCATTER_NARROW = [
+  [-.74, .74], [-.25, .78], [.24, .72], [.73, .76], [-.71, .57], [-.21, .60], [.28, .55], [.74, .58], [-.76, .40], [-.26, .42], [.23, .38], [.72, .41],
+  [-.74, -.37], [-.26, -.40], [.25, -.36], [.73, -.39], [-.70, -.55], [-.23, -.58], [.27, -.54], [.75, -.57], [-.79, -.72], [-.47, -.77], [.22, -.72], [.71, -.75],
+];
+
 /* ---------- DOM that needs no 3D ---------- */
 $('count-all').textContent = HIGHLIGHTS.length;
 document.querySelectorAll('.app-total').forEach((el) => { el.textContent = APPS.length; });
@@ -245,7 +257,7 @@ function start() {
       ring.position.z = -2.4;
       g.add(ring);
       st.parts.ring = ring;
-    } else if (stop.type === 'outro') {
+    } else {
       const swirl = new THREE.Group();
       APPS.forEach((app, k) => {
         const t = iconTile(app, 0.95);
@@ -287,7 +299,22 @@ function start() {
         parts.tile.scale.setScalar(narrow ? 0.82 : 1);
         parts.ring.position.set(layout.ring[0], layout.ring[1], -2.4);
         parts.ring.scale.setScalar(narrow ? 0.72 : 1);
-      } else if (parts.orbit) {
+      } else if (stop.type === 'hero') {
+        // placed in screen space, so every icon stays visible at any window size
+        const spots = narrow ? SCATTER_NARROW : SCATTER_WIDE;
+        const tan = Math.tan((camera.fov * Math.PI) / 360);
+        parts.orbit.children.forEach((t, k) => {
+          const [x, y] = spots[k % spots.length];
+          const z = ((k * 7) % 5) * -0.3;
+          const half = tan * (camDist - z);
+          t.position.set(x * half * camera.aspect, y * half, z);
+          t.rotation.set(Math.sin(k * 2.1) * 0.18, Math.cos(k * 1.3) * 0.3, Math.sin(k * 5.3) * 0.24);
+          // about the same size on screen as before on phones, and never crowding a small window
+          const size = narrow ? Math.min(0.9, half * camera.aspect * 0.28) : Math.min(1.1, half * 0.21);
+          t.scale.setScalar(size * (narrow ? 0.9 + ((k * 3) % 4) * 0.04 : 0.86 + ((k * 3) % 4) * 0.09) / 0.95);
+          t.userData.home = t.position.clone();
+        });
+      } else {
         parts.orbit.children.forEach((t) => {
           const a = t.userData.a;
           const rx = narrow ? 2.7 : 6.6;
@@ -708,12 +735,13 @@ function start() {
         st.parts.ring.material.opacity = 0.45 * clamp(1 + off * 4);
       } else if (st.parts.orbit) {
         const orbit = st.parts.orbit;
-        orbit.visible = !narrow; // no room for it next to the text on a phone
+        orbit.visible = !(narrow && st.stop.type === 'outro'); // no room next to the buttons on a phone
         orbit.children.forEach((tile, k) => {
           const home = tile.userData.home;
           tile.position.x = home.x + Math.sin(t * 0.5 + k) * 0.12;
           tile.position.y = home.y + Math.cos(t * 0.6 + k * 1.7) * 0.16;
           tile.rotation.y = Math.sin(t * 0.4 + k) * 0.3;
+          if (st.stop.type === 'hero') tile.rotation.z = Math.sin(k * 5.3) * 0.24 + Math.sin(t * 0.45 + k * 2.3) * 0.08;
         });
       }
     });

@@ -71,6 +71,8 @@ em { font-style: normal; background: linear-gradient(100deg, #ff7a59, #b15cff 55
 .btn.ink { background: var(--ink); color: #fff; border-color: var(--ink); }
 
 .outro { gap: 16px; }
+/* with 3D the icons float around the title; the grid is only for browsers without it */
+.paged .hero .grid { display: none; }
 .hero .grid { display: grid; grid-template-columns: repeat(8, 62px); gap: 14px; pointer-events: auto; }
 .hero .grid button { border-radius: 16px; transition: transform .25s; }
 .hero .grid button:hover { transform: translateY(-6px) scale(1.08); }
