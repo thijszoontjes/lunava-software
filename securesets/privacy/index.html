@@ -105,7 +105,7 @@
     <p class="policy-eyebrow">SecureSets · Android app</p>
     <h1>Privacy policy</h1>
     <p class="policy-lede">This notice explains what SecureSets stores on your device and what information is handled by the services the app uses.</p>
-    <p class="policy-updated"><strong>Last updated:</strong> 28 October 2026</p>
+    <p class="policy-updated"><strong>Last updated:</strong> 29 December 2026</p>
 
     <aside class="policy-notice" aria-label="Privacy summary">
       <strong>Your workout log stays on your device.</strong>
@@ -131,11 +131,11 @@
 
       <section id="device-data">
         <h2>Information stored on your device</h2>
-        <p>SecureSets stores information you enter or create in the app, including routines, custom exercises, completed and unfinished workouts, sets, reps, weights, notes, training preferences, optional body profile details (weight, height and gender), and app preferences such as theme and units. The app also keeps a local copy of the purchase access status confirmed by Google Play.</p>
-        <p>Your body weight can be used on your device to show lift-to-body-weight ratios. Height and gender are stored with your profile but do not currently affect workout generation or strength calculations.</p>
+        <p>SecureSets stores information you enter or create in the app, including routines, custom exercises, completed and unfinished workouts, sets, reps, weights, notes, training preferences, optional body profile details (weight, height and gender), a body weight log (one entry per day), and app preferences such as theme and units. The app also keeps a local copy of the purchase access status confirmed by Google Play.</p>
+        <p>Your body weight is used on your device for the body weight log and its graph, and to show lift-to-body-weight ratios. Height and gender are stored with your profile but do not currently affect workout generation or strength calculations.</p>
         <p>SecureSets does not send your routines, workout history, training preferences or body profile to its advertising, purchase-verification or AI-model providers.</p>
         <h3>Backups and sharing</h3>
-        <p>Settings lets you export a JSON backup and choose where to save or share it. A backup can contain routines, custom exercises, session history, unfinished workout drafts, body profile details, training-block and progression settings, equipment profiles, theme and units. The app does not upload the file to a SecureSets server; the storage location or app you choose handles it under its own terms. Android device backups may also include app data if backup is enabled on your device.</p>
+        <p>Settings lets you export a JSON backup and choose where to save or share it. A backup can contain routines, custom exercises, session history, unfinished workout drafts, body profile details, the body weight log, training-block and progression settings, equipment profiles, theme and units. The app does not upload the file to a SecureSets server; the storage location or app you choose handles it under its own terms. Android device backups may also include app data if backup is enabled on your device.</p>
       </section>
 
       <section id="services">
@@ -147,6 +147,9 @@
         <h3>Google Play purchases</h3>
         <p>Google Play processes payment and purchase information under Google's terms. SecureSets does not receive your payment-card details. To check whether an Android purchase is valid, the app sends the Google Play purchase token and product ID over HTTPS to SecureSets' purchase-verification service. The service uses them for the immediate check with Google Play and does not store purchase tokens in a database or application logs. Google Cloud may process technical request information, such as network address, request time and diagnostics, to run and secure the service. Purchase access is tied to your Google Play account, not a SecureSets account. See <a href="https://cloud.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Cloud's Privacy Notice</a>.</p>
 
+        <h3>Google Play rating card</h3>
+        <p>Once, after you have logged several workouts on different days, SecureSets may ask Google Play to show its own rating card. Google handles any rating or review under its own terms. SecureSets does not receive what you enter there and only remembers on your device that it asked.</p>
+
         <h3>App updates</h3>
         <p>SecureSets uses Expo EAS Updates to check for and download app updates. Update requests may include app version and technical connection information. See <a href="https://expo.dev/privacy" target="_blank" rel="noopener noreferrer">Expo's Privacy Policy</a>.</p>
 
@@ -155,10 +158,15 @@
         <p>After installation, the model uses your selected goal, training days, equipment, session length and excluded workout splits on your device to create a plan. Your prompts and generated plans are not sent to Qwen or Hugging Face. The model is optional and can be removed from Settings. See <a href="https://huggingface.co/privacy" target="_blank" rel="noopener noreferrer">Hugging Face's Privacy Policy</a> and the <a href="https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF" target="_blank" rel="noopener noreferrer">Qwen model page</a>.</p>
       </section>
 
+      <section id="alerts">
+        <h2>Rest alerts and permissions</h2>
+        <p>The rest timer can play a sound, vibrate, show a local notification and keep the screen on while a workout is open. This happens on your device and sends no data. On Android, the app uses the vibration and "Alarms &amp; reminders" permissions so that a rest alert can arrive on time. You can switch these alerts off in Settings.</p>
+      </section>
+
       <section id="controls">
         <h2>Your choices and deleting data</h2>
         <ul>
-          <li><strong>Delete workout data:</strong> In SecureSets, open <strong>Settings → Your data → Delete training data</strong>. This removes routines, custom exercises, workout drafts, saved sessions and body profile details from this device. Your theme, units and Google Play purchases remain.</li>
+          <li><strong>Delete workout data:</strong> In SecureSets, open <strong>Settings → Your data → Delete training data</strong>. This removes routines, custom exercises, workout drafts, saved sessions, body profile details and the body weight log from this device. Your theme, units and Google Play purchases remain.</li>
           <li><strong>Back up or restore:</strong> Export or restore a JSON backup in Settings. Restoring replaces the training data on this device.</li>
           <li><strong>Ads:</strong> Use the available ad privacy choices in Settings. Active SecureSets Pro or a recognized ad-removal purchase turns off ads.</li>
           <li><strong>Purchases:</strong> Manage or cancel subscriptions in Google Play. Deleting local workout data or uninstalling SecureSets does not delete Google Play purchase records or cancel a subscription.</li>
